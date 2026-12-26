@@ -1,0 +1,270 @@
+Duo Nylo AI (p3v7-base-s0) Waves Guide — Typical 3:09.6 (316t) Run (s1000478)
+With Deep-Dive on W15-W22 (Wave 19 Cap Transition), Positioning & Tick Timing
+===========================================================================
+
+Room Coordinate Reference (for positional callouts below):
+- Center Box (sweet spot): (3293..3296, 4247..4249) — <=5 tiles from ALL
+  four pillars, so Rapid Blowpipe (5-tile range) hits every pillar with ZERO
+  drag ticks, and Ayak/Tome (8-10 tile range) reach deep into all 3 lanes.
+- Pillars: NW ~(3290,4252) | NE ~(3301,4252) | SW ~(3292,4243) | SE ~(3299,4243)
+- Lanes: West x<=3288 | East x>=3304 | South y<=4240
+
+Why this run is 316t (exact IQM median) vs. the 296t best run:
+- 0 stalls from W14 through W28 (including a textbook 0-stall W19/W20 cap
+  transition!), 0 rags, 0% wrong offensive prayer, 0 collapsed pillars
+  (min HP 81), Ranger 60% / Mager 50% boss-entry spec.
+- The +5 cycles vs. 296t come from: (1) a 3-hit W12 south BIG melee causing
+  1 early stall on W13->14 (t=100), and (2) tanky W25/W26 bigs causing 3
+  holds on W28->29 + 1 on W29->30 + 3 on W30->31 after Mager spent Bulwark
+  #3 on W26 (t=217) instead of saving it for W31.
+
+---------------------------------------------------------------------------
+Pre-Room & Waves 1-3 (t=0..15):
+
+Routine (16/16 seeds):
+- Ranger: t=0 DC -> t=1 SBS Arceuus -> t=2 Skeleton Thrall -> t=4 Heal Other
+  on Mager while running to the west-center edge (3290,4248).
+- Mager: t=0 Ghost Thrall -> t=1 SBS Ancient (s0 quirk) -> run south to
+  (3296,4243) and first-tick Ayak W1 south small mage at t=6 (d=8).
+- W2 (t=8): Ranger opens Tome SPEC on W2 west small mage from (3290,4248)
+  (d=9 — standing on x=3290 is required to first-tick the west spawn at
+  3281,4249!), then BP W1 west small ranger at t=11 (d=2).
+- W3 (t=12): Mager Obligator Smashes W1 east small melee at (3301,4249) and
+  Ayaks W3 east small mage at t=15 (d=6).
+
+In the 3:09 run (fills):
+- Just like 2:57, W2 west mage survived the Tome spec, so Ranger used
+  empowered 2t Tome #1 at t=13 to finish it instead of Chinning W3 south.
+
+---------------------------------------------------------------------------
+Waves 4-5 (t=16..35):
+
+Routine:
+- Ranger: Runs south to (3295,4243) to fire empowered 2t Tome on W4 south
+  BIG mage at t=16 (d=9 — must reach y=4243 to hit spawn tile 3295,4233 on
+  tick!), then BP W2 east (t=18), W3 south (t=20), W4 west (t=22), and
+  prioritizes W5 west BIG ranger at t=24 from (3290,4248) (d=4).
+- Mager: Smashes W2 south small melee (t=21), Ayaks W5 east small mage
+  (t=24), then sweeps W4 east (t=27,30) and W3 west (t=33,36) small melees.
+
+In the 3:09 run (improvised fills):
+- W4 south BIG mage survived Ranger's t=16 Tome, so Mager immediately filled
+  with an Ayak at t=18 (3296,4244) to pop it on schedule.
+- W4 west small ranger took 3 BP hits (t=22,26,31); in-between, Ranger
+  threw an improvised Chin at t=28 from (3294,4245) onto W4 range splits in
+  the south lane (3296,4239), burned 2t Tome #3 on a W5 west mage split
+  (t=33), and Claw-scratched a W5 SW melee split at t=36 (d=1).
+
+---------------------------------------------------------------------------
+Waves 6-9 (t=36..67):
+
+Routine:
+- Mager: Solos W6 east BIG melee with 3t Obligator Smash (t=44,47,50),
+  cleans W8 south small melee (t=62), and clears W6/W7 splits.
+- Ranger: Prioritizes W7 south BIG ranger with BP at t=46 from (3296,4243)
+  (d=3), cleans W6 south small ranger (t=48,50), drops Tome SPEC #2 on W8
+  west BIG mage at t=55 from (3290,4248), then immediately shifts to W9
+  west BIG ranger with BP (t=62) and W8 east small ranger (t=64).
+
+In the 3:09 run (deviation / fills):
+- W8 west BIG mage was tanky (took Tome SPEC t=55 + TWO empowered 2t Tomes
+  at t=58,60), pushing Ranger's W9 west BIG ranger hit back to t=62 (1-shot).
+- Mager skipped W7 east small melee (left it on east pillar to expire at
+  52t) to stay on tempo for W5 south melee (t=41,53) and W6/W7 splits.
+- Ranger used its 3rd 2t Tome on W9 east small mage (t=66) to prep W10.
+
+---------------------------------------------------------------------------
+Waves 10-12 (t=68..91):
+
+Routine:
+- Ranger: 3-lane W10 Chin sweep (west -> south/east) + Tome help on W11
+  mages.
+- Mager: Skips W11 Barrage & W12 Dinh's; Ayaks W11 west BIG mage + W11
+  east/south small mages, saving Bulwark #1 for W14.
+
+In the 3:09 run (important spec shift!):
+- Because W6 NE mage split was still alive at W10 spawn (t=68, 13/12),
+  Ranger spent Tome SPEC #3 EARLY at t=68 (instead of W14!), then threw
+  FOUR Chins from the center box (3292..3296, 4247..4248): W10 west (t=71,
+  d=8) -> W10 south (t=74, d=8) -> W10 east (t=77, d=7, targeting the small
+  under the big!) -> W8 NW range split (t=80, d=5).
+- Mager 2-hit W11 west BIG mage (t=77,80 from 3290,4248) and cleared W11
+  east/south smalls with Ranger's empowered 2t Tomes (t=83,85).
+- All 3 W12 east/west small melees were ignored for W14 Bulwark / AoE.
+
+---------------------------------------------------------------------------
+Waves 13-14 (t=92..111 — The 1 Early Stall):
+
+Routine:
+- Mager: Smashes W12 south BIG melee on W13 -> drops Bulwark SPEC #1 on W13
+  east BIG melee on W14 (t=104).
+- Ranger: Cleans W13 west/south rangers -> W14 SBS + DC refresh -> holds W14
+  east BIG ranger for W15/16.
+
+In the 3:09 run (what caused the 1 early stall):
+- W12 south BIG melee took THREE Obligator Smashes (t=92,95,98) and W13 west
+  small ranger took two BP hits (t=96,98), leaving 12/12 alive at t=100 ->
+  1 stall on W13->14 (costing +4t).
+- Recovery: Ranger improvised a Claws hit on W11 SW melee split (t=103),
+  then on W14 spawn (t=104) executed SBS + DC (t=104-105) in sync with
+  Mager's Bulwark SPEC #1 on W13 east BIG melee at (3296,4248) (cleaving the
+  ignored W12 melees + W13 south melee in one swing!).
+
+===========================================================================
+DEEP-DIVE: WAVES 15-22 — THE WAVE 19 CAP TRANSITION (t=112..193)
+===========================================================================
+This 80-tick window is the hardest part of duo Nylo because W19 (t=144) is
+the final 12-cap wave before the room opens up to 24-cap on W21 (t=172).
+In this 3:09 run, the duo navigates W15 -> W22 with **ZERO STALLS** despite
+popping all three W17 bigs early. Here is the exact decision logic, tile
+positioning, and tick-accurate timing that made it work:
+
+--- PHASE 1: PRE-W19 SETUP (Waves 15-17, t=112..135) ---
+
+Positional precision (Center Box Lock):
+- After Ranger steps 2 tiles east to (3298,4247) at t=115 to snipe W15 east
+  small mage in the east lane (d=9 with 3t Tome), Ranger locks into the
+  center box (3294..3296, 4247..4249) for the ENTIRE W15-W20 sequence!
+- Why this exact box matters: from (3295,4248)/(3296,4247), Rapid Blowpipe
+  (5-tile range) hits NW (3290,4252), NE (3301,4252), SW (3292,4243), and
+  SE (3299,4243) at d=4..5 with ZERO movement ticks lost.
+- Mager anchors beside Ranger at (3293..3295, 4246..4249) so Ayak (8t range)
+  covers every pillar + lane entrance, only stepping out to d=1 for W14 west
+  melee (t=118,121) and W15 west melee at NW (3290,4251, t=124).
+
+Big-pop staggering (working backwards from the 8-tick split delay!):
+- Every big spawns 2 splits ~8-10 ticks after the lethal hit. The AI staggers
+  the W14, W15, and W17 bigs so NO two waves of splits collide on a 12-cap
+  check:
+  1) t=118 (W15): Ranger pops W14 east BIG ranger (d=2 at 3298,4247).
+     -> Splits spawn at t=127 (W17), inside the 12-tick W17 window (exact
+     Flash-meta timing!). Mager immediately Ayaks SE split (t=127) and
+     Ranger BPs NE split (t=129) before W18 spawns.
+  2) t=126 (W17): Ranger 3t-Tomes W15 south BIG mage (3292,4243).
+     -> Splits spawn at t=134 (2 ticks before W18). Mager/Ranger clear them
+     at t=139-140 (W18), clearing space ahead of W19.
+  3) t=131-135 (W17 small cleanup): Ranger sweeps all three W16 small rangers
+     from the center box (t=131 south d=4 -> t=133 west d=4 -> t=135 east
+     d=5) BEFORE they flash to mage!
+  4) W17 BIG mages (spawn t=124, flash mage->melee t=129, melee->mage t=131):
+     - Timing precision: Mager waits for the t=131 flash back to mage, then
+       immediately Ayaks W17 east BIG mage at t=133 (d=5 from 3295,4247).
+     - Why t=133 is razor-sharp: W17 east dies at t=143 (1 tick before W19
+       spawns), while W18 still checks at 11/12 (t=136) and W19 checks cleanly
+       at t=144 with ZERO stalls!
+
+--- PHASE 2: W18 FLASH-SNIPE & W19 CHECK (Waves 18-19, t=136..155) ---
+
+Look at the exact sequence that prevents a W19 stall chain:
+- t=136 (W18 spawns, 11/12) & t=137: Mager Ayaks W17 south BIG mage (t=136,
+  d=4 from 3293,4245) and Ranger 3t-Tomes W17 west BIG mage (t=137, d=3 from
+  3294,4249).
+  -> Timing precision: Their lethal hits at t=136-137 mean their splits do
+  NOT spawn until t=145 and t=146 — strictly AFTER W19 spawns at t=144!
+- t=142 (GENIUS 2-TICK FLASH SNIPE on W18 west BIG!):
+  - W18 BIGs spawn at t=136 as RANGE, then flash range -> MAGE at t=141 for
+    ONLY 2 ticks (t=141..142) before flashing back to range at t=143.
+  - Standing at (3293,4247) (d=5 to W18 west BIG at 3287,4248), Mager Ayaks
+    W18 west BIG on t=142 (exact 2nd tick of the mage flash!).
+  - Why this is huge: (a) Mager takes a Ranger big off Ranger's plate for
+    free, AND (b) its splits spawn at t=152 (8 ticks into W19), neatly
+    staggered behind the W17 splits!
+- t=144..151 (The 8-tick W19 split purge — clearing cap before t=156 W20!):
+  - W19 spawns at t=144 (13/12) and W17 splits flood the room (t=143,145,146).
+  - Neither player touches W18/W19 bigs yet! For 8 straight ticks both anchor
+    in (3293..3297, 4245..4249) and delete ONLY small splits:
+    * Ranger: t=144 BP W17 NE -> t=146 BP W17 SE -> t=148 BP W14 NW ->
+      t=150 CHIN SW (3292,4244, d=4) to wipe the W15/W17 SW clump!
+    * Mager: t=145 Ayak W17 NE -> t=148 Ayak W17 SE -> t=151 Ayak W17 SE.
+- t=152..155 (Safe pre-launch once splits are dead!):
+  - Once W18 west pops at t=152 (Ranger pipes its split at t=155), ONLY NOW
+    do they start popping W18 south BIG range (t=153 Ranger BP) and W19 east
+    BIG mage (t=154 Mager Ayak).
+  - Exact timing math: Hitting at t=153-154 guarantees those bigs won't split
+    until t=161 and t=164 — safely AFTER the t=156 W20 check!
+  - Result: Room hits EXACTLY 12/12 at t=156 -> W20 spawns with ZERO stalls!
+
+--- PHASE 3: POST-W20 BIG LAUNCH & CAP-JUMP HANDOFF (Waves 20-22, t=156..193) ---
+
+Now that W20 has spawned (t=156), the next wave (W21, t=172) jumps cap from
+12 -> 24, so the duo shifts from "hold bigs" to "launch every big in sight":
+- t=157..168 (W20 big volley from center box):
+  - Ranger pipes W18 east BIG range 3x (t=157,159,161; pops t=169) while
+    Mager double-Ayaks W19 south BIG mage (t=157,160; pops t=169), filling
+    in-between ticks on W18/W19 splits (t=163,166,168,170).
+- t=165 -> t=172 (Tick-perfect Style-Flash Handoff on W19 west BIG!):
+  - Ranger chips W19 west BIG at NE (3298,4253) with 3t Tome at t=165 while
+    it is mage.
+  - At t=170 it flashes mage -> MELEE. Mager, who just ran NW to (3291,4250)
+    to Obligator Smash W20 west BIG melee at t=169 (d=1), immediately runs
+    across the north lane to (3297,4253) (d=1) and 1-taps W19 west BIG with
+    Obligator Smash at t=172 (right as W21 spawns at 19/24)!
+- t=176 (W21): Mager sprints SW to (3292,4245) (d=1) for Obligator Thrust on
+  W20 south BIG melee (3292,4243, pops t=184); Ranger holds center box
+  (3293..3295, 4249) piping W18/W19/W20 north splits.
+- t=182 -> t=184 (W22 Flash-Chin + Scythe + Bulwark setup):
+  - W20 east BIG (at NE 3300,4251) flashes melee -> RANGE at t=182; Ranger
+    immediately Chins it from (3295,4248) (d=5) at t=184!
+  - Mager weaves Ayak (t=181,184,190) + a 2t Dragon Dart snipe on a SW W20
+    range split (t=187).
+  - t=191 (W22): Ranger steps to (3292,4247) (d=1) and SCYTHES W22 west BIG
+    melee (3290,4246 — routine in 7/16 seeds to clear the west side ahead of
+    Mager's Bulwark!).
+  - t=193 (W23): Mager plants dead-center at (3295,4247) (d=1) and drops
+    Dinh's Bulwark SPEC #2 on W22 east BIG melee (3296,4247), cleaving the
+    W21/W22 melee stack!
+
+---------------------------------------------------------------------------
+Waves 23-27 (t=192..227 — Spell Reset & Bulwark #3):
+
+Routine:
+- Mager: After Bulwark #2 (W23, t=193), waits for t=1 Ancient swap to expire
+  (~t=201), immediately runs SBS -> DC (t=202-203) and SBS -> Ghost Thrall
+  refresh (t=207,210), then drops Bulwark SPEC #3 around W25-26 (here t=217
+  on W24 west BIG melee at 3293,4248, d=1) + Smashes W24 east BIG melee
+  (t=222).
+- Ranger: Cleans W23 east BIG range (t=198), W23 west flickers (t=206), and
+  drops Zorya Tome SPEC #4 at t=208 on W24 south BIG mage (ending spec spend
+  so Lightbearer regens to 60% boss spec!), using empowered 2t Tomes on W25
+  east (t=211), W23 SE split (t=213), and W26 east BIG mage (t=221).
+
+In the 3:09 run (what slows W28 down):
+- W25 south BIG range took 4 BP hits (t=217,219,227,229) and W26 west BIG
+  mage took 3 Ayaks (t=225,228,231). Meanwhile, just like routine (14/16
+  seeds), Mager intentionally left W27 west BIG mage on pillar to expire at
+  55t rather than spawning late splits.
+
+---------------------------------------------------------------------------
+Waves 28-31 & Cleanup (t=228..298 -> Boss 316):
+
+Routine:
+- Ranger: ALWAYS prioritizes W27 south BIG range on W28 (16/16; t=231,235),
+  cleans W28 south (t=241) and W29 west (t=255) flickers, pops W30 east BIG
+  mage (t=259 Tome) & W30 west BIG range (t=264 BP), then sweeps all W31
+  small rangers from the center box (3295..3296, 4247) and finishes with a
+  Claws melee kill (16/16 on W31).
+- Mager: Uses Obligator Thrust (3x here!) to break late cap stalls and cleave
+  W29/W30 south melee piles, plus Ayak on W28/W29/W31 mages.
+
+In the 3:09 run (managing 3 W29 holds & 3 W31 stalls without Bulwark #3):
+- Because Bulwark #3 was already spent at W26 (t=217) and W25/W26 bigs ran
+  long, W28 hit 25/24 -> 3 holds on W28->29 (t=232,236,240) plus 1 stall on
+  W29->30 (t=248) and 3 stalls on W30->31 (t=256,260,264).
+- How the AI broke each jam cleanly (zero pillar collapse, zero panic):
+  1) W28->29 holds (t=232..243): Both players stayed anchored at (3294..3295,
+     4248..4249) deleting W25/W26/W24 splits + W28 west mage/south range
+     until W29 spawned at t=244 (27/24).
+  2) W29->30 break (t=250): Mager stepped to SE (3299,4245) (d=1) for
+     Obligator Thrust #2 through W27 east BIG melee + SE stack -> W30 spawned
+     at t=252!
+  3) W30->31 break (t=265): Mager stepped to south (3297,4243) (d=1) for
+     Obligator Thrust #3 on W29 south BIG melee -> W31 spawned at t=268!
+- Cleanup (t=268..298): Ranger stayed parked on (3295,4247) for 14 straight
+  ticks (t=268..294) machine-gunning W26/W29/W30 splits and all 4 W31 small
+  rangers at d=2..5 with zero wasted steps; Mager hit one last Obligator
+  Thrust on W30 south small melees (t=292) and cleaned W31 mages.
+- Final tick spec-bank flourish (t=296..298): On the very last crab (W26 SE
+  melee split at 3299,4244), Ranger Clawed (t=296) -> SBS (t=297) -> Death
+  Charge (t=298) as Mager Smashed it for the kill (t=297), banking 60% boss
+  spec on Ranger (50% on Mager) -> ALL CLEAR t=298 -> Boss spawns at t=316
+  (3:09.6)!
