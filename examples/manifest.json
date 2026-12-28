@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T02:57:03Z",
+  "generated_at": "2026-12-28T03:17:54Z",
   "model": {
     "label": "p4v7c-ft-s0",
     "checkpoint": ".swarm\\_ml\\runs\\p4v7c-ft-s0\\best.pt",
@@ -8,18 +8,18 @@
   },
   "samples": [
     {
-      "file": "raid_b.json",
-      "title": "raid_b.json",
-      "label": "Human Blert sample",
-      "kind": "blert",
+      "file": "nylo_20261223_073412_regular_s2_boss_spawn_collegedebt.json",
+      "title": "nylo_20261223_073412_regular_s2_boss_spawn_collegedebt.json",
+      "label": "Sample recording",
+      "kind": "sample",
       "players": [
-        "EWENN",
-        "Primaah"
+        "Exhailing",
+        "collegedebt"
       ],
-      "stalls": 8,
-      "boss_spawn": 320,
-      "clock": "3:12.0",
-      "note": "EWENN & Primaah, 8 stalls, boss at 3:12.0"
+      "stalls": 5,
+      "boss_spawn": 308,
+      "clock": "3:04.8",
+      "note": "Exhailing & collegedebt, 5 stalls, boss at 3:04.8"
     }
   ],
   "boss_spawns": [

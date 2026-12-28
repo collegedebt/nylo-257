@@ -6,7 +6,7 @@ Configure GitHub Pages as **Deploy from a branch -> `/docs`**.
 - `.nojekyll` — disables Jekyll processing so all static assets serve verbatim.
 - `index.html` — self-contained start page & viewer with bundled sprites and eval Web Worker.
 - `v7c_eval.bin`, `eval_worker.js`, `eval_runtime.js`, `obs_builder.js`, `eval_tables.json` — Stockfish-style browser eval assets (live relative fetch `./v7c_eval.bin`).
-- `examples/manifest.json` — ordered 10-bucket boss spawn index (`296t..332t`, step 4) + live sample recording(s).
+- `examples/manifest.json` — ordered 10-bucket boss spawn index (`296t..332t`, step 4) + sample recording(s).
 - `examples/*.json` — lazy-loaded replay JSON files fetched on click.
 
 ## Populate all 10 `p4v7c-ft-s0` examples once training finishes
