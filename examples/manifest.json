@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-28T02:34:17Z",
+  "model": {
+    "label": "p4v7c-ft-s0",
+    "checkpoint": ".swarm\\_ml\\runs\\p4v7c-ft-s0\\best.pt",
+    "eval_model_id": "best"
+  },
+  "samples": [
+    {
+      "file": "raid_b.json",
+      "title": "raid_b.json",
+      "label": "Human Blert sample",
+      "kind": "blert",
+      "players": [
+        "EWENN",
+        "Primaah"
+      ],
+      "stalls": 8,
+      "boss_spawn": 320,
+      "clock": "3:12.0",
+      "note": "EWENN & Primaah, 8 stalls, boss at 3:12.0"
+    }
+  ],
+  "boss_spawns": [
+    {
+      "tick": 296,
+      "clock": "2:57.6",
+      "stalls_of_28": 0,
+      "status": "ready",
+      "file": "boss_296t.json",
+      "title": "p4v7c-ft-s0 \u00b7 2:57.6 (296t, seed 4004332)",
+      "model": "p4v7c-ft-s0",
+      "seed": 4004332,
+      "stalls": 3,
+      "note": "3 stalls \u00b7 seed 4004332"
+    },
+    {
+      "tick": 300,
+      "clock": "3:00.0",
+      "stalls_of_28": 1,
+      "status": "ready",
+      "file": "boss_300t.json",
+      "title": "p4v7c-ft-s0 \u00b7 3:00.0 (300t, seed 4000025)",
+      "model": "p4v7c-ft-s0",
+      "seed": 4000025,
+      "stalls": 2,
+      "note": "2 stalls \u00b7 seed 4000025"
+    },
+    {
+      "tick": 304,
+      "clock": "3:02.4",
+      "stalls_of_28": 2,
+      "status": "ready",
+      "file": "boss_304t.json",
+      "title": "p4v7c-ft-s0 \u00b7 3:02.4 (304t, seed 4000021)",
+      "model": "p4v7c-ft-s0",
+      "seed": 4000021,
+      "stalls": 5,
+      "note": "5 stalls \u00b7 seed 4000021"
+    },
+    {
+      "tick": 308,
+      "clock": "3:04.8",
+      "stalls_of_28": 3,
+      "status": "ready",
+      "file": "boss_308t.json",
+      "title": "p4v7c-ft-s0 \u00b7 3:04.8 (308t, seed 4000002)",
+      "model": "p4v7c-ft-s0",
+      "seed": 4000002,
+      "stalls": 1,
+      "note": "1 stall \u00b7 seed 4000002"
+    },
+    {
+      "tick": 312,
+      "clock": "3:07.2",
+      "stalls_of_28": 4,
+      "status": "ready",
+      "file": "boss_312t.json",
+      "title": "p4v7c-ft-s0 \u00b7 3:07.2 (312t, seed 4000003)",
+      "model": "p4v7c-ft-s0",
+      "seed": 4000003,
+      "stalls": 4,
+      "note": "4 stalls \u00b7 seed 4000003"
+    },
+    {
+      "tick": 316,
+      "clock": "3:09.6",
+      "stalls_of_28": 5,
+      "status": "ready",
+      "file": "boss_316t.json",
+      "title": "p4v7c-ft-s0 \u00b7 3:09.6 (316t, seed 4000007)",
+      "model": "p4v7c-ft-s0",
+      "seed": 4000007,
+      "stalls": 7,
+      "note": "7 stalls \u00b7 seed 4000007"
+    },
+    {
+      "tick": 320,
+      "clock": "3:12.0",
+      "stalls_of_28": 6,
+      "status": "ready",
+      "file": "boss_320t.json",
+      "title": "p4v7c-ft-s0 \u00b7 3:12.0 (320t, seed 4000001)",
+      "model": "p4v7c-ft-s0",
+      "seed": 4000001,
+      "stalls": 8,
+      "note": "8 stalls \u00b7 seed 4000001"
+    },
+    {
+      "tick": 324,
+      "clock": "3:14.4",
+      "stalls_of_28": 7,
+      "status": "ready",
+      "file": "boss_324t.json",
+      "title": "p4v7c-ft-s0 \u00b7 3:14.4 (324t, seed 4000000)",
+      "model": "p4v7c-ft-s0",
+      "seed": 4000000,
+      "stalls": 8,
+      "note": "8 stalls \u00b7 seed 4000000"
+    },
+    {
+      "tick": 328,
+      "clock": "3:16.8",
+      "stalls_of_28": 8,
+      "status": "ready",
+      "file": "boss_328t.json",
+      "title": "p4v7c-ft-s0 \u00b7 3:16.8 (328t, seed 4000050)",
+      "model": "p4v7c-ft-s0",
+      "seed": 4000050,
+      "stalls": 9,
+      "note": "9 stalls \u00b7 seed 4000050"
+    },
+    {
+      "tick": 332,
+      "clock": "3:19.2",
+      "stalls_of_28": 9,
+      "status": "ready",
+      "file": "boss_332t.json",
+      "title": "p4v7c-ft-s0 \u00b7 3:19.2 (332t, seed 4000370)",
+      "model": "p4v7c-ft-s0",
+      "seed": 4000370,
+      "stalls": 8,
+      "note": "8 stalls \u00b7 seed 4000370"
+    }
+  ]
+}
