@@ -1028,7 +1028,8 @@ function renderExamplesManifest(manifest, baseDir) {
       const metaParts = [stallsTxt, slot.model || modelLabel, slot.seed != null ? `seed ${slot.seed}` : ''].filter(Boolean);
       const meta = metaParts.join(' · ') || slot.note || slot.file;
       const title = slot.title || `${clock} (${tick}t)`;
-      return `<button type="button" class="bcard ready" data-ex-file="${esc(slot.file)}" data-ex-title="${esc(title)}">` +
+      const evalAttr = isSafeRelFile(slot.eval_file) ? ` data-ex-eval="${esc(slot.eval_file)}"` : '';
+      return `<button type="button" class="bcard ready" data-ex-file="${esc(slot.file)}" data-ex-title="${esc(title)}"${evalAttr}>` +
         `<span class="bcard-main"><span class="bcard-top"><span class="bcard-clock">${esc(clock)}</span>` +
         `<span class="bcard-tick">${tick}t</span></span>` +
         `<span class="bcard-meta" title="${esc(meta)}">${esc(meta)}</span></span>` +
@@ -1050,7 +1051,8 @@ function renderExamplesManifest(manifest, baseDir) {
         const clock = s.clock || (s.boss_spawn != null ? tickClock(Number(s.boss_spawn)) : '');
         const tag = s.label || 'Sample';
         const desc = [tag, s.note || (clock ? `boss at ${clock}` : '')].filter(Boolean).join(' · ');
-        return `<button type="button" class="sample" data-ex-file="${esc(s.file)}" data-ex-title="${esc(title)}">` +
+        const evalAttr = isSafeRelFile(s.eval_file) ? ` data-ex-eval="${esc(s.eval_file)}"` : '';
+        return `<button type="button" class="sample" data-ex-file="${esc(s.file)}" data-ex-title="${esc(title)}"${evalAttr}>` +
           `<span>${esc(title)}</span><span>${esc(desc)}</span></button>`;
       }).join('');
     } else {
@@ -1075,9 +1077,11 @@ function renderExamplesManifest(manifest, baseDir) {
       const btn = e.target.closest && e.target.closest('[data-ex-file]');
       if (!btn || btn.disabled) return;
       const relFile = btn.dataset.exFile;
+      const relEval = btn.dataset.exEval || '';
       const title = btn.dataset.exTitle || relFile;
       if (!isSafeRelFile(relFile)) return status(`Refusing unsafe example path: ${relFile}`, true);
       const url = exBaseDir + relFile;
+      const evalUrl = isSafeRelFile(relEval) ? (exBaseDir + relEval) : null;
       const proto = typeof location !== 'undefined' && location && location.protocol ? String(location.protocol) : '';
       if (!/^https?:$/i.test(proto) || typeof fetch !== 'function') {
         return status(`Cannot fetch ${url} from ${proto || 'this context'}. Host over HTTP (GitHub Pages or python -m http.server), or drop the .json file above.`, true);
@@ -1086,11 +1090,14 @@ function renderExamplesManifest(manifest, baseDir) {
       for (const b of allBtns) b.disabled = true;
       status(`Loading ${title}…`);
       try {
-        const res = await fetch(url);
+        const evalPromise = evalUrl
+          ? fetch(evalUrl).then(r => r.ok ? r.json() : undefined).catch(() => undefined)
+          : Promise.resolve(undefined);
+        const [res, evalData] = await Promise.all([fetch(url), evalPromise]);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const events = await res.json();
         status(`Opening ${title}…`);
-        setTimeout(() => openViewer(events, title, undefined, {fromExamples: true}), 30);
+        setTimeout(() => openViewer(events, title, evalData, {fromExamples: true}), 30);
       } catch (err) {
         for (const b of allBtns) b.disabled = false;
         status(`Couldn’t load ${relFile} (${(err && err.message) || err}). Make sure this site is served over HTTP with examples/ present.`, true);

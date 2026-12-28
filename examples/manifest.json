@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T03:43:42Z",
+  "generated_at": "2026-12-28T06:48:30Z",
   "model": {
     "label": "p4v7c-ft-s0",
     "checkpoint": ".swarm\\_ml\\runs\\p4v7c-ft-s0\\best.pt",
@@ -19,7 +19,8 @@
       "stalls": 5,
       "boss_spawn": 308,
       "clock": "3:04.8",
-      "note": "Exhailing & collegedebt, 5 stalls, boss at 3:04.8"
+      "note": "Exhailing & collegedebt, 5 stalls, boss at 3:04.8",
+      "eval_file": "nylo_20261223_073412_regular_s2_boss_spawn_collegedebt.eval.json"
     }
   ],
   "boss_spawns": [
@@ -33,7 +34,8 @@
       "model": "p4v7c-ft-s0",
       "seed": 4004332,
       "stalls": 3,
-      "note": "3 stalls \u00b7 seed 4004332"
+      "note": "3 stalls \u00b7 seed 4004332",
+      "eval_file": "boss_296t.eval.json"
     },
     {
       "tick": 300,
@@ -45,7 +47,8 @@
       "model": "p4v7c-ft-s0",
       "seed": 4000025,
       "stalls": 2,
-      "note": "2 stalls \u00b7 seed 4000025"
+      "note": "2 stalls \u00b7 seed 4000025",
+      "eval_file": "boss_300t.eval.json"
     },
     {
       "tick": 304,
@@ -57,7 +60,8 @@
       "model": "p4v7c-ft-s0",
       "seed": 4000021,
       "stalls": 5,
-      "note": "5 stalls \u00b7 seed 4000021"
+      "note": "5 stalls \u00b7 seed 4000021",
+      "eval_file": "boss_304t.eval.json"
     },
     {
       "tick": 308,
@@ -69,7 +73,8 @@
       "model": "p4v7c-ft-s0",
       "seed": 4000002,
       "stalls": 1,
-      "note": "1 stall \u00b7 seed 4000002"
+      "note": "1 stall \u00b7 seed 4000002",
+      "eval_file": "boss_308t.eval.json"
     },
     {
       "tick": 312,
@@ -81,7 +86,8 @@
       "model": "p4v7c-ft-s0",
       "seed": 4000003,
       "stalls": 4,
-      "note": "4 stalls \u00b7 seed 4000003"
+      "note": "4 stalls \u00b7 seed 4000003",
+      "eval_file": "boss_312t.eval.json"
     },
     {
       "tick": 316,
@@ -93,7 +99,8 @@
       "model": "p4v7c-ft-s0",
       "seed": 4000007,
       "stalls": 7,
-      "note": "7 stalls \u00b7 seed 4000007"
+      "note": "7 stalls \u00b7 seed 4000007",
+      "eval_file": "boss_316t.eval.json"
     },
     {
       "tick": 320,
@@ -105,7 +112,8 @@
       "model": "p4v7c-ft-s0",
       "seed": 4000001,
       "stalls": 8,
-      "note": "8 stalls \u00b7 seed 4000001"
+      "note": "8 stalls \u00b7 seed 4000001",
+      "eval_file": "boss_320t.eval.json"
     },
     {
       "tick": 324,
@@ -117,7 +125,8 @@
       "model": "p4v7c-ft-s0",
       "seed": 4000000,
       "stalls": 8,
-      "note": "8 stalls \u00b7 seed 4000000"
+      "note": "8 stalls \u00b7 seed 4000000",
+      "eval_file": "boss_324t.eval.json"
     },
     {
       "tick": 328,
@@ -129,7 +138,8 @@
       "model": "p4v7c-ft-s0",
       "seed": 4000050,
       "stalls": 9,
-      "note": "9 stalls \u00b7 seed 4000050"
+      "note": "9 stalls \u00b7 seed 4000050",
+      "eval_file": "boss_328t.eval.json"
     },
     {
       "tick": 332,
@@ -141,7 +151,8 @@
       "model": "p4v7c-ft-s0",
       "seed": 4000370,
       "stalls": 8,
-      "note": "8 stalls \u00b7 seed 4000370"
+      "note": "8 stalls \u00b7 seed 4000370",
+      "eval_file": "boss_332t.eval.json"
     }
   ]
 }

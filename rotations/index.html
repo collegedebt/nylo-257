@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23a01d29'/%3E%3Crect x='4' y='4' width='8' height='8' rx='1' fill='%23f2efeb'/%3E%3C/svg%3E">
+<title>Nylocas Rotation Sheets — p4v7c-ft-s0</title>
+<style>
+:root {
+  --bg: #e4e1dd;
+  --panel: #f2efeb;
+  --panel-alt: #ebe6e0;
+  --ink: #241e1c;
+  --muted: #6f6460;
+  --rule: #cbc2ba;
+  --crimson: #a01d29;
+  --great: #1e7a48;
+  --inacc: #9b6b00;
+  --mistake: #b45309;
+  --blunder: #b91c1c;
+  --rng: #5b4bb7;
+  --code-bg: rgba(36, 30, 28, 0.07);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1e1918;
+    --panel: #282221;
+    --panel-alt: #312a28;
+    --ink: #ede6e2;
+    --muted: #aba09b;
+    --rule: #443a38;
+    --crimson: #e2525d;
+    --great: #4ade80;
+    --inacc: #facc15;
+    --mistake: #fb923c;
+    --blunder: #f87171;
+    --rng: #a78bfa;
+    --code-bg: rgba(237, 230, 226, 0.09);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1e1918;
+  --panel: #282221;
+  --panel-alt: #312a28;
+  --ink: #ede6e2;
+  --muted: #aba09b;
+  --rule: #443a38;
+  --crimson: #e2525d;
+  --great: #4ade80;
+  --inacc: #facc15;
+  --mistake: #fb923c;
+  --blunder: #f87171;
+  --rng: #a78bfa;
+  --code-bg: rgba(237, 230, 226, 0.09);
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15.5px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--crimson); text-decoration: underline; text-underline-offset: 3px; }
+a:hover { opacity: 0.84; }
+
+/* Sticky top bar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--panel) 94%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule);
+}
+.topbar-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.brand-title {
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.back-link {
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 3px 9px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  transition: border-color 120ms, color 120ms;
+}
+.back-link:hover { border-color: var(--crimson); color: var(--crimson); opacity: 1; }
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn {
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 5px 11px;
+  cursor: pointer;
+  transition: border-color 120ms, background 120ms;
+}
+.btn:hover { border-color: var(--crimson); }
+
+/* Sheet selector tabs */
+.tabs-wrap {
+  border-top: 1px solid color-mix(in srgb, var(--rule) 70%, transparent);
+  background: var(--bg);
+}
+.tabs {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 8px 20px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.tab {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  font: inherit;
+  text-align: left;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 7px 13px;
+  cursor: pointer;
+  transition: border-color 120ms, background 120ms, color 120ms;
+}
+.tab:hover { border-color: var(--muted); }
+.tab.active {
+  border-color: var(--crimson);
+  background: color-mix(in srgb, var(--crimson) 11%, var(--panel));
+}
+.tab-name {
+  font-size: 0.9rem;
+  font-weight: 680;
+  font-variant-numeric: tabular-nums;
+}
+.tab.active .tab-name { color: var(--crimson); }
+.tab-meta {
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Main layout: sidebar TOC + readable paper */
+.layout {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px 20px 64px;
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; padding-top: 16px; gap: 14px; }
+}
+
+.toc-card {
+  position: sticky;
+  top: 122px;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 14px 14px 16px;
+  max-height: calc(100vh - 144px);
+  overflow-y: auto;
+}
+@media (max-width: 900px) {
+  .toc-card { position: static; max-height: none; }
+}
+.toc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.toc-list a {
+  display: block;
+  font-size: 0.84rem;
+  line-height: 1.35;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border-left: 2px solid transparent;
+  transition: background 100ms, color 100ms;
+}
+.toc-list a:hover {
+  background: var(--panel-alt);
+  color: var(--ink);
+  opacity: 1;
+}
+.toc-list a.toc-h3 {
+  padding-left: 18px;
+  font-size: 0.8rem;
+}
+
+/* Rendered Markdown article */
+.paper {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 30px 34px 40px;
+  min-width: 0;
+}
+@media (max-width: 640px) {
+  .paper { padding: 20px 16px 28px; border-radius: 10px; }
+}
+.md h1 {
+  font-size: 1.65rem;
+  line-height: 1.25;
+  font-weight: 740;
+  letter-spacing: -0.015em;
+  margin: 0 0 14px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--rule);
+}
+.md h2 {
+  font-size: 1.22rem;
+  line-height: 1.3;
+  font-weight: 700;
+  margin: 30px 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--rule);
+  scroll-margin-top: 126px;
+}
+.md h3 {
+  font-size: 1.02rem;
+  line-height: 1.35;
+  font-weight: 680;
+  margin: 22px 0 8px;
+  color: var(--crimson);
+  scroll-margin-top: 126px;
+}
+.md p { margin: 0 0 12px; }
+.md hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 24px 0;
+}
+.md ul, .md ol {
+  margin: 0 0 14px;
+  padding-left: 22px;
+}
+.md li { margin: 5px 0; }
+.md li > ul, .md li > ol { margin-top: 5px; margin-bottom: 4px; }
+.md strong { font-weight: 680; }
+.md code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  background: var(--code-bg);
+  padding: 1.5px 5px;
+  border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.md blockquote {
+  margin: 14px 0 16px;
+  padding: 12px 16px;
+  background: color-mix(in srgb, var(--crimson) 7%, var(--panel-alt));
+  border-left: 4px solid var(--crimson);
+  border-radius: 0 10px 10px 0;
+}
+.md blockquote p:last-child { margin-bottom: 0; }
+
+/* Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 12px 0 18px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--bg);
+}
+.md table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  line-height: 1.48;
+  font-variant-numeric: tabular-nums;
+}
+.md th, .md td {
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+.md thead th {
+  background: var(--panel-alt);
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.md tbody tr:last-child td { border-bottom: 0; }
+.md tbody tr:nth-child(even) { background: color-mix(in srgb, var(--panel) 55%, var(--bg)); }
+.md tbody tr:hover { background: color-mix(in srgb, var(--crimson) 5%, var(--panel)); }
+
+/* Eval grade badges */
+.grade {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  font-weight: 750;
+  padding: 0 6px;
+  border-radius: 999px;
+  vertical-align: baseline;
+  border: 1px solid currentColor;
+}
+.grade-great { color: var(--great); background: color-mix(in srgb, var(--great) 12%, transparent); }
+.grade-inacc { color: var(--inacc); background: color-mix(in srgb, var(--inacc) 12%, transparent); }
+.grade-mistake { color: var(--mistake); background: color-mix(in srgb, var(--mistake) 14%, transparent); }
+.grade-blunder { color: var(--blunder); background: color-mix(in srgb, var(--blunder) 14%, transparent); }
+.grade-rng { color: var(--rng); background: color-mix(in srgb, var(--rng) 14%, transparent); }
+
+.raw-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 26px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <a class="back-link" href="../index.html">&larr; Room Viewer</a>
+      <a class="brand-title" href="#overview">Nylocas Rotation Sheets &middot; p4v7c-ft-s0</a>
+    </div>
+    <div class="actions">
+      <button class="btn" id="theme-btn" type="button" aria-label="Toggle theme">Theme</button>
+    </div>
+  </div>
+  <div class="tabs-wrap">
+    <nav class="tabs" id="tabs" aria-label="Rotation sheets"></nav>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="toc-card" aria-label="On this page">
+    <div class="toc-head"><span>Sections</span></div>
+    <ul class="toc-list" id="toc"></ul>
+  </aside>
+  <main class="paper">
+    <article class="md" id="content">Loading rotation sheet&hellip;</article>
+    <div class="raw-bar">
+      <span id="source-note"></span>
+      <a id="raw-link" href="./README.md" target="_blank" rel="noopener">View raw Markdown</a>
+    </div>
+  </main>
+</div>
+
+<script id="fallback-docs" type="application/json">{"README.md": "# `p4v7c-ft-s0` Nylocas Duo Rotation Sheets (`2:57.6`, `3:02.4`, `3:07.2`, `3:16.8`)\n\nDetailed, tick-verified rotation breakdowns of the `p4v7c-ft-s0` (`v7c` ABI 12, `best.pt`) showcase recordings (`examples/manifest.json`), combining full replay telemetry (`type 4–123`) with Stockfish eval sidecar probabilities, expected-boss-tick (`expBoss`) swings, and move grades (`!`, `?!`, `?`, `??`, `🎲`).\n\n## Individual Rotation Sheets\n\n| Sample | Clock / Boss Tick | Seed | Stalls | Cycles > LB | Min Pillar HP | Rotation Sheet |\n|---|---:|---:|---:|---:|---:|---|\n| **`257`** | **`2:57.6`** (`296t`) | `4004332` | `3` (all late) | `+0` | `142` (SW) | [2:57.6 (`296t`)](./257_2m57s6_296t.md) |\n| **`302`** | **`3:02.4`** (`304t`) | `4000021` | `5` (all late) | `+2` (`2` W29 holds) | `100` (SE) | [3:02.4 (`304t`)](./302_3m02s4_304t.md) |\n| **`307`** | **`3:07.2`** (`312t`) | `4000003` | `4` (all late) | `+4` (`+4` end) | `73` (NW) | [3:07.2 (`312t`)](./307_3m07s2_312t.md) |\n| **`316`** | **`3:16.8`** (`328t`) | `4000050` | `9` (`1` W12 + `8` late) | `+8` (`1` early, `3` holds, `+4` end) | `77` (NW) | [3:16.8 (`328t`)](./316_3m16s8_328t.md) |\n\n---\n\n## Cross-Sample Scorecard & Divergence Summary\n\n| Metric | `257` (`296t`) | `302` (`304t`) | `307` (`312t`) | `316` (`328t`) |\n|---|---:|---:|---:|---:|\n| **Room Clear -> Boss Spawn** | `280t -> 296t` | `288t -> 304t` | `295t -> 312t` | `311t -> 328t` |\n| **Wave Stalls** | W29 ×2, W30 ×1 | W28 ×2, W29 ×1, W30 ×2 | W29 ×2, W30 ×2 | **W12 ×1**, W28 ×3, W29 ×1, W30 ×4 |\n| **Stockfish Accuracy (`R` / `M`)** | `84.4%` / `86.9%` | `83.5%` / `85.2%` | `80.3%` / `82.6%` | `83.7%` / `81.6%` |\n| **Eval Grades (`!` / `?!` / `?` / `??` / `🎲`)** | `15 / 1 / 0 / 0 / 1` | `11 / 0 / 1 / 1 / 1` | `19 / 1 / 5 / 1 / 0` | `11 / 9 / 1 / 1 / 2` |\n| **Natural Pops (age 52/55, unkilled)** | `24` | `24` | `30` | `27` |\n| **Ranged Attacks / Spec / End Spec** | `114` / `3` Zorya / `60%` | `117` / `3` Zorya / `60%` | `121` / `3` Zorya / `70%` | `126` / `3` Zorya / `70%` |\n| **Mage Attacks / Spec / End Spec** | `89` / `3` Bulwark / `50%` | `88` / `3` Bulwark / `60%` | `94` / `3` Bulwark / `50%` | `97` / `3` Bulwark / `60%` |\n| **Mage 2nd Ghost Thrall?** | **Yes** (`t=240`, SBS under Thrust) | No | No | **Yes** (`t=241`, SBS `t=217`) |\n| **Obligator Thrusts (3-tile line)** | `2` (`t=229` BIG, `t=278` 2-kill) | `0` | `1` (`t=292` finish) | `3` (`t=216`, `t=250` **3-kill 2-BIG**, `t=258` 2-kill) |\n| **Zero Rags / Zero Wrong Off-Prayer** | `0` / `0.0%` | `0` / `0.0%` | `0` / `0.0%` | `0` / `0.0%` |\n\n### Why These Four Seeds Diverged (`296t` -> `304t` -> `312t` -> `328t`)\n1. **`257` (`296t`, `+0` cycles over exact LB):** Textbook execution of every macro pillar — zero early stalls, 7-target W14 Dinh's #1, **9-hit / 2-BIG W22 Dinh's #2** from `S (3295,4245)`, **6-kill / 2-BIG W25 Dinh's #3**, a `-4.3t` favorable style flip on `W25 E` (`t=209`), and an exact cleanup sync where the final natural pops (`t=280`) finish on the same tick as the final kills.\n2. **`302` (`304t`, `+2` cycles):** Matches `257`'s pace through Wave 27 (including an **`!` 8-kill / 3-BIG Dinh's #3** at `t=207`), but `ranged` has one `??` idle tick at `t=104` (`+6.8t` transient swing) and W28 spawns at `28/24`, triggering two W28 stalls (`t=228, 232`) and 5 total late stalls (`W31` delayed `+8t` vs `257`).\n3. **`307` (`312t`, `+4` cycles):** Zero early stalls, **but** at `t=188` (W23) `mage` fires **Dinh's #2** onto `W22 E BIG` (`??`, `+6.0t` EV loss) instead of the SE split cluster, rolling only `10/16` on the BIG (`0` BIG kills!). That leaves extra bigs alive into W28–31 (`30` natural pops, NW pillar down to `73 HP`), and a late `t=289` duo target mis-pair drags cleanup to `t=295` (`312t` boss).\n4. **`316` (`328t`, `+8` cycles):** Compounded by **two major breakpoints**: (a) on `t=91` both players move off-cooldown instead of killing a nylo, causing a **Wave 12 stall (`t=92`, `12/12`)** that shifts every wave from W13 onward by `+4t`; and (b) at `t=191` `mage` fires **Dinh's #2** too far NE at `(3297,4247)` (`??`, `+3.4t` EV loss), catching only **6 melees / 3 kills (`42` dmg)** instead of 10+, leaving `W22 W BIG` untouched and snowballing into **8 late stalls** (`W28 ×3, W29 ×1, W30 ×4`) despite a heroic **3-target / 2-BIG Obligator Thrust** at `t=250`.\n\n---\n\n## General Bot Gameplay Playbook (Universal Across All 4 Runs)\n\n### 1. Pre-Room & Opener (`t=0..15`, Waves 1–3) — Deterministic Script\n- **`t=0` Dual Pre-Barrier Death Charge:** Both roles open with opt-in `t=0` pre-room Death Charge (`2` charges each, preserving the pre-room Arceuus swap with `0` stall).\n- **`t=1..2` Dual Thralls + Mutual Heal Other Swap (`t=2` & `t=12`):**\n  - `ranged` casts **Skeleton Thrall** at `t=1` (`t=1..224`), then casts **Heal Other** on `mage` at `t=2` (`mage 69/70 -> 99 HP`, `ranged -> 69/70 HP`).\n  - `mage` casts **Ghost Thrall** at `t=2` (`t=2..225`), opens W1–W3 East/South with Zorya 3t & Obligator Smash, and casts **Heal Other** back onto `ranged` at **`t=12`** (`ranged -> 99 HP`, `mage -> 69/70 HP`).\n  - *Why swap HP both ways?* `mage` wears **Amulet of Blood Fury** and heals passively off Dinh's Bulwark splashes (`+2` to `+6 HP` per spec, climbing to `77–80 HP`), while `ranged` has no sustain and gets a full `99 HP` buffer against late aggro/pop damage — and both Heal Other casts incur `0.0` hurt penalty and `0` weapon cooldown.\n- **Long-Range Chin Opener (`t=6`, `t=13/14`):** `ranged` throws 1-target Black Chinchompas at `W1 W` and `W2 E` purely for Chins' long attack range while traversing the room, hitting nylos before they reach Blowpipe range.\n- **Zorya Spec #1 (`t=9`, W2):** `ranged` immediately spends `50%` spec on `W2 W sm mage` (`100% -> 50%`), instantly collecting `+30%` from pre-room Death Charge (`80%` by `t=12`) while banking **3 empowered 2-tick Zorya shots** for Waves 5–8.\n\n### 2. Early-Mid Setup & Waves 13–14 (Waves 10–16)\n- **Wave 10 Triple-Chin Sweep (`t=69, 72, 75`):** Wave 10 spawns 6 ranged nylos (`2 W, 2 E [1 BIG], 2 S`). `ranged` executes the exact same 3-shot sweep in every run: West pair -> East big+small -> South pair (three `2x` splashes in 6 ticks).\n- **Wave 11–14 Zorya 2t Machine Gun:** `ranged` fires **Zorya Spec #2** (W8–W12) and **Zorya Spec #3** (W12–W14) to shred the all-mage Wave 11 and W13–14 mages at 2-tick speed (`Zorya 2t`), draining spec to `0–10%` and locking on **Lightbearer** to rebuild to `60–70%` by boss spawn. `ranged` never specs again after Wave 14.\n- **Why `mage` Hoards 100% Spec Until Wave 14 — Dinh's Bulwark #1 (`t=104/105/109`):**\n  - Wave 12 spawns 5 melees (including `S BIG melee`) and Wave 13 adds `E BIG melee AGGRO` + `S sm melee`. `mage` deliberately lets W12 small melees walk into the room while clearing mages, then steps to **dead Center `(3295/3296, 4248)`** the moment `W13 E BIG melee AGGRO` arrives adjacent.\n  - One Bulwark Bash deletes **6–7 melees (`55–72` dmg, 6–7 instant kills incl. `W13 E BIG`)**, drops alive count from `12–14 -> 4–7`, heals Blood Fury (`+2..+4 HP`), and prevents W14/W15 stalls.\n- **The Free SBS-Glide Trick (`t+1` after Bulwark):** Exactly **1 tick after Dinh's #1** (`t=105/106/110`), `mage` casts **Spellbook Swap (Arceuus)**. Because Bulwark has a **5-tick weapon cooldown**, the 3-tick SBS attack lock (`t+1..t+3`) is **completely hidden inside Bulwark's cooldown** (`0` lost attack ticks!). At `t+5`, `mage` casts **Death Charge** on the exact tick the weapon unlocks, swaps to **Lightbearer**, grabs `+30%` spec from two quick kills (`50% -> 80%`), and hits **`100%` spec** right before Wave 20–21!\n\n### 3. The Transition: Before & After Waves 19–20 (Waves 17–21)\n- **The 12-Cap Big Marathon (`W17–W20`):** Four consecutive all-big waves (`12` bigs total) spawn while the room cap is still **`12`**.\n- **Deliberate Natural-Pop Play on W17 Big Mages:** In `257`, `302`, and `307`, the bot deliberately **ignores `W17 S BIG mage` and `W17 W BIG mage`**, letting both naturally pop at **`t=175` (age 55)** — *after* Wave 21 (`t=168`) has raised the cap to `24`. Killing a big at W17–19 spawns 2 splits (`+1` net cap) during the tightest cap window; letting them sit saves 4–6 Zorya ticks and prevents W18–20 stalls!\n- **Pre-20 Clearing & Ring Discipline:** `ranged` holds Center/East with Blowpipe (clearing W18 big ranges + splits), `mage` Zorya-clears W19 big mages + Obligator-clears `W20 W BIG melee`, and swaps **`Lightbearer -> Ultor ring`** at `100%` spec (`t=160–171`).\n- **Wave 21 Cap Relief (`12 -> 24`):** `ranged` immediately throws a **2-target Chin** at the `W21 E` range pair (`t=170–177`), while `mage` finishes `W20 S BIG melee AGGRO` and prepares the room for the **Waves 22–25 Double-Bulwark**.\n\n### 4. Waves 22–26 — The Dinh's Bulwark Decision Architecture\n\nAcross all 4 recordings, **`mage` spends ALL THREE of its room specials on Dinh's Bulwark (`W14`, `W22/23`, `W25`)** — never Claws, never Zorya spec. Look at all 12 casts side-by-side:\n\n| Run | Dinh's #1 (W14) | Dinh's #2 (W22–23) | Dinh's #3 (W25) |\n|---|---|---|---|\n| **`257`** | `t=104` Center `(3296,4248)` -> `W13 E BIG` \\| **7 hits, 6 kills (1 BIG), 58 dmg, +2 HP** (`p=1.00`) | `t=186` **S `(3295,4245)`** -> `W21 S sm` \\| **9 hits, 7 kills (2 BIGs), 80 dmg, +4 HP** (`p=1.00`) | `t=208` Center `(3296,4247)` -> `W24 E BIG` \\| **6 hits, 6 kills (2 BIGs), 60 dmg, +2 HP** |\n| **`302`** | `t=104` Center `(3296,4248)` -> `W13 E BIG` \\| **7 hits, 7 kills (2 BIGs), 72 dmg, +4 HP** (`p=1.00`) | `t=186` **S `(3295,4246)`** -> `W21 S sm` \\| **8 hits, 7 kills (1 BIG), 72 dmg, +0 HP** (`p=1.00`) | `t=207` Center `(3295,4248)` -> `W23 S BIG` \\| **`!` 8 hits, 8 kills (3 BIGs), 86 dmg, +6 HP** (`p=0.93`) |\n| **`307`** | `t=105` Center `(3295,4248)` -> `W13 E BIG` \\| **6 hits, 6 kills (1 BIG), 56 dmg, +2 HP** (`p=1.00`) | `t=188` S `(3296,4246)` -> `W22 E BIG` \\| **`??` (+6.0t)** 8 hits, 6 kills (**0 BIGs**), 62 dmg, +5 HP (`p=0.15`) | `t=206` Center `(3295,4249)` -> `W23 S BIG` \\| **7 hits, 5 kills (2 BIGs), 66 dmg, +3 HP** (`p=0.96`) |\n| **`316`** | `t=109` Center `(3295,4248)` -> `W13 E BIG` \\| **6 hits, 6 kills (1 BIG), 55 dmg, +4 HP** (`p=1.00`) | `t=191` Center `(3297,4247)` -> `W22 E BIG` \\| **`??` (+3.4t)** **6 hits, 3 kills (1 BIG), 42 dmg, +0 HP** (`p=0.00`) | `t=211` Center `(3295,4248)` -> `W23 S BIG` \\| **6 hits, 5 kills (1 BIG), 62 dmg, +6 HP** (`p=0.94`) |\n\n**The 4 Rules Behind the Bot's Dinh's Decisions in Waves 22–26:**\n1. **Timing Dinh's #2 (`W22`, `t=186` nominal) on the Style-Flip Convergence:** At `t=181–186`, `W22 E BIG mage AGGRO` flips to **melee** (`+5t` after `t=176` spawn) just as `W22 W BIG melee`, `W22 S` smalls, `W21 S` melees, and `W17–20` melee splits are all simultaneously melee inside the room. Standing at **South-Center `(3295, 4245–4246)`** and clicking **`W21 S sm melee AGGRO`** keeps both East (`d=4`) and West (`d=5`) W22 BIGs inside the `d_sw <= 5` splash radius while maximizing the `<= 8`-target cap! Standing too far East/North (`316` at `(3297,4247)`) drops West targets out of range and loses 3.4+ ticks.\n2. **Immediate Lightbearer Swap (`t+1..t+2` after Dinh's #2):** `mage` swaps `Ultor -> Lightbearer` right after Dinh's #2 (`50%` spec) so passive 25t-cycle spec regen is already ticking while waiting for Wave 25.\n3. **Timing Dinh's #3 (`W25`, `t=206–211`) on the W24 Triple-Aggro + W23 S Flip:** Wave 24 spawns `E BIG melee`, `S BIG mage`, and `W BIG range` (all aggro). Five ticks later, `W24 W BIG` flips to **melee** while `W23 S BIG` has ALSO flipped to **melee** right at Center! Dropping Dinh's #3 from **Center `(3295/3296, 4247–4249)`** (`50% -> 0%`) can **one-shot up to THREE aggro BIGs simultaneously** (`302` `t=207`: `W23 S + W24 E + W24 W` + 5 smalls = `86` dmg!).\n4. **Free SBS-Glide #2 (`t+1` after Dinh's #3) -> Death Charge #2 (`t+5`):** Exactly like W14, `mage` buries the 3-tick SBS lock inside Bulwark #3's 5-tick cooldown (`t=207/208/209/212`), casts Death Charge #2 at `t+5`, and rides `+30%` DC + Lightbearer regen back to **`50–60%` spec (`60%+` projected at boss spawn)**!\n\n### 5. Waves 27–31 & Cleanup\n- **Natural-Pop Synchronization:** Rather than chasing every W26–W29 pillar nylo, the bot prioritizes **new spawns + W29–W31 waves + aggros** and lets `12–16` late pillar/split nylos naturally expire at `t=271–280` (`257`/`302`) or `t=271–296` (`307`/`316`) without creating fresh splits.\n- **Selective Second Ghost Thrall (`257` & `316`):** When `mage` gets a free SBS window (e.g., `t=230` under a 5-tick **Obligator Thrust** in `257`, or `t=217` right after DC #2 in `316`), `mage` recasts Ghost Thrall around `t=240–241` right after the `t=2` thrall expires (`t=226`), adding extra passive DPS through cleanup.\n- **Obligator Thrust Line Snipes:** Used opportunistically on W26–W31 whenever 2–3 melees align on a 3-tile cardinal ray or a `16-HP` big benefits from Thrust's `+20%` big-nylo max hit (peaking in `316` at `t=250`: 1 swing, **3 kills including 2 BIGs**).\n", "257_2m57s6_296t.md": "# Rotation Sheet — `257` (`2:57.6` / `296t` Boss Spawn)\n\n- **Source:** `boss_296t.json` · `boss_296t.eval.json` · Seed `4004332` (`p4v7c-ft-s0`, `best.pt`)\n- **Result:** **CLEAR — Boss at `296t` (`2:57.6`)**, Room Clear `280t`, **`+0` cycles above exact lower bound (`296t`)**, `3` late stalls (`W29 ×2`, `W30 ×1`), `0` early stalls, `0` audit violations.\n- **Pillars (min / final):** `NW 163`, `NE 182`, **`SW 142`**, `SE 178` (zero pillar danger).\n- **Eval Accuracy & Moments:** `ranged 84.4%`, `mage 86.9%` · `15` Great (`!`), `1` Inaccuracy (`?!`), `0` Mistakes (`?`), `0` Blunders (`??`), `1` Lucky RNG (`🎲` `t=209` `-4.3t`).\n- **Totals:**\n  - **`ranged`:** `114` atks (`BP 74`, `Tome 29`, `Chins 7`, `Claws 4`), `3` Zorya specs (`12` spec/empowered casts), `875` dmg, `94` kills, `0` rags, `min HP 69`, `end spec 60%`. Spells: `Thrall 1`, `Heal Other 1`, `Pre-DC 1`.\n  - **`mage`:** `89` atks (`Tome 45`, `Obligator 27 [2 Thrusts]`, `Darts 14`, `Bulwark 3`), `3` Bulwark specs (`4.40x` AoE), `880` dmg, `87` kills, `0` rags, `min HP 69`, `end spec 50%` (`60%` projected at boss). Spells: `Thrall 2`, `DC 2 (+1 Pre-DC)`, `SBS 3`, `Heal Other 1`.\n\n---\n\n## Phase 1: Opener & Early Rhythm (`t=0` & Waves 1–9)\n\n| Wave / Window | Tick | Alive / Cap | `ranged` Key Actions & Positioning | `mage` Key Actions & Positioning | Notes / Decisions |\n|---|---:|---:|---|---|---|\n| **Pre-Room** | `0–3` | `0/12` | `t=0` Pre-DC (LB); `t=1` **Skeleton Thrall** `@NW`; `t=2` **Heal Other -> mage** (`99->69 HP`) | `t=0` Pre-DC (Ultor); `t=2` **Ghost Thrall** `@W` (`69->99 HP`) | Mutual HP setup; both thralls live through `t=224/225`. |\n| **W1–W3** | `4–15` | `3->7/12` | `t=6` Chin `W1 W` (range); `t=9` **Zorya Spec #1** `W2 W` (`100->65%` w/ DC); `t=13` Chin `W2 E` (`80%` spec) | `t=5` Tome `W1 S`; `t=12` **Heal Other -> ranged** (`99->69 HP`) + Tome `W3 E`; `t=15` Oblig `W1 E` | `ranged` banks 3 empowered 2t Zorya charges & recovers to `80%` spec via Pre-DC; `ranged` restored to `99 HP`. |\n| **W4–W5** | `16–35` | `9->8/12` | `t=17` Claws `W2 S`; `t=21–29` BP `W3 S`, `W5 W BIG`, `W4 W`; `t=31` **Zorya 2t #1** `W4 split` | `t=18,21` Tome `W4 S BIG`, `W5 E`; `t=24,27` Oblig `W4 E`; `t=30` Tome `W4 split`; `t=33` Oblig `W3 W` | Clean lane splitting: `ranged` anchors West/South, `mage` handles East/Center. |\n| **W6–W7** | `36–51` | `6->8/12` | `t=36` Claws `W5 S`; `t=40` **Zorya 2t #2** `W6 W`; `t=42–46` BP `W6 S` + `W7 S BIG`; `t=49` Claws `W7 E` | `t=36,39` Tome `W5 splits`; `t=43` Oblig `W6 E BIG`; `t=46` Tome `W7 S`; `t=49` Oblig `W7 E` | Double-tap on `W7 E` (`t=49`) keeps room low (`6/12` into W8). |\n| **W8–W9** | `52–67` | `6->9/12` | `t=53` **Zorya 2t #3** `W6 split`; `t=55` **Zorya Spec #2** `W8 W BIG` (`90->40%`); `t=58–67` BP `W7/W8` splits + `W9 W BIG` (`50%`) | `t=52` Oblig `W6 split`; `t=56` Tome `W9 E`; `t=59` Darts `W7 split`; `t=62,65` Oblig `W8 S`, `W9 W` | `t=55` Spec #2 reloads 3 empowered 2t shots specifically for the incoming Wave 11 all-mage wave. |\n\n---\n\n## Phase 2: Lead-Up, Peak & Aftermath of Waves 13–14 (Waves 10–16)\n\n> **Key Decision Window (`t=68..119`):** Three consecutive single-style swarm waves (`W10` range, `W11` mage, `W12` melee) feed directly into the dense `W13–W15` mixed waves under the tight `12`-nylo cap. The bot solves this without a single stall using **(1) W10 Triple-Chin -> (2) W11–14 Zorya 2t burst -> (3) W14 Center Dinh's #1 + free SBS-glide into Death Charge #1**.\n\n### Wave-by-Wave Breakdown (`W10–W16`)\n- **W10 (`t=68`, `11/12`):** `ranged` runs the **Triple-Chin Sweep**: `t=69` Chin `W10 W` (`2x` splash), `t=72` Chin `W10 E BIG` (`2x` splash), `t=75` Chin `W10 S` (`2x` splash). `mage` cleans W9/W8 splits (`t=68,71,74`).\n- **W11 (`t=76`, `12/12`):** `mage` tags a low W10 W range with Darts (`t=76`, **`!` Great**), then switches to Zorya (`t=80,83`). `ranged` finishes `W10 E BIG` (`t=78`), then unleashes **empowered Zorya 2t** on `W11 W BIG` (`t=80`, **`!` Great**) and `W11 E` (`t=82`, **`!` Great**).\n- **W12 (`t=84`, `11/12`, all-melee):** `ranged` finishes W11 (`t=84` Zorya 2t) and fires **Zorya Spec #3** (`t=86`, `60->10%`) on a W10 mage split to bank its final 3 empowered 2t shots for W13–14, then locks on Lightbearer for the rest of the room. **Crucially, `mage` does NOT chase the 5 W12 melees** — it keeps shooting mage splits (`t=86,90`) so the W12 melees walk inward toward Center!\n- **W13 (`t=92`, `12/12`):** `ranged` clears West (`t=93` Zorya 2t `W13 W mage`, `t=96,98` BP `W13 W range`). `mage` kills `W11 split` (`t=94`) and **softens/pops `W12 S BIG melee` (`t=97`)** so its splits enter Center before W14.\n- **W14 (`t=100`, `14/12`, `expBoss 313.8`):**\n  - `t=100–103`: `ranged` BP `W13 S` (`!`) + Zorya 2t `W14 W` (`!`), `mage` Tome `W14 W` (`!`).\n  - **`t=104` — DINH'S BULWARK #1 (`p_act = 1.00`, `Center (3296,4248)` -> `W13 E BIG melee AGGRO`):**\n    - `Spec`: `100% -> 50%` (Ultor) · `Alive`: **`13 -> 7`** · `Blood Fury`: `69 -> 71 HP (+2)` · **7/7 melees in `d <= 5` hit, 6 INSTANT KILLS (incl. `W13 E BIG` one-shot `-16`), `58` total dmg!**\n    - Killed: `#40059` (`W13 E BIG`), `#40050/#40051/#40053` (`W12` smalls), `#40061` (`W13 S`), `#40069` (`W12 split`); damaged `#40054` (`8->6`).\n  - **`t=105` — Free SBS-Glide (Arceuus):** Cast 1 tick after Bulwark so the 3-tick SBS attack lock is completely absorbed by Bulwark's 5-tick cooldown! Same tick, `ranged` (`!`, `-6.0t`) one-shots `W12 S split 2` with BP and `t=107` fires its final empowered Zorya 2t on `W14 S`.\n- **W15–W16 (`t=108–119`, `12->10/12`):**\n  - `t=109`: `mage` casts **Death Charge #1** on the exact tick weapon cooldown clears + immediately Obligator-kills damaged `#40054` (`50->65%`), then kills `W14 W melee` at `t=112` (`65->80%`) and swaps **`Ultor -> Lightbearer`** at `t=113`!\n  - `ranged` & `mage` cleanly mop W15/W16 smalls (`10/12` entering W17).\n\n---\n\n## Phase 3: The Transition — Before & After Waves 19–20 (Waves 17–21)\n\n> **Key Decision Window (`t=120..175`):** Four all-big waves (`W17` mages, `W18` ranges, `W19` mages, `W20` melees+mage) spawn under the `12`-cap before `W21` doubles cap to `24`.\n\n- **W17 (`t=120`, `11/12`, `5` bigs):** `ranged` finishes `W14 E BIG` (`t=120,122`) and W16 smalls (`t=124,126`), then teams up with `mage` on `W17 E BIG` (`t=127–128`). **Deliberate Skip:** Both players completely ignore `W17 S BIG` (`#40082`, 1 hit at `t=135/138` leaving 9 HP) and `W17 W BIG` (`#40083`, untouched) — letting BOTH **naturally pop at `t=175` (age 55)** *after* W21 raises the cap to 24!\n- **W18 (`t=132`, `11/12`, `6` bigs):** `ranged` clears W14/W15 splits and starts on `W18 E BIG` (`t=139`); `mage` hits `90%` spec on LB (`t=138`) and finishes melee splits.\n- **W19 (`t=140`, `12/12`, `8` bigs — Pre-Transition Peak):**\n  - `t=141–149`: `ranged` stays anchored at **Center `(3297,4247–4248)`** machine-gunning Blowpipe across all three W18 BIG ranges (`#40090, #40088, #40089`) while `mage` assists with Dragon Darts (`t=141,143,146`) before swapping to Zorya (`t=148,151`) for `W19 W BIG` & `W19 E BIG`. `ranged` switches to Zorya (`t=151`) for `W19 S BIG`.\n- **W20 (`t=152`, `13/12`, `10` bigs — Transition Wave, `16t` duration):**\n  - `t=154–158`: `mage` finishes `W19 E BIG` (`t=154,157`), while `ranged` sweeps W18 splits (`t=154,156`) and snipes **`W20 E BIG` after its range flip (`t=158`)**.\n  - `t=160–166`: `mage` clears **`W20 W BIG melee` (`t=160,163`)**, hits **`100%` spec at `t=166`**, and immediately swaps **`Lightbearer -> Ultor ring`**! `ranged` clears W18–19 mage splits from East.\n- **W21 (`t=168`, `21/24` — Cap Doubles!):**\n  - `mage` pops `W20 S BIG` (now melee aggro) at `t=169` and clears mage splits (`t=172,175`).\n  - `ranged` finishes W19/W20 splits and throws a **`!` Great 2-target Black Chinchompa** at `t=175` onto `W21 E sm range` (`#40113 + #40114`), keeping `alive` manageable (`23/24`) as W22 spawns.\n\n---\n\n## Phase 4: Waves 22–26 — The Dinh's Bulwark Spec Decisions (Core Highlight)\n\n> **Why Two Bulwark Specs in 22 Ticks (`t=186` & `t=208`)?**\n> Waves 21–24 flood the room with melee smalls (`W17–21` splits + `W21 S` + `W22 S` flips) AND four melee-phase BIGs (`W22 W`, `W22 E` flip, `W24 E`, `W24 W` flip). `mage` executes **Dinh's #2** from South-Center at `t=186` (`100->50%`), swaps straight to **Lightbearer** (`t=188`), and drops **Dinh's #3** from dead Center at `t=208` (`50->0%`) followed by **SBS -> Death Charge #2**!\n\n### Dinh's Bulwark #2 — `t=186` (Wave 22) · `S (3295, 4245)` -> `W21 S sm melee AGGRO (#40116)`\n- **State before cast:** `Alive = 15` (`11` melee inside `d <= 5`!), `Spec = 100% -> 50%` (Ultor), `Mage HP = 71 -> 75 (+4 Blood Fury)`.\n- **Stockfish Eval:** **`p_act = 1.00`** (100% consensus optimal play; `#2` option is `Move` at `0.00`).\n- **Why this exact tick & tile (`(3295, 4245)`)?**\n  1. `W22` spawned at `t=176`. By `t=186` (`+10t`), **`W22 E BIG` (`#40125`) has flipped to melee** and walked to `d=4`, **`W22 W BIG` (`#40128`)** is inside the room at `d=5`, and **`W22 S` smalls (`#40126, #40127`)** have flipped melee right at `d=2`!\n  2. Stepping down to `(3295, 4245)` puts **all 11 melees** (South, SW, SE, East-Center, AND West BIG) inside the `d_sw <= 5` square — maxing out Bulwark's 8-target splash cap + primary!\n- **Exact Hit Breakdown (`9` hits, `7` INSTANT KILLS incl. `2` BIGs, `80` total dmg, `Alive 15 -> 8`):**\n  - **KILLS (`7`):** `*PRI* #40116` (`W21 S sm AGGRO`, `-8`), **`#40125` (`W22 E BIG AGGRO`, `-16`)**, **`#40128` (`W22 W BIG`, `-16`)**, `#40126` (`W22 S`, `-8`), `#40127` (`W22 S`, `-8`), `#40108` (`W19 split`, `-8`), `#40121` (`W17 split`, `-8`).\n  - **DAMAGED (`2`):** `#40115` (`W21 S`, `8->4`), `#40112` (`W20 split`, `8->4`).\n  - **Unselected (over cap):** `#40109`, `#40105` (`W19` splits — left to naturally pop later!).\n- **Immediate Follow-up (`W23–W24`, `t=188–203`):** `t=188` `mage` swaps **`Ultor -> Lightbearer`**; `ranged` hits `W23 E BIG` (`t=189`), throws a W23 West Chin (`t=192`), and sweeps W21–22 range splits (`t=195–203`); `mage` clears `W23 S BIG` (`t=193`) and `W24 S BIG mage AGGRO` (`t=199,202`) from South while letting W24 E/W BIGs converge toward Center.\n\n### Dinh's Bulwark #3 — `t=208` (Wave 25) · `Center (3296, 4247)` -> `W24 E BIG melee AGGRO (#40139)`\n- **State before cast:** `Alive = 14` (`9` melee inside `d <= 5`!), `Spec = 50% -> 0%` (Lightbearer), `Mage HP = 75 -> 77 (+2 Blood Fury)`.\n- **Stockfish Eval:** `top = Bulwark -> W24 W (0.96)` vs played `Bulwark -> W24 E (0.0002)` — functionally identical splash geometry (`0` EV penalty; both `W24 E` and `W24 W` die on the same tick!).\n- **Why this exact tick (`t=208`)?**\n  1. `W24 W BIG range AGGRO` (`#40141`) spawned at `t=196` and flipped to **melee**; by `t=208`, BOTH `W24 E BIG` (`d=1`) and `W24 W BIG` (`d=3`) are melee aggros converging on Center alongside `W23` melee splits (`#40143–40145`) and the half-HP `#40112` from Dinh's #2!\n  2. Timing it at `t=208` leaves `100%` of the remaining room (`t=208 -> 296`, `88` ticks) for `DC #2 (+30%)` + `Lightbearer` (`+30%` over `75t`) to hit **`60%` projected boss spec**.\n- **Exact Hit Breakdown (`6` hits, `6` INSTANT KILLS incl. `2` BIG AGGROs, `60` total dmg, `Alive 14 -> 7`):**\n  - **KILLS (`6`):** `*PRI* #40139` (**`W24 E BIG AGGRO`, `-16`**), **`#40141` (`W24 W BIG AGGRO`, `-16`)**, `#40143/#40144/#40145` (`W23` splits, `-8` each), `#40112` (`W20` split, `-4`).\n  - **Ignored (popping immediately!):** `#40104` popped `t=209`, `#40105` popped `t=210` — zero wasted hits on dying nylos!\n- **Immediate Follow-up (`t=209–215`):**\n  - **`t=209` — Free SBS-Glide #2 (Arceuus):** Buried in Bulwark #3's 5-tick cooldown! Same tick, **`🎲` Lucky Style Flip (`-4.3t`)** on `W25 E BIG` (`#40146`, drops `expBoss` from `311.3 -> 306.0`!).\n  - **`t=213` — Death Charge #2:** Cast right as cooldown ends + `mage` finishes `W25 E BIG` (`t=213`), then `W25 W BIG` (`t=216`, `25->40%`) for full DC recovery (`+30%`).\n\n---\n\n## Phase 5: Endgame, Holds, Natural Pops & Cleanup (Waves 27–31 -> Boss `296t`)\n\n- **W27 (`t=216`, `18/24`):** `ranged` swaps `LB -> Ultor` at `50%` spec (guaranteed `60%` at boss!). One minor `?!` inaccuracy at `t=217` (`ranged` moves off-cooldown instead of Tome `W24 E split 1`, `+1.1t`). Both players focus `W25/W26/W27` aggro bigs (`#40148, #40153, #40159`).\n- **W28 (`t=224`, `24/24`):** `mage` Tome (`!`, `t=224`) + Darts (`t=227`), `ranged` BP `W27 S BIG` + splits (`t=225,227`). **Zero W28 stalls!**\n- **W29 (`t=228`, `27/24` -> Stalls at `t=232` [25/24] & `t=236` [25/24]):**\n  - **`t=229` — Obligator Thrust #1 + Free SBS-Glide #3 (`t=230`):** `mage` uses **Obligator Thrust** (`5t`, `+20%` vs bigs) to **one-shot `W26 S BIG melee` (`#40152`, `-16`)**, and **1 tick later (`t=230`) casts SBS (Arceuus)** — once again absorbing the 3-tick SBS lock inside Thrust's 5-tick cooldown!\n  - `t=232–239`: Four consecutive **`!` Great** plays (`ranged` BP `t=232,237`; `mage` Tome `t=234`, Obligator `t=237`, hitting `50%` spec -> swaps `LB -> Ultor` at `t=239`).\n- **W30 (`t=240`, `25/24` -> Stall at `t=244` [24/24]):**\n  - **`t=240` — 2nd Ghost Thrall Recast:** `mage` casts **Ghost Thrall #2** (`14t` after Thrall #1 expired at `t=226`) + Obligator `W29 S BIG` on the same tick!\n  - `ranged` chains two **`!` Great** Tomes (`t=242,245`) to break the `24/24` cap cleanly for W31 at `t=248`.\n- **W31 & Cleanup (`t=248..280`, `29/24 -> 0`):**\n  - `t=248–276`: `ranged` anchors Center (`(3295–3296, 4247–4249)`) mowing down W30–W31 range/mage spawns with BP/Tome (reaching `60%` spec at `t=265`), while `mage` clears W30–W31 melee/mage spawns from S -> Center.\n  - **Natural-Pop Sync (`t=267–280`):** `14` ignored pillar/split nylos (`W26 E BIG`, `W27 E/W BIGs`, `W28` smalls, `W29 E`) pop cleanly across `t=267–280` without creating extra splits!\n  - **`t=278` — Double-Kill Finisher:** `ranged` Claws `W30 split` (`NE`) while `mage` fires **Obligator Thrust #2** (`NW`, **2-target double kill** `#40199 + #40205`), taking one harmless `-15 HP` pop on `ranged` (`99->84 HP`) at `t=279`. Room clears at **`t=280`** -> **Boss spawns `296t` (`2:57.6`)!**\n\n---\n\n## Notable Eval Moments Ledger (`boss_296t.eval.json`)\n\n| Tick | Wave | Role | Grade | Event / Why It Mattered |\n|---:|---:|---|---|---|\n| `80, 82` | W11 | `ranged` | `!` | Empowered Zorya 2t burst on `W11 W BIG` & `W11 E` keeps W11–12 stall-free. |\n| `100–105` | W14 | Both | `!` ×4 | Coordinated W14 clear around `t=104` Dinh's #1 (`t=105` BP `-6.0t` prevents W15 cap crunch). |\n| `175` | W21 | `ranged` | `!` | 2-target East Chin (`W21 E`) immediately relieves W21/W22 cap. |\n| `209` | W26 | RNG | `🎲` | Favorable style flip on `W25 E BIG` (`-4.3t` `expBoss` jump `311 -> 306`). |\n| `217` | W28 | `ranged` | `?!` | Moved off-cooldown instead of Tome `W24 E split 1` (`+1.1t`, only inaccuracy of entire raid). |\n| `232–245` | W29–30 | Both | `!` ×6 | Cleanest possible late stall-breaking sequence -> `+0` cycles above exact lower bound. |\n", "302_3m02s4_304t.md": "# Rotation Sheet — `302` (`3:02.4` / `304t` Boss Spawn)\n\n- **Source:** `boss_304t.json` · `boss_304t.eval.json` · Seed `4000021` (`p4v7c-ft-s0`, `best.pt`)\n- **Result:** **CLEAR — Boss at `304t` (`3:02.4`)**, Room Clear `288t`, **`+2` cycles above exact LB (`296t`)** (`0` early, `2` W28/29 holds, `+0` end), `5` late stalls (`W28 ×2`, `W29 ×1`, `W30 ×2`), `0` audit violations.\n- **Pillars (min / final):** `NW 159`, `NE 120`, `SW 201`, **`SE 100`** (all healthy).\n- **Eval Accuracy & Moments:** `ranged 83.5%`, `mage 85.2%` · `11` Great (`!`), `0` Inaccuracies (`?!`), `1` Mistake (`?`), `1` Blunder (`??`), `1` Lucky RNG (`🎲` `t=208` `-4.0t`).\n- **Totals:**\n  - **`ranged`:** `117` atks (`BP 76`, `Tome 29`, `Chins 6`, `Claws 6`), `3` Zorya specs, `882` dmg, `94` kills, `0` rags, `min HP 70`, `end spec 60%`. Spells: `Thrall 1`, `Heal Other 1`, `Pre-DC 1`.\n  - **`mage`:** `88` atks (`Tome 57`, `Obligator 25 [0 Thrusts]`, `Bulwark 3`, `Darts 3`), `3` Bulwark specs (**`6.33x` AoE — highest of all 4 runs!**), `856` dmg, `84` kills, `0` rags, `min HP 70`, `end spec 60%`. Spells: `Thrall 1`, `DC 2 (+1 Pre-DC)`, `SBS 2`, `Heal Other 1`.\n\n---\n\n## Phase 1: Opener & Early Rhythm (`t=0` & Waves 1–9)\n\n| Wave / Window | Tick | Alive / Cap | `ranged` Key Actions & Positioning | `mage` Key Actions & Positioning | Notes / Decisions |\n|---|---:|---:|---|---|---|\n| **Pre-Room** | `0–3` | `0/12` | `t=0` Pre-DC (LB); `t=1` **Skeleton Thrall** `@NW`; `t=2` **Heal Other -> mage** (`99->70 HP`) | `t=0` Pre-DC (Ultor); `t=2` **Ghost Thrall** `@W` (`70->99 HP`) | Identical opener script to `257`. |\n| **W1–W3** | `4–15` | `3->8/12` | `t=6` Chin `W1 W` (didn't 1-shot -> `t=12` BP finish); `t=9` **Zorya Spec #1** `W2 W` (`100->50->80%` w/ DC); `t=14` Chin `W2 E` | `t=5` Tome `W1 S`; `t=12` **Heal Other -> ranged** (`99->70 HP`) + Tome `W3 E`; `t=15` Oblig `W1 E` | Because `W1 W` survived Chin (`6 HP`), `ranged` spent 1 extra BP tick (`t=12`) before Chin `W2 E` (`t=14`). |\n| **W4–W5** | `16–35` | `9->8/12` | `t=17` Claws `W2 S`; `t=21–27` BP `W3 S`, `W5 W BIG`, `W4 W`; `t=29,33` Claws `W5 S`, `W4 split` (`90%` spec) | `t=18,21` Tome `W4 S BIG`, `W5 E`; `t=24,28` Oblig `W4 E`, `W3 W` (left `7 HP`, pops `t=64`); `t=31,34` Tome `W4/W5` splits | `ranged` holds all 3 empowered Zorya 2t charges from Spec #1 until W9–W11! |\n| **W6–W9** | `36–67` | `6->10/12` | `t=37` Claws `W5 split`; `t=41–46` BP `W6 S`, `W7 S BIG`; `t=52` Claws `W6 split`; `t=56` **Zorya 2t #1** `W8 W BIG`; `t=58–65` BP (`100%` spec -> brief Ultor swap `t=61–65`); `t=67` **Zorya 2t #2** | `t=38` Tome `W6 W`; `t=43,49` Oblig `W6 E BIG`, `W7 E`; `t=46` Tome `W7 S`; `t=52,55,58,61,64,67` Obligator chain clearing W6–W9 melees | Unlike `257`, `ranged` does **not** Zorya-spec on W8 — it sits at `100%` spec entering W10 and fires Spec #2 & #3 back-to-back on W11 & W13! |\n\n---\n\n## Phase 2: Lead-Up, Peak & Aftermath of Waves 13–14 (Waves 10–16)\n\n> **Key Decision Window (`t=68..119`):** Even with `ranged` entering W10 at `100%` spec and saving Zorya Specs #2–3 for W11/W13, the room reaches `15/12` on W13 and W14 — and gets completely reset by a **7-for-7, 2-BIG Dinh's Bulwark #1 (`72` dmg)** at `t=104`!\n\n### Wave-by-Wave Breakdown (`W10–W16`)\n- **W10 (`t=68`, `11/12`):** Identical **Triple-Chin Sweep** (`t=69` W pair, `t=72` E big+sm, `t=75` S pair — three `2x` splashes). `mage` clears W8/W9 mages (`t=70,73`).\n- **W11 (`t=76`, `12/12`):** `ranged` finishes `W10 E BIG` (`t=78`), spends its last W2 empowered shot (`t=80`), then triggers **Zorya Spec #2 (`t=82`, `100->50%`, `W11 S`)** to feed 2t shots into W12!\n- **W12 (`t=84`, `12/12`, all-melee):** `ranged` fires 2t empowered Zoryas (`t=85,87 [!],91`) clearing `W11 W BIG` + W10 split; `mage` shoots W11 mages (`t=85 [? +1.6t suboptimal target], 88, 91`) and **ignores all 5 W12 melees** (even `W12 S BIG melee` `#40052`!) to stack them for W14 Bulwark!\n- **W13 (`t=92`, `15/12`):** `ranged` fires **Zorya Spec #3 (`t=93`, `50->0%`, `W13 W mage`)** and BP-clears W11/W13 range (`t=96,98`). `mage` finishes W11 mages (`t=94 [!], 97`).\n- **W14 (`t=100`, `15/12`, `expBoss 314.9`):**\n  - `t=100–102`: `ranged` BP `W13 S` + Zorya 2t `W14 S`; `mage` Tome `W14 W` (`!`).\n  - **`t=104` — DINH'S BULWARK #1 (`p_act = 1.00`, `Center (3296,4248)` -> `W13 E BIG melee AGGRO`):**\n    - `Spec`: `100% -> 50%` (Ultor) · `Alive`: **`12 -> 4`!** · `Blood Fury`: `70 -> 74 HP (+4)` · **7/7 melees hit, 7 INSTANT KILLS incl. TWO BIGs (`W13 E BIG` + `W12 S BIG`), `72` total dmg!**\n    - Killed: `#40057` (**`W13 E BIG`**), `#40052` (**`W12 S BIG`**), `#40050/#40051/#40053/#40054` (`W12` smalls), `#40059` (`W13 S`). Because `mage` left `W12 S BIG` untouched on W13, Bulwark #1 wiped **the entire Wave 12 melee wave + Wave 13 melees in ONE tick**!\n    - *(Same tick `t=104`: `ranged` has a `??` idle-ready tick instead of BP `W14 S-W`, `+6.8t` transient swing, quickly absorbed because Bulwark #1 dropped alive count to 4!)*\n  - **`t=105` — Free SBS-Glide (Arceuus):** Absorbed inside Bulwark #1's 5-tick cooldown!\n- **W15–W16 (`t=108–119`, `11->12/12`):**\n  - `t=109`: `mage` casts **Death Charge #1** -> `t=110` Oblig `W14 W` (`50->65%`) -> `t=111` **`Ultor -> Lightbearer`** -> `t=113,115` Darts (`65->80%`) -> `t=117` Oblig `W15 W`. `ranged` clears W15 E + W13 splits.\n\n---\n\n## Phase 3: The Transition — Before & After Waves 19–20 (Waves 17–21)\n\n- **W17 (`t=120`, `10/12`, `5` bigs):** `ranged` kills `W14 E BIG` (`t=120,122`), W16 smalls (`t=124–128`), and uses its final Zorya 2t on `W17 E BIG` (`t=130`, **`!` Great**). Just like `257`, **BOTH `W17 S BIG` (`#40082`) and `W17 W BIG` (`#40083`) are completely ignored and left to naturally pop at `t=175`!**\n- **W18 (`t=132`, `11/12`, `6` bigs):** Both players clean W14–15 mage splits (`t=132–138`), keeping `alive` at `12/12` entering W19.\n- **W19 (`t=140`, `12/12`, `8` bigs — Pre-Transition):** `ranged` anchors at **Center `(3297,4248)`** clearing W17 split + `W18 E BIG` (`t=143,145`) + `W18 S BIG` (`t=147,149`) while `mage` tags `W18 W BIG` with Darts (`t=141`), hits `W19 S BIG` (`t=144`) & `W19 W BIG` (`t=150`), and pops `W17 split` (`t=147`).\n- **W20 (`t=152`, `12/12`, `10` bigs — Transition):** `mage` clears `W19 E BIG` (`t=153`), finishes `W19 S BIG` (`t=156`), clears W18 split (`t=159`, hitting **`100%` spec -> swaps `LB -> Ultor` at `t=161`**), and kills `W20 W BIG melee` (`t=162`). `ranged` kills `W20 E BIG` on its range flip (`t=157`) and cleans W19 range splits.\n- **W21 (`t=168`, `22/24` — Cap Doubles!):** `mage` immediately pops `W20 S BIG` (now melee aggro, `t=168`) and clears W20 mage splits (`t=171,174`). `ranged` clears W19/W20 splits (`t=168–174`), holding its W21 East Chin for `t=177` (first tick of W22).\n\n---\n\n## Phase 4: Waves 22–26 — The Dinh's Bulwark Spec Decisions (Core Highlight)\n\n> **Hallmark of `302`:** `mage` achieves a **`6.33x` Bulwark AoE average (`22` kills across 3 Bulwark specs, including `6` BIG kills!)**, highlighted by an **`!` Great 8-for-8, 3-BIG-AGGRO wipe** at `t=207`!\n\n### Dinh's Bulwark #2 — `t=186` (Wave 22) · `S (3295, 4246)` -> `W21 S sm melee AGGRO (#40116)`\n- **State before cast:** `Alive = 16` (`10` melee inside `d <= 5`), `Spec = 100% -> 50%` (Ultor), `Mage HP = 74 -> 74 (+0 BF)`.\n- **Stockfish Eval:** **`p_act = 1.00`** (identical South-Center timing and target as `257`!).\n- **Why this exact tick & tile (`(3295, 4246)`)?**\n  - `t=177` `ranged` threw a 2-target Chin at `W21 E` (`#40113+#40114`), and `t=177–186` both players cleared mage/range splits while letting the entire W21–22 melee wave + W22 BIGs converge. At `t=186`, stepping to `(3295,4246)` puts `10` melees (including BOTH W22 BIGs `#40127` & `#40130`) inside `d <= 5`.\n- **Exact Hit Breakdown (`8` hits, `7` KILLS incl. `1` BIG, `72` total dmg, `Alive 16 -> 9`):**\n  - **KILLS (`7`):** `*PRI* #40116` (`W21 S AGGRO`, `-8`), **`#40130` (`W22 W BIG`, `-16`)**, `#40128/#40129` (`W22 S`, `-8` each), `#40103` (`W18 split`, `-8`), `#40120` (`W20 split`, `-8`), `#40124` (`W17 split`, `-8`).\n  - **DAMAGED (`1`):** `#40127` (`W22 E BIG AGGRO`, `16->8`) — left half-HP, forcing `mage` to spend 2 extra Obligator hits at `t=191,194` (one small difference vs `257`, where `#40125` died in 1 shot!).\n  - **Immediate Follow-up (`t=188`):** `mage` swaps **`Ultor -> Lightbearer`** at `50%` spec.\n\n### Dinh's Bulwark #3 — `t=207` (Wave 25) · `Center (3295, 4248)` -> `W23 S BIG melee AGGRO (#40132)`\n- **State before cast:** `Alive = 15` (`8` melee inside `d <= 5` — exact 8-target fit!), `Spec = 50% -> 0%` (Lightbearer), `Mage HP = 74 -> 80 (+6 Blood Fury)`.\n- **Stockfish Eval:** **`!` GREAT PLAY (`p_act = 0.93`, `\"Great Bulwark spec -> w23 S\"`)**.\n- **Why this is the single cleanest Bulwark spec across all 4 recordings:**\n  1. `mage` cleared `W24 S BIG mage` (`t=197`) and splits (`t=200,203`), then waited **specifically until `t=207`** when **ALL THREE aggro BIGs** (`W23 S BIG #40132` at `d=1`, `W24 E BIG #40137` at `d=3`, AND `W24 W BIG #40139` flipped melee at `d=3`) stood simultaneously within `d <= 3` of Center `(3295,4248)` alongside `5` melee smalls!\n  2. With **exactly 8 melees in `d <= 5`**, zero targets overflowed Bulwark's 8-target cap!\n- **Exact Hit Breakdown (`8/8` hits, `8` INSTANT KILLS incl. `3` BIG AGGROs, `86` total dmg, `Alive 15 -> 7`):**\n  - **KILLS (`8`):** **`*PRI* #40132` (`W23 S BIG AGGRO`, `-16`)**, **`#40137` (`W24 E BIG AGGRO`, `-16`)**, **`#40139` (`W24 W BIG AGGRO`, `-14`)**, plus `5` smalls (`#40104, #40117, #40123, #40133, #40141`, `-8` each)!\n- **Immediate Follow-up (`t=208–216`):**\n  - **`t=208` — Free SBS-Glide #2 (Arceuus):** Absorbed in Bulwark #3's cooldown! Same tick, **`🎲` Lucky Style Flip (`-4.0t`)** on `W25 E BIG` (`#40144`, `expBoss 311.2 -> 307.5`).\n  - **`t=212` — Death Charge #2:** Cast right off cooldown; `mage` kills `W25 W BIG` (`t=213,216`, `10->25%`) and `W25 split` (`t=222`, `25->40%`) on Lightbearer, cruising to **`60%` end spec**!\n\n---\n\n## Phase 5: Endgame, Stalls & Cleanup (Waves 27–31 -> Boss `304t`)\n\n- **Why `302` Lost `+2` Cycles (`+8t`) vs `257` Starting at Wave 28:**\n  - Notice `302` enters **W28 (`t=224`) at `28/24` alive** (vs `24/24` in `257`) because `mage` skipped a 2nd Ghost Thrall and `ranged` took 3 BP shots (`t=225,227,229`) on `W27 S BIG`. That triggers **two W28 stalls (`t=228, 232`, `24/24`)** — shifting W29 from `t=228` -> `t=236` (`+8t`).\n- **W29–W30 (`t=236–255`):** Stalls once on W29 (`t=240`, `27/24`) and twice on W30 (`t=248, 252`). Both players execute sharp stall-breakers (`t=237` dual **`!` Great** kills `-1.0t`, `t=245` BP `!`, `t=252` Tome `!`); `ranged` swaps `LB -> Ultor` at `t=230` (`50%`, hits `60%` at `t=279`), `mage` swaps `LB -> Ultor` at `t=239` (`50%`, hits `60%` by room clear!).\n- **W31 & Cleanup (`t=256..288`):** `17` late pillar/split nylos (`W23–W28` smalls + `W27 E/W BIGs`) naturally pop between `t=254` and `t=288` (`#40177` W29 E pops on the exact clear tick `t=288`!). Final kills at `t=285–286` (`ranged` Claws `NE`, `mage` Obligator `NW`) clear the room at `t=288` -> **Boss spawns `304t` (`3:02.4`)!**\n\n---\n\n## Notable Eval Moments Ledger (`boss_304t.eval.json`)\n\n| Tick | Wave | Role | Grade | Event / Why It Mattered |\n|---:|---:|---|---|---|\n| `85` | W13 | `mage` | `?` | Tome `W11 E-S` instead of `W11 S-W` (`+1.6t`, minor target priority). |\n| `104` | W15 | `ranged` | `??` | Idle off cooldown (`Continue`) instead of BP `W14 S-W` (`+6.8t` transient swing, cushioned by `mage`'s 7-kill Dinh's #1 on the same tick). |\n| `207` | W25 | `mage` | `!` | **8-kill, 3-BIG-AGGRO Dinh's #3 (`86` dmg, `+6` BF heal)** — textbook Wave 25 center wipe. |\n| `208` | W26 | RNG | `🎲` | Favorable style flip on `W25 E BIG` (`-4.0t` `expBoss`). |\n| `237` | W29 | Both | `!` ×2 | Synchronized `ranged` BP + `mage` Tome kills (`-1.0t`) break W29 cap stall cleanly. |\n", "307_3m07s2_312t.md": "# Rotation Sheet — `307` (`3:07.2` / `312t` Boss Spawn)\n\n- **Source:** `boss_312t.json` · `boss_312t.eval.json` · Seed `4000003` (`p4v7c-ft-s0`, `best.pt`)\n- **Result:** **CLEAR — Boss at `312t` (`3:07.2`)**, Room Clear `295t`, **`+4` cycles above exact LB (`296t`)** (`0` early, `0` W29 holds, `+4` end), `4` late stalls (`W29 ×2`, `W30 ×2`), `0` audit violations.\n- **Pillars (min / final):** **`NW 73`**, `NE 151`, `SW 155`, `SE 129` (NW took heavy mid-late pillar aggro because W18–W22 splits lingered after the `t=188` Dinh's #2 blunder).\n- **Eval Accuracy & Moments:** `ranged 80.3%`, `mage 82.6%` · `19` Great (`!`), `1` Inaccuracy (`?!`), `5` Mistakes (`?`), `1` Blunder (`??` at `t=188` Dinh's #2, `+6.0t`), `0` RNG ticks.\n- **Totals:**\n  - **`ranged`:** `121` atks (`BP 83`, `Tome 26`, `Chins 6`, `Claws 6`), `3` Zorya specs, `892` dmg, `93` kills, `0` rags, `min HP 70` (took `-15 HP` pop at `t=188`), `end spec 70%`. Spells: `Thrall 1`, `Heal Other 1`, `Pre-DC 1`.\n  - **`mage`:** `94` atks (`Tome 51`, `Obligator 29 [1 Thrust]`, `Darts 11`, `Bulwark 3`), `3` Bulwark specs (`5.50x` AoE), `833` dmg, `83` kills, `0` rags, `min HP 70`, `end spec 50%` (`60%` projected at boss). Spells: `Thrall 1`, `DC 2 (+1 Pre-DC)`, `SBS 2`, `Heal Other 1`.\n\n---\n\n## Phase 1: Opener & Early Rhythm (`t=0` & Waves 1–9)\n\n| Wave / Window | Tick | Alive / Cap | `ranged` Key Actions & Positioning | `mage` Key Actions & Positioning | Notes / Decisions |\n|---|---:|---:|---|---|---|\n| **Pre-Room** | `0–3` | `0/12` | `t=0` Pre-DC (LB); `t=1` **Skeleton Thrall** `@NW`; `t=2` **Heal Other -> mage** (`99->70 HP`) | `t=0` Pre-DC (Ultor); `t=2` **Ghost Thrall** `@W` (`70->99 HP`) | Standard deterministic opener. |\n| **W1–W3** | `4–15` | `3->7/12` | `t=6` Chin `W1 W`; `t=9` **Zorya Spec #1** `W2 W` (`100->65%` w/ DC); `t=13` Chin `W2 E` (`80%` spec) | `t=5` Tome `W1 S`; `t=12` **Heal Other -> ranged** (`99->70 HP`) + Tome `W3 E`; `t=15` Oblig `W1 E` (left `7 HP`, pops `t=56`) | Clean W1–W3; two early smalls (`W1 E`, `W3 W`) survive to pop at `t=56/64`. |\n| **W4–W5** | `16–35` | `9->9/12` | `t=17` Claws `W2 S`; `t=21–27` BP `W3 S`, `W5 W BIG`, `W4 W`; `t=30` Claws `W5 S`; `t=34` BP `W4 split` (`90%`) | `t=18,21` Tome `W4 S BIG`, `W5 E`; `t=24` Oblig `W4 E`; `t=27` Darts `W3 S`; `t=29,33` Tome `W4 split` | Slightly slower early DPS (`9/12` alive on W5 vs `8/12` in `257`). |\n| **W6–W9** | `36–67` | `8->11/12` | `t=37` Claws `W5 split`; `t=41,44` BP `W6 S`, `W7 S BIG`; `t=46,53,55` **Zorya 2t ×3**; `t=57` **Zorya Spec #2** `W8 W BIG` (`90->40%`); `t=60–66` BP `W6/W8/W9` | `t=36,40` Tome `W5/W6`; `t=44,47,50` Oblig `W6 E BIG`, `W7 E`; `t=54` Tome; `t=57,63` Oblig; `t=60,66` Tome `W9 E` | `ranged` fires Zorya Spec #2 at `t=57` (`W9`) to reload 3 empowered 2t shots right before W11. |\n\n---\n\n## Phase 2: Lead-Up, Peak & Aftermath of Waves 13–14 (Waves 10–16)\n\n> **Key Decision Window (`t=68..119`):** Room pressure runs hot (`12–15/12` across W10–W16, `expBoss` climbing to `319.1` at W10), yet the duo executes **zero early stalls** thanks to the W10–11 Triple-Chin, W11–14 Zorya 2t burst, and `t=105` Center Dinh's #1!\n\n### Wave-by-Wave Breakdown (`W10–W16`)\n- **W10–W11 (`t=68–83`, `12->13/12`):** `ranged` finishes `W9 W BIG` (`t=68`, **`!` Great**), then throws the **Triple-Chin Sweep** shifted 1 tick late (`t=70` W pair, `t=73` E big+sm, `t=76` S pair — three `2x` splashes). `mage` throws 6 Dragon Darts (`t=69–79`) to clean W8/W9 range splits before swapping to Zorya (`t=81`). `ranged` unloads empowered Zorya 2t (`t=79, 83 [!]`) onto `W11 W BIG`.\n- **W12 (`t=84`, `14/12`, all-melee):** `ranged` fires Zorya 2t (`t=85`, **`!` Great**) + **Zorya Spec #3 (`t=87`, `60->10%`, `W10 split`)**, banking its last 3 empowered 2t shots and staying on LB for boss spec. `mage` kills `W10 split` (`t=87`) and W11 mages (`t=84,90`) while letting W12 melees walk in.\n- **W13 (`t=92`, `13/12`):** `ranged` shreds West (`t=92,94` Zorya 2t `W13 W` + `W11 split`, `t=96,98` BP `W13 W range`). `mage` kills `W12 E` (`t=93`) and pops `W12 S BIG melee` (`t=99`) before moving to Center.\n- **W14 (`t=100`, `15/12`, `expBoss 315.3`):**\n  - `t=100–104`: `ranged` clears `W13 S` (`t=100,102`) + Zorya 2t `W14 W` (`t=104`); `mage` Tome `W14 W` (`t=102`).\n  - **`t=105` — DINH'S BULWARK #1 (`p_act = 1.00`, `Center (3295,4248)` -> `W13 E BIG melee AGGRO`):**\n    - `Spec`: `100% -> 50%` (Ultor) · `Alive`: **`12 -> 6`** · `Blood Fury`: `70 -> 72 HP (+2)` · **6/6 melees in `d <= 5` hit, 6 INSTANT KILLS (incl. `W13 E BIG` `-16`), `56` total dmg!**\n    - Killed: `#40057` (`W13 E BIG`), `#40052/#40055/#40056` (`W12` smalls), `#40034` (`W9` lingering melee!), `#40059` (`W13 S`).\n  - **`t=106` — Free SBS-Glide (Arceuus):** Absorbed inside Bulwark #1's 5-tick cooldown! Same tick, `ranged` fires a **`!` Great** Tome (`-7.6t` swing!) on `W14 S`.\n- **W15–W16 (`t=108–119`, `14->14/12`):**\n  - `t=110`: `mage` swaps **`Ultor -> Lightbearer`** + casts **Death Charge #1** + Zorya `W12 split` on the exact same tick! Follows with Obligator kills at `t=116 (!)` (`50->65%`) & `t=119` (`65->80%`).\n  - `ranged` chains two **`!` Great** BP kills at `t=116, 118` (`-2.1t` combined) to avoid a W16 stall despite `14/12` entering W16!\n\n---\n\n## Phase 3: The Transition — Before & After Waves 19–20 (Waves 17–21)\n\n- **W17 (`t=120`, `14/12`, `5` bigs):** `ranged` (`t=122 !`) & `mage` (`t=122 !`) clear W14/15 aggros and `W17 E BIG` (`t=128`). Again, **BOTH `W17 S BIG` (`#40082`) and `W17 W BIG` (`#40083`) are deliberately left untouched to naturally pop at `t=175`!**\n- **W18–W19 (`t=132–151`, `12->14/12`, `7->9` bigs — Pre-Transition):**\n  - `mage` chains **`!` Great** Obligator Smash kills on melee splits (`t=137, 140 [!], 143 [!]`) while `ranged` takes **4 consecutive BP hits** (`t=146,148,150,152`) to kill `W18 W BIG range AGGRO` (low damage rolls!) — putting `ranged` slightly behind schedule entering W20.\n- **W20 (`t=152`, `13/12`, `11` bigs — Transition):**\n  - `ranged` clears `W18 E BIG` (`t=154,156`), `W20 E BIG` (range flip, `t=158`), and W18–19 splits (`t=160–165`).\n  - `mage` clears `W19 S/E BIGs` (`t=154,157,163`), hits **`100%` spec at `t=160` -> swaps `LB -> Ultor`**, and kills `W20 W BIG` (`t=160`).\n  - **Minor slip (`t=167`, `?!` `+1.2t`):** `mage` moves `(+2,+1)` off-cooldown instead of immediately hitting `W20 S` with Obligator.\n- **W21 (`t=168`, `22/24` — Cap Doubles!):**\n  - `ranged` throws a **2-target East Chin** (`t=170`, `#40111+#40112`). `mage` finishes `W20 E BIG` (`t=168`) and `W20 S BIG melee AGGRO` (`t=171,174`).\n\n---\n\n## Phase 4: Waves 22–26 — The Dinh's Bulwark Spec Decisions (Core Highlight)\n\n> **The Turning Point of `307` (`+6.0t` EV Swing at `t=188`):**\n> Unlike `257` and `302` — which both dropped Dinh's #2 cleanly at `t=186` onto `W21 S sm` (`p=1.00`, killing 1–2 W22 BIGs) — `307` delays Dinh's #2 by 2 ticks to **`t=188` (Wave 23)** and clicks **`W22 E BIG`** instead of the SE split (`??`, `+6.0t`), failing to one-shot `W22 E BIG` (`0` BIG kills!).\n\n### Dinh's Bulwark #2 — `t=188` (Wave 23) · `S (3296, 4246)` -> `W22 E BIG melee AGGRO (#40125)`\n- **State before cast:** `Alive = 21` (`10` melee inside `d <= 5`), `Spec = 100% -> 50%` (Ultor), `Mage HP = 72 -> 77 (+5 Blood Fury)`. Same tick, `ranged` takes a **`-15 HP` pop (`99->84 HP`)** at `E (3298,4247)`.\n- **Stockfish Eval:** **`??` BLUNDER (`+6.01t` EV loss, `p_act = 0.153` vs `0.721` for `Bulwark spec -> w18 W split 2` at `(3299, 4244)`).**\n- **Why this cost `+6.0t`:**\n  1. Waiting until `t=188` (W23 already spawned, `21` alive!) + choosing `#40125` (`W22 E BIG`, `d=1`) instead of repositioning toward `#40104` (`SE (3299,4244)`) gave worse target prioritization AND rolled only **`10/16`** on the primary `W22 E BIG` (`16->6 HP`, **0 BIG kills!**).\n  2. Two lingering NW/W melee splits (`#40089` W17, `#40106` W18) missed the 8-target cap entirely, pounding **NW pillar down to `73 HP`** over the next 40 ticks and forcing `mage` to burn an extra Obligator hit on `#40125` at `t=193`!\n- **Exact Hit Breakdown (`8` hits, `6` kills, **`0` BIG kills**, `62` total dmg, `Alive 21 -> 14`):**\n  - **KILLS (`6`):** `#40114` (`W21 S AGGRO`), `#40109/#40110` (`W20` splits), `#40113` (`W21 S`), `#40122` (`W17` split), `#40126` (`W22 S`) — all `-8`.\n  - **DAMAGED (`2`):** `*PRI* #40125` (`W22 E BIG`, `16->6`), `#40104` (`W18` split, `8->4`).\n  - **Missed / Over Cap (`2`):** `#40089` (popped `t=189`), `#40106` (popped `t=217`).\n- **Immediate Follow-up (`t=189–205`):** `mage` swaps **`Ultor -> Lightbearer`** (`t=189`), finishes `#40125` (`t=193`), then takes **3 Zorya shots** (`t=197,200,203 [? +1.5t]`) to kill `W24 S BIG mage`.\n\n### Dinh's Bulwark #3 — `t=206` (Wave 25) · `Center (3295, 4249)` -> `W23 S BIG melee AGGRO (#40132)`\n- **State before cast:** `Alive = 16` (`11` melee inside `d <= 5`!), `Spec = 50% -> 0%` (Lightbearer), `Mage HP = 77 -> 80 (+3 Blood Fury)`.\n- **Stockfish Eval:** **`p_act = 0.960`** (strong recovery play!).\n- **Why this tick (`t=206`)?** `W23 S BIG` (`#40132`), `W24 E BIG` (`#40137`), AND `W24 W BIG` (`#40139`) are ALL melee aggros converging on Center (`11` total melees in `d <= 5`, overflowing the 8-target cap by 3).\n- **Exact Hit Breakdown (`7` hits, `5` KILLS incl. `2` BIG AGGROs, `66` total dmg, `Alive 16 -> 11`):**\n  - **KILLS (`5`):** **`*PRI* #40132` (`W23 S BIG AGGRO`, `-16`)**, **`#40137` (`W24 E BIG AGGRO`, `-16`)**, `#40104` (`-4`), `#40119` (`-8`), `#40133` (`-8`).\n  - **DAMAGED (`2`):** **`#40139` (`W24 W BIG AGGRO`, `16->5`)**, `#40124` (`W20` split, `8->5`).\n  - **Over Cap (`4`):** `#40106, #40108, #40118, #40103` (all W18–19 splits, left to pop across `t=213–225`!).\n- **Immediate Follow-up (`t=207–215`):**\n  - **`t=207` — Free SBS-Glide #2 (Arceuus):** Absorbed inside Bulwark #3's cooldown!\n  - **`t=211` — Death Charge #2 + Instant Proc:** Casts DC and Obligator-finishes the 5-HP `#40139` (`W24 W BIG`) on the **exact same tick (`0->15%`)**, hits `25%` at `t=214` (swaps `LB -> Ultor` early, relying on `DC` second proc `+15%` at `t=224` -> `40%` + passive regen to `50%`, `60%` projected at boss).\n\n---\n\n## Phase 5: Endgame, Stalls & Cleanup (Waves 27–31 -> Boss `312t`)\n\n- **W27–W28 (`t=216–227`, `21->25/24`):** High big count (`10` bigs alive on W26–27!). `mage` has a `?` mistake at `t=219` (`+2.1t`, Obligator `W25 W` instead of Tome `W23 S split`), then lands a **`!` Great** Obligator kill on `W25 W BIG` (`t=225`, `-1.1t`). Zero W28 stalls!\n- **W29–W30 (`t=228–251`, `4` late stalls):** Stalls twice on W29 (`t=232 [27/24]`, `t=236 [26/24]`) and twice on W30 (`t=244 [25/24]`, `t=248 [24/24]`). `ranged` chains three **`!` Great** BP kills (`t=230,232,236`), hits `60%` spec (`t=236`), swaps `Ultor -> LB` (`t=241`) to bank **`70%` spec** (`t=265`), then back to Ultor. `mage` skips a 2nd Ghost Thrall.\n- **W31 & Cleanup (`t=252..295`, `43t` duration — `+4` cycles lost in cleanup!):**\n  - Because `307` carried `7–10` bigs into W28–31 (`30` total natural pops including `W25 E BIG`, `W26 E BIG`, `W27 E/W BIGs`, `W28` smalls, and `W30 S` smalls popping as late as `t=292`!), cleanup stretched to `43` ticks (`+11t` longer than `257`'s `32t` cleanup).\n  - **Late Duo Mis-Pair (`t=289`, two `?` `+2.0t`):** Both players picked suboptimal penultimate targets (`ranged` Claws `W30 W split 2` instead of Tome `W30 S-E`, `mage` Tome `W30 S-W` instead of Obligator `W30 W split 2`). `mage` finishes with an **`!` Great Obligator Thrust** at `t=292` (`#40195`, `-2`) + `ranged` Claws `t=293`, clearing at **`t=295`** -> **Boss spawns `312t` (`3:07.2`)!**\n\n---\n\n## Notable Eval Moments Ledger (`boss_312t.eval.json`)\n\n| Tick | Wave | Role | Grade | Event / Why It Mattered |\n|---:|---:|---|---|---|\n| `106` | W14 | `ranged` | `!` | Tome `W14 S-E` (`-7.6t` swing) right after `t=105` Dinh's #1 prevents W15 stall. |\n| `167` | W21 | `mage` | `?!` | Moved off-cooldown instead of Obligator `W20 S` (`+1.2t`). |\n| `188` | W23 | `mage` | **`??`** | **Dinh's #2 targeted `W22 E BIG` (`+6.0t`) instead of SE split (`#40104`)** — `0` BIG kills, left NW pillar battered (`73 HP`). |\n| `203` | W25 | `mage` | `?` | Tome `W24 S` instead of `W22 E split 2` (`+1.5t`). |\n| `206` | W26 | `ranged` | `?` | Tome `W23 E split 1` instead of BP `W17 S split 1` (`+3.0t`). |\n| `219` | W28 | `mage` | `?` | Obligator `W25 W` instead of Tome `W23 S split 2` (`+2.1t`). |\n| `289` | W31 | Both | `?` ×2 | Suboptimal penultimate target pairing (`+2.0t` each) pushes clear to `t=295`. |\n", "316_3m16s8_328t.md": "# Rotation Sheet — `316` (`3:16.8` / `328t` Boss Spawn)\n\n- **Source:** `boss_328t.json` · `boss_328t.eval.json` · Seed `4000050` (`p4v7c-ft-s0`, `best.pt`)\n- **Result:** **CLEAR — Boss at `328t` (`3:16.8`)**, Room Clear `311t`, **`+8` cycles above exact LB (`296t`)** (`1` early W12 stall, `3` W28/29 holds, `+4` end), **`9` total stalls** (`W12 ×1`, `W28 ×3`, `W29 ×1`, `W30 ×4`), `0` audit violations.\n- **Pillars (min / final):** **`NW 77`**, `NE 108`, `SW 95`, `SE 118` (all 4 pillars survived cleanly despite 9 stalls!).\n- **Eval Accuracy & Moments:** `ranged 83.7%`, `mage 81.6%` · `11` Great (`!`), `9` Inaccuracies (`?!`), `1` Mistake (`?`), `1` Blunder (`??` at `t=191` Dinh's #2, `+3.4t`), `2` RNG ticks (`t=212` `-3.0t` style flip; `t=227` `-1.9t` 0-hit miss).\n- **Totals:**\n  - **`ranged`:** `126` atks (`BP 80`, `Tome 34`, `Chins 6`, `Claws 6`), `3` Zorya specs, `880` dmg, `91` kills, `0` rags, `min HP 70`, `end spec 70%`. Spells: `Thrall 1`, `Heal Other 1`, `Pre-DC 1`.\n  - **`mage`:** `97` atks (`Obligator 47 [3 Thrusts!]`, `Tome 38`, `Darts 9`, `Bulwark 3`), `3` Bulwark specs (`3.83x` AoE — lowest of all 4 runs), `874` dmg, `88` kills, `0` rags, `min HP 70`, `end spec 60%`. Spells: `Thrall 2`, `DC 2 (+1 Pre-DC)`, `SBS 3`, `Heal Other 1`.\n\n---\n\n## Phase 1: Opener & Early Rhythm (`t=0` & Waves 1–9)\n\n| Wave / Window | Tick | Alive / Cap | `ranged` Key Actions & Positioning | `mage` Key Actions & Positioning | Notes / Decisions |\n|---|---:|---:|---|---|---|\n| **Pre-Room** | `0–3` | `0/12` | `t=0` Pre-DC (LB); `t=1` **Skeleton Thrall** `@NW`; `t=2` **Heal Other -> mage** (`99->70 HP`) | `t=0` Pre-DC (Ultor); `t=2` **Ghost Thrall** `@W` (`70->99 HP`) | Identical opener script. |\n| **W1–W4** | `4–19` | `3->9/12` | `t=6` Chin `W1 W`; `t=9` **Zorya Spec #1** `W2 W`; `t=13` Chin `W2 E` (left `7 HP` -> `t=16` BP); `t=18` Claws `W2 S` | `t=5` Tome `W1 S`; `t=12` **Heal Other -> ranged** + Tome `W3 E`; `t=15` Oblig `W1 E`; `t=18` Tome `W4 S BIG` | `W2 E` surviving Chin costs 1 extra BP tick (`t=16`), slightly delaying `W2 S` (`t=18`). |\n| **W5–W7** | `20–51` | `9->10/12` | `t=22–28` BP `W3 S`, `W5 W BIG`, `W4 W`; `t=30,36,40` Claws (`W5 S` + 2 hits on `W5 split`); `t=44` **Zorya 2t #1**; `t=46–50` BP | `t=21,27` Oblig `W2 S`, `W4 E` (pops `t=68`); `t=24,30,33,36,41` Tome; `t=44,47,50` Oblig `W6 E BIG`, `W7 E` | Extra hits on `W5 split` (`t=36,40`) & `W4 split` (`t=33,36`) push room to `10/12` by W7. |\n| **W8–W9** | `52–67` | `9->11/12` | `t=54` **Zorya 2t #2** `W8 W BIG`; `t=56–67` BP chain (`t=58 !`, hits `100%` spec -> LB/Ultor toggles) | `t=55,58 [!]` Tome `W6 split`, `W9 E`; `t=61,64,67` Oblig `W7 split`, `W8 S` | Like `302`, `ranged` holds `100%` spec into W10 (no W8 Zorya spec) — leaving W11–12 slightly under-burst! |\n\n---\n\n## Phase 2: Lead-Up, Peak & Aftermath of Waves 13–14 (Waves 10–16) — THE W12 EARLY STALL\n\n> **Key Decision Window (`t=68..123`) — Breakpoint #1 (`t=91–92` W12 Stall):**\n> This is the **only sample among the 4 with an early stall** (`t=92`, `12/12` waiting for W13). Every wave from W13 to W27 shifts `+4t` later (`W13 @ t=96`, `W14 @ t=104`, `W20 @ t=156`), and `mage` compensates by delaying Dinh's #1 to `t=109` (`+5t` vs `257`).\n\n### Wave-by-Wave Breakdown (`W10–W16`)\n- **W10 (`t=68`, `11/12`):** Identical **Triple-Chin Sweep** (`t=69` W pair, `t=72` E big+sm, `t=75` S pair — three `2x` splashes). `mage` clears W8/W10 splits (`t=70,73,75`).\n- **W11 (`t=76`, `14/12` — Already Over Cap!):** Because W10 S pair survived Chins (`5 HP` & `7 HP`), `ranged` spends `t=78,80` BP-finishing W10 S before firing its last W2 empowered Zorya 2t (`t=82`, **`!` Great**) onto `W11 W BIG`. Meanwhile `mage` spends 3 Obligator hits (`t=77,80,83`) on W9 melee splits, leaving **all 4 W11 small mages alive** entering W12 (`15/12`)!\n- **W12 (`t=84`, `15/12` -> STALL at `t=92` [`12/12`]):**\n  - `t=84`: `ranged` fires **Zorya Spec #2 (`100->50%`, `W11 E`)** and 2t-clears `W11 E/S` (`t=87, 89 [!]`); `mage` kills `W10 split` (`t=86`) and `W11 S` (`t=89`).\n  - **`t=91` — Double Pre-Stall Miss (`?!` ×2, `+1.2t` each):** Right before the `t=92` wave check (`12/12`), **BOTH `mage` (`Move (+1,+2)` instead of `Obligator -> w10 E split 2`) AND `ranged` (`Move (+0,+1)` instead of `Claws -> w9 W split 2`) move instead of attacking!**\n  - **`t=92` — WAVE 12 STALL (`12/12`):** `W13` is delayed from `t=92` -> `t=96` (`+4t`), immediately raising `expBoss` to `319.5`! (`mage` kills `W10 E split 2` on `t=92 [!]` — 1 tick too late.)\n- **W13 (`t=96`, `13/12`):** `ranged` clears West (`t=96` Zorya 2t `W13 W`, `t=100,103` BP `W13 W/S`). `mage` kills `W12 W` (`t=96 [!]`) and pops `W12 S BIG melee` (`t=100,103`).\n- **W14 (`t=104`, `14/12`, `expBoss 319.1`):**\n  - `t=105`: `ranged` fires **Zorya Spec #3 (`50->0%`, `W14 S`)**; `t=106` `mage` Tome `W14 W`.\n  - **`t=109` — DINH'S BULWARK #1 (`p_act = 1.00`, `Center (3295,4248)` -> `W13 E BIG melee AGGRO`):**\n    - `Spec`: `100% -> 50%` (Ultor) · `Alive`: **`9 -> 5`** · `Blood Fury`: `70 -> 74 HP (+4)` · **6/6 melees hit, 6 INSTANT KILLS (incl. `W13 E BIG` `-16`), `55` total dmg!**\n    - Killed: `#40059` (`W13 E BIG`), `#40052/#40053/#40056` (`W12` smalls), `#40044` (`W9` split), `#40061` (`W13 S`).\n  - **`t=110` — Free SBS-Glide (Arceuus):** Absorbed inside Bulwark #1's 5-tick cooldown!\n- **W15–W16 (`t=112–123`, `11->12/12`):** `t=114` `mage` swaps `Ultor -> LB` + casts **Death Charge #1** + Darts `W12 split` -> Obligator kills at `t=119` (`50->65%`) & `t=122` (`65->80%`). Clean recovery (`12/12` into W17).\n\n---\n\n## Phase 3: The Transition — Before & After Waves 19–20 (Waves 17–21)\n\n- **W17 (`t=124`, `13/12`, `5` bigs):** `ranged` finishes `W14 E BIG` (`t=125,127`), W16 smalls (`t=129–133`), and `W15 split` (`t=135 !`, last empowered Zorya 2t). `mage` hits `W17 E BIG` (`t=132`). Unlike the faster runs, `ranged` DOES kill `W17 S BIG` (`t=140`), leaving only **`W17 W BIG` (`#40083`)** to naturally pop at `t=179`.\n- **W18–W19 (`t=136–155`, `12->11/12`, `6->8` bigs — Pre-Transition):** Cleanest mid-room stretch of the entire run! `mage` chains Obligator Smash (`t=138,141,144,149,152`) clearing melee splits while `ranged` clears W18 big ranges (`t=146,148`) & `W19 E BIG` (`t=153`). Room drops to `11/12` into W19 and `expBoss` improves to `316.3` entering W20!\n- **W20 (`t=156`, `13/12`, `7` bigs — Transition):** `ranged` anchors East (`3298–3299, 4249`) machine-gunning Blowpipe across W18/W19 splits and `W20 E BIG` (`t=162`), while `mage` finishes `W19 W BIG` (`t=158,161,164`) and `W20 W BIG` (`t=167,170`), hitting **`100%` spec -> `LB -> Ultor` at `t=171`**!\n- **W21 (`t=172`, `17/24` — Cap Doubles!):** Very clean `17/24` entry (lowest of all 4 runs!). `ranged` fires the **2-target East Chin** (`t=173`, `#40111+#40112`); `mage` kills `W20 S BIG` (`t=173`) and `W20 E BIG` (`t=176,179`).\n\n---\n\n## Phase 4: Waves 22–26 — The Dinh's Bulwark Spec Decisions (Core Highlight)\n\n> **Breakpoint #2 (`t=191` Dinh's #2 Blunder) + Heroic Recovery Tactics (`t=211` Dinh's #3, `t=216` Thrust, `t=217` Early SBS for 2nd Thrall):**\n> Coming out of W21 at a super-healthy `17/24` (`expBoss 317.6`), **`316` had a realistic shot at a sub-3:10 clear** — until `mage` mis-positioned **Dinh's #2** at `t=191` (`??`, `+3.4t`), catching only **6 melees / 3 kills (`42` dmg)** instead of 10+, spiking `expBoss` straight from `318.5 -> 322.9`!\n\n### Dinh's Bulwark #2 — `t=191` (Wave 22) · `Center (3297, 4247)` -> `W22 E BIG melee AGGRO (#40123)`\n- **State before cast:** `Alive = 17` (`6` melee inside `d <= 5`!), `Spec = 100% -> 50%` (Ultor), `Mage HP = 74 -> 74 (+0 BF)`.\n- **Stockfish Eval:** **`??` BLUNDER (`+3.43t` EV loss, `p_act = 0.0006` vs `0.9989` for `Bulwark spec -> w21 S-W` at South-Center!).**\n- **Why this single tile choice broke the mid-late pace:**\n  1. Compare `316`'s tile **`(3297, 4247)`** to `257`/`302`'s **`(3295, 4245–4246)`**: standing **2 tiles further East and 1–2 tiles further North** pushed **`W22 W BIG melee` (`#40126`, West side)** and western melee splits **COMPLETELY OUTSIDE the `d_sw <= 5` Bulwark radius!**\n  2. Only **6 melees** were in range, AND damage rolls were poor: `#40114` survived at `1 HP`, `#40125` at `7 HP`, `#40102` at `6 HP` — yielding just **3 KILLS (`42` total dmg, `Alive 17 -> 18` after W22 E BIG split!)** vs `7` kills / `72–80` dmg in `257`/`302`!\n  3. **Cascading cost:** `mage` had to run SW and burn **two Obligator swings (`t=196,199`)** AND `ranged` burned **two BP shots (`t=209,211`)** just to finish the untouched `W22 W BIG` (`#40126`)!\n- **Exact Hit Breakdown (`6` hits, `3` kills, `1` BIG kill, `42` total dmg):**\n  - **KILLS (`3`):** `*PRI* #40123` (`W22 E BIG AGGRO`, `-16`), `#40113` (`W21 S`, `-8`), `#40124` (`W22 S`, `-8`).\n  - **DAMAGED (`3`):** `#40114` (`8->1`), `#40125` (`8->7`), `#40102` (`8->6`).\n- **Immediate Follow-up (`t=192–210`):** `mage` swaps `Ultor -> Lightbearer` (`t=192`), chases `W22 W BIG` SW (`t=196,199`), then clears `W24 S BIG` (`t=205`).\n\n### Dinh's Bulwark #3 — `t=211` (Wave 25) · `Center (3295, 4248)` -> `W23 S BIG melee AGGRO (#40132)`\n- **State before cast:** `Alive = 16` (`8` melee inside `d <= 5`), `Spec = 50% -> 0%` (Lightbearer), `Mage HP = 74 -> 80 (+6 Blood Fury)`.\n- **Stockfish Eval:** **`p_act = 0.943`** (optimal Center placement!).\n- **Exact Hit Breakdown (`6` melee hits + `1` range chip, `5` KILLS incl. `1` BIG, `62` total dmg, `Alive 16 -> 11`):**\n  - **KILLS (`5`):** `*PRI* #40132` (`W23 S BIG AGGRO`, `-16`), `#40115` (`W21`), `#40133` (`W23`), `#40108/#40118` (`W19` splits) — all `-8`.\n  - **DAMAGED (`1`):** `#40137` (`W24 E BIG AGGRO`, `16->2` — barely survived at 2 HP!).\n  - **Missed / 0-Roll (`2`):** **`#40139` (`W24 W BIG AGGRO`, `16 HP` missed!)**, `#40121` (`W17` split).\n- **Immediate Follow-up (`t=212–217`) — DOUBLE SBS-GLIDE MASTERCLASS:**\n  - **`t=212` — Free SBS-Glide #2 (Arceuus):** Absorbed in Bulwark #3's cooldown! Same tick, **`🎲` Lucky Style Flip (`-3.0t`)** on `W25 E BIG`.\n  - **`t=216` — Death Charge #2 + Obligator Thrust #1 (`W24 W BIG` one-shot!):** On the exact tick Bulwark cooldown clears, `mage` casts **Death Charge #2** AND fires **Obligator Thrust** (`+20%` vs BIGs!) to **one-shot the missed 16-HP `#40139` (`W24 W BIG`, `10->25%` spec immediately!)**.\n  - **`t=217` — Free SBS-Glide #3 (Arceuus) UNDER Obligator Thrust!** Literally 1 tick after Thrust (`5t` cooldown), `mage` casts a **third SBS (Arceuus)** with zero lost attack ticks, banking an Arceuus swap to recast **Ghost Thrall #2** once Thrall #1 expires!\n\n---\n\n## Phase 5: Endgame, 8 Late Stalls, Triple-Kill Thrust & Cleanup (Waves 27–31 -> Boss `328t`)\n\n- **W27–W28 (`t=220–243`, `20->27/24` -> `3` W28 Stalls at `t=232, 236, 240`):**\n  - Entering W27 with **`12` BIGs alive** (highest of all 4 runs!), `mage` suffers two minor `?!` inaccuracies (`t=221, 224` Obligator `W24 E` instead of `W25 W` / 2-target Thrust, `+2.9t` combined), followed by two pre-stall misses (`t=225, 228`) and an unlucky **`🎲` 0-hit miss (`t=227`, `-1.9t`)** on `W24 W split 2`.\n  - That triggers **3 consecutive W28 stalls (`t=232 [25/24], t=236 [26/24], t=240 [24/24]`)**, pushing W29 all the way to `t=244` (`+16t` behind `257`!).\n  - **`t=241` — 2nd Ghost Thrall Recast:** Using the Arceuus swap banked back at `t=217`, `mage` recasts **Ghost Thrall #2** right after hitting `50%` spec (`t=240`), then swaps `LB -> Ultor` (`t=242`).\n- **W29 (`t=244`, `28/24` -> Stall at `t=248` [28/24]):**\n  - **`t=250` — HEROIC 3-TARGET, 2-BIG OBLIGATOR THRUST (`SE (3299, 4245)`):** `mage` lines up a straight 3-tile cardinal ray and **ONE-SHOTS THREE NYLOS AT ONCE — INCLUDING TWO 16-HP BIGs (`#40142` W25 BIG `-16`, `#40152` W27 E BIG `-16`, AND `#40141` W23 sm `-8` = `40` dmg in 1 swing!)** — immediately breaking the W29 logjam!\n- **W30 (`t=252`, `27/24` -> `4` Stalls at `t=256, 260, 264, 268`):**\n  - `ranged` fires **`!` Great** BP (`t=252`), swaps `LB -> Ultor` at `60%` (`t=254`, briefly back to LB `t=266` to hit **`70%` spec** at `t=289`), while `mage` fires **Obligator Thrust #3** (`t=258`, **2-target double kill** `#40184 + #40186`!) and toggles LB (`t=251–276`) to hit **`60%` spec** (`t=275`).\n  - One final `?!` pre-stall miss by `ranged` (`t=264`, Move instead of BP) extends W30 to a 4th stall (`t=268`), spawning W31 at `t=272` (`+24t` behind `257`).\n- **W31 & Cleanup (`t=272..311`, `39t` duration):**\n  - `16` late nylos (`W26 E BIG`, `W27 W BIG`, `W28` smalls, `W29 E`) pop naturally across `t=271–296`. One late `?` mistake (`t=296`, `mage` Tome `W30 S-E` instead of Obligator `W26 E split 1`, `+2.5t`), then both players converge NW (`t=305–309`) to finish `#40190`, clearing at **`t=311`** -> **Boss spawns `328t` (`3:16.8`)!**\n\n---\n\n## Notable Eval Moments Ledger (`boss_328t.eval.json`)\n\n| Tick | Wave | Role | Grade | Event / Why It Mattered |\n|---:|---:|---|---|---|\n| `91` | W13 | Both | `?!` ×2 | **Both moved off-cooldown 1 tick before W12->W13 check** -> triggered the raid's **W12 stall (`t=92`)**, shifting all remaining waves `+4t`. |\n| `191` | W23 | `mage` | **`??`** | **Dinh's #2 from `(3297,4247)` onto `W22 E BIG` (`+3.4t`)** instead of South-Center `W21 S-W` -> only **3 kills (`42` dmg)**, left `W22 W BIG` untouched, spiked `expBoss 318.5 -> 322.9`. |\n| `212` | W26 | RNG | `🎲` | Favorable style flip on `W25 E BIG` (`-3.0t` relief). |\n| `221, 224` | W28 | `mage` | `?!` ×2 | Obligator `W24 E` instead of `W25 W` / 2-target Thrust (`+2.9t` combined) into W28 cap wall. |\n| `225, 228` | W28–29 | Both | `?!` ×4 | Pre-stall misses + dimmed-small hit + `t=227` `🎲` 0-hit miss -> triggered **3 W28 stalls**. |\n| `250` | W29 | `mage` | Highlight | **3-target, 2-BIG Obligator Thrust (`40` dmg, 3 kills in 1 swing)** breaks W29 stall. |\n| `264` | W31 | `ranged` | `?!` | Pre-stall move off-cooldown (`+1.1t`) -> 4th W30 stall (`t=268`). |\n| `296` | W31 | `mage` | `?` | Tome `W30 S-E` instead of Obligator `W26 E split 1` (`+2.5t`) during cleanup. |\n"}</script>
+<script>
+(function () {
+  const DOCS = [
+    { key: "overview", label: "Overview & Playbook", file: "README.md", meta: "Playbook + all 4 runs" },
+    { key: "257", label: "2:57.6 (296t)", file: "257_2m57s6_296t.md", meta: "3 stalls · +0 cycles" },
+    { key: "302", label: "3:02.4 (304t)", file: "302_3m02s4_304t.md", meta: "5 stalls · +2 cycles" },
+    { key: "307", label: "3:07.2 (312t)", file: "307_3m07s2_312t.md", meta: "4 stalls · +4 cycles" },
+    { key: "316", label: "3:16.8 (328t)", file: "316_3m16s8_328t.md", meta: "9 stalls · +8 cycles" }
+  ];
+  const FILE_TO_KEY = Object.fromEntries(DOCS.map(d => [d.file, d.key]));
+  const FALLBACK = JSON.parse(document.getElementById("fallback-docs").textContent || "{}");
+  const cache = new Map();
+
+  // Theme toggle (syncs with localStorage)
+  const root = document.documentElement;
+  const themeBtn = document.getElementById("theme-btn");
+  function applyTheme(t) {
+    if (t === "light" || t === "dark") {
+      root.setAttribute("data-theme", t);
+      themeBtn.textContent = t === "dark" ? "Light mode" : "Dark mode";
+    } else {
+      root.removeAttribute("data-theme");
+      const dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      themeBtn.textContent = dark ? "Light mode" : "Dark mode";
+    }
+  }
+  applyTheme(localStorage.getItem("nylo-rot-theme"));
+  themeBtn.addEventListener("click", () => {
+    const isDark = root.getAttribute("data-theme") === "dark" ||
+      (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    const next = isDark ? "light" : "dark";
+    localStorage.setItem("nylo-rot-theme", next);
+    applyTheme(next);
+  });
+
+  function escHtml(s) {
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function slugify(text) {
+    return text.toLowerCase().replace(/<[^>]+>/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "sec";
+  }
+
+  function renderInline(raw) {
+    // Protect inline code spans first
+    const codes = [];
+    let s = raw.replace(/`([^`]+)`/g, (_, code) => {
+      const idx = codes.length;
+      const trimmed = code.trim();
+      let html;
+      if (trimmed === "!" || trimmed === "!!") html = `<span class="grade grade-great">${escHtml(trimmed)}</span>`;
+      else if (trimmed === "?!") html = `<span class="grade grade-inacc">${escHtml(trimmed)}</span>`;
+      else if (trimmed === "?") html = `<span class="grade grade-mistake">${escHtml(trimmed)}</span>`;
+      else if (trimmed === "??") html = `<span class="grade grade-blunder">${escHtml(trimmed)}</span>`;
+      else if (trimmed === "🎲") html = `<span class="grade grade-rng">🎲</span>`;
+      else html = `<code>${escHtml(code)}</code>`;
+      codes.push(html);
+      return `\u0000C${idx}\u0000`;
+    });
+
+    s = escHtml(s);
+    // Links [text](href)
+    s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, txt, href) => {
+      const cleanHref = href.trim();
+      const base = cleanHref.replace(/^\.\//, "");
+      if (FILE_TO_KEY[base]) {
+        return `<a href="#${FILE_TO_KEY[base]}" data-doc="${FILE_TO_KEY[base]}">${txt}</a>`;
+      }
+      if (/^(https?:\/\/|\.\.?\/|#)/.test(cleanHref)) {
+        return `<a href="${cleanHref}" target="_blank" rel="noopener">${txt}</a>`;
+      }
+      return txt;
+    });
+    // Bold + italic
+    s = s.replace(/\*\*\*([^*]+)\*\*\*/g, "<strong><em>$1</em></strong>");
+    s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    s = s.replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
+    // Restore code spans
+    s = s.replace(/\u0000C(\d+)\u0000/g, (_, idx) => codes[Number(idx)]);
+    return s;
+  }
+
+  function splitTableRow(line) {
+    let inner = line.trim();
+    if (inner.startsWith("|")) inner = inner.slice(1);
+    if (inner.endsWith("|")) inner = inner.slice(0, -1);
+    const cells = [];
+    let cur = "";
+    for (let i = 0; i < inner.length; i++) {
+      if (inner[i] === "\\" && inner[i + 1] === "|") {
+        cur += "|";
+        i++;
+      } else if (inner[i] === "|") {
+        cells.push(cur.trim());
+        cur = "";
+      } else {
+        cur += inner[i];
+      }
+    }
+    cells.push(cur.trim());
+    return cells;
+  }
+
+  function parseTableAlign(line) {
+    return splitTableRow(line).map(c => {
+      const left = c.startsWith(":");
+      const right = c.endsWith(":");
+      if (left && right) return "center";
+      if (right) return "right";
+      return "left";
+    });
+  }
+
+  function renderMarkdown(md) {
+    const lines = md.replace(/\r\n/g, "\n").split("\n");
+    const out = [];
+    const toc = [];
+    const seenIds = new Map();
+    let i = 0;
+
+    function uniqueId(base) {
+      const n = seenIds.get(base) || 0;
+      seenIds.set(base, n + 1);
+      return n === 0 ? base : `${base}-${n}`;
+    }
+
+    while (i < lines.length) {
+      const line = lines[i];
+      if (!line.trim()) { i++; continue; }
+
+      // Horizontal rule
+      if (/^---+$/.test(line.trim())) {
+        out.push("<hr>");
+        i++;
+        continue;
+      }
+
+      // Headings
+      const hm = line.match(/^(#{1,4})\s+(.*)$/);
+      if (hm) {
+        const lvl = hm[1].length;
+        const inner = renderInline(hm[2].trim());
+        const id = uniqueId(slugify(hm[2]));
+        if (lvl === 2 || lvl === 3) toc.push({ lvl, id, text: hm[2].replace(/[`*]/g, "").trim() });
+        out.push(`<h${lvl} id="${id}">${inner}</h${lvl}>`);
+        i++;
+        continue;
+      }
+
+      // Blockquote
+      if (line.trim().startsWith(">")) {
+        const bq = [];
+        while (i < lines.length && lines[i].trim().startsWith(">")) {
+          bq.push(lines[i].replace(/^\s*>\s?/, ""));
+          i++;
+        }
+        const paras = bq.join("\n").split(/\n\s*\n/).map(p => `<p>${renderInline(p.replace(/\n/g, "<br>"))}</p>`).join("");
+        out.push(`<blockquote>${paras}</blockquote>`);
+        continue;
+      }
+
+      // GFM Table
+      if (line.includes("|") && i + 1 < lines.length && /^\s*\|?[\s:-]+\|[\s|:-]*$/.test(lines[i + 1])) {
+        const headers = splitTableRow(line);
+        const aligns = parseTableAlign(lines[i + 1]);
+        i += 2;
+        const rows = [];
+        while (i < lines.length && lines[i].trim() && lines[i].includes("|")) {
+          rows.push(splitTableRow(lines[i]));
+          i++;
+        }
+        const ths = headers.map((h, idx) => `<th style="text-align:${aligns[idx] || "left"}">${renderInline(h)}</th>`).join("");
+        const trs = rows.map(r => {
+          const tds = headers.map((_, idx) => `<td style="text-align:${aligns[idx] || "left"}">${renderInline(r[idx] || "")}</td>`).join("");
+          return `<tr>${tds}</tr>`;
+        }).join("");
+        out.push(`<div class="table-wrap"><table><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`);
+        continue;
+      }
+
+      // Lists (supports 1 level of nested indent)
+      if (/^(\s*)([-*]|\d+\.)\s+/.test(line)) {
+        const listLines = [];
+        while (i < lines.length && /^(\s*)([-*]|\d+\.)\s+/.test(lines[i])) {
+          listLines.push(lines[i]);
+          i++;
+        }
+        out.push(renderList(listLines));
+        continue;
+      }
+
+      // Paragraph
+      const pLines = [];
+      while (i < lines.length && lines[i].trim() &&
+             !/^(#{1,4}\s|---+$|\s*>|\s*([-*]|\d+\.)\s)/.test(lines[i]) &&
+             !(lines[i].includes("|") && i + 1 < lines.length && /^\s*\|?[\s:-]+\|[\s|:-]*$/.test(lines[i + 1]))) {
+        pLines.push(lines[i].trim());
+        i++;
+      }
+      out.push(`<p>${renderInline(pLines.join(" "))}</p>`);
+    }
+    return { html: out.join("\n"), toc };
+  }
+
+  function renderList(listLines) {
+    const rootIsOrd = /^\s*\d+\./.test(listLines[0]);
+    const tag = rootIsOrd ? "ol" : "ul";
+    let html = `<${tag}>`;
+    let idx = 0;
+    const baseIndent = listLines[0].match(/^(\s*)/)[1].length;
+    while (idx < listLines.length) {
+      const m = listLines[idx].match(/^(\s*)(?:[-*]|\d+\.)\s+(.*)$/);
+      const content = m[2];
+      idx++;
+      const children = [];
+      while (idx < listLines.length) {
+        const ind = listLines[idx].match(/^(\s*)/)[1].length;
+        if (ind > baseIndent) {
+          children.push(listLines[idx]);
+          idx++;
+        } else break;
+      }
+      html += `<li>${renderInline(content)}`;
+      if (children.length) html += renderList(children);
+      html += "</li>";
+    }
+    html += `</${tag}>`;
+    return html;
+  }
+
+  async function loadDoc(doc) {
+    if (cache.has(doc.file)) return cache.get(doc.file);
+    try {
+      const res = await fetch(`./${doc.file}`, { cache: "no-cache" });
+      if (res.ok) {
+        const txt = await res.text();
+        cache.set(doc.file, txt);
+        return txt;
+      }
+    } catch (_) {
+      // file:// fallback
+    }
+    const fb = FALLBACK[doc.file] || `# Not Found\nCould not load \`${doc.file}\`.`;
+    cache.set(doc.file, fb);
+    return fb;
+  }
+
+  const tabsEl = document.getElementById("tabs");
+  const tocEl = document.getElementById("toc");
+  const contentEl = document.getElementById("content");
+  const rawLink = document.getElementById("raw-link");
+  const sourceNote = document.getElementById("source-note");
+
+  DOCS.forEach(d => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "tab";
+    btn.dataset.key = d.key;
+    btn.innerHTML = `<span class="tab-name">${escHtml(d.label)}</span><span class="tab-meta">${escHtml(d.meta)}</span>`;
+    btn.addEventListener("click", () => {
+      location.hash = d.key;
+    });
+    tabsEl.appendChild(btn);
+  });
+
+  async function show(key) {
+    const doc = DOCS.find(d => d.key === key) || DOCS[0];
+    document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.key === doc.key));
+    const md = await loadDoc(doc);
+    const { html, toc } = renderMarkdown(md);
+    contentEl.innerHTML = html;
+    document.title = `${doc.label} — Nylocas Rotation Sheets`;
+    rawLink.href = `./${doc.file}`;
+    sourceNote.textContent = `Rendered from ${doc.file} · p4v7c-ft-s0 (v7c ABI 12)`;
+
+    tocEl.innerHTML = toc.map(item =>
+      `<li><a class="${item.lvl === 3 ? "toc-h3" : ""}" href="#${doc.key}/${item.id}" data-scroll="${item.id}">${escHtml(item.text)}</a></li>`
+    ).join("");
+
+    tocEl.querySelectorAll("a[data-scroll]").forEach(a => {
+      a.addEventListener("click", ev => {
+        ev.preventDefault();
+        const target = document.getElementById(a.dataset.scroll);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  function routeFromHash() {
+    const h = (location.hash || "#overview").slice(1).split("/")[0];
+    show(h || "overview");
+  }
+  window.addEventListener("hashchange", routeFromHash);
+  routeFromHash();
+})();
+</script>
+</body>
+</html>
