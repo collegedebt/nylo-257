@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T03:17:54Z",
+  "generated_at": "2026-12-28T03:43:42Z",
   "model": {
     "label": "p4v7c-ft-s0",
     "checkpoint": ".swarm\\_ml\\runs\\p4v7c-ft-s0\\best.pt",
