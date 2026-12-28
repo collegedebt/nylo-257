@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23a01d29'/%3E%3Crect x='4' y='4' width='8' height='8' rx='1' fill='%23f2efeb'/%3E%3C/svg%3E">
+<title>Human Dimming Theory vs. v7c Bot Policy — Nylocas Audits</title>
+<style>
+:root {
+  --bg: #e4e1dd;
+  --panel: #f2efeb;
+  --panel-alt: #ebe6e0;
+  --ink: #241e1c;
+  --muted: #6f6460;
+  --rule: #cbc2ba;
+  --crimson: #a01d29;
+  --great: #1e7a48;
+  --inacc: #9b6b00;
+  --mistake: #b45309;
+  --blunder: #b91c1c;
+  --rng: #5b4bb7;
+  --code-bg: rgba(36, 30, 28, 0.07);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1e1918;
+    --panel: #282221;
+    --panel-alt: #312a28;
+    --ink: #ede6e2;
+    --muted: #aba09b;
+    --rule: #443a38;
+    --crimson: #e2525d;
+    --great: #4ade80;
+    --inacc: #facc15;
+    --mistake: #fb923c;
+    --blunder: #f87171;
+    --rng: #a78bfa;
+    --code-bg: rgba(237, 230, 226, 0.09);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1e1918;
+  --panel: #282221;
+  --panel-alt: #312a28;
+  --ink: #ede6e2;
+  --muted: #aba09b;
+  --rule: #443a38;
+  --crimson: #e2525d;
+  --great: #4ade80;
+  --inacc: #facc15;
+  --mistake: #fb923c;
+  --blunder: #f87171;
+  --rng: #a78bfa;
+  --code-bg: rgba(237, 230, 226, 0.09);
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15.5px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--crimson); text-decoration: underline; text-underline-offset: 3px; }
+a:hover { opacity: 0.84; }
+
+/* Sticky top bar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--panel) 94%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule);
+}
+.topbar-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.brand-title {
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.back-link {
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 3px 9px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  transition: border-color 120ms, color 120ms;
+}
+.back-link:hover { border-color: var(--crimson); color: var(--crimson); opacity: 1; }
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn {
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 5px 11px;
+  cursor: pointer;
+  transition: border-color 120ms, background 120ms;
+}
+.btn:hover { border-color: var(--crimson); }
+
+/* Sheet selector tabs */
+.tabs-wrap {
+  border-top: 1px solid color-mix(in srgb, var(--rule) 70%, transparent);
+  background: var(--bg);
+}
+.tabs {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 8px 20px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.tab {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  font: inherit;
+  text-align: left;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 7px 13px;
+  cursor: pointer;
+  transition: border-color 120ms, background 120ms, color 120ms;
+}
+.tab:hover { border-color: var(--muted); }
+.tab.active {
+  border-color: var(--crimson);
+  background: color-mix(in srgb, var(--crimson) 11%, var(--panel));
+}
+.tab-name {
+  font-size: 0.9rem;
+  font-weight: 680;
+  font-variant-numeric: tabular-nums;
+}
+.tab.active .tab-name { color: var(--crimson); }
+.tab-meta {
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Main layout: sidebar TOC + readable paper */
+.layout {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px 20px 64px;
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; padding-top: 16px; gap: 14px; }
+}
+
+.toc-card {
+  position: sticky;
+  top: 122px;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 14px 14px 16px;
+  max-height: calc(100vh - 144px);
+  overflow-y: auto;
+}
+@media (max-width: 900px) {
+  .toc-card { position: static; max-height: none; }
+}
+.toc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.toc-list a {
+  display: block;
+  font-size: 0.84rem;
+  line-height: 1.35;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border-left: 2px solid transparent;
+  transition: background 100ms, color 100ms;
+}
+.toc-list a:hover {
+  background: var(--panel-alt);
+  color: var(--ink);
+  opacity: 1;
+}
+.toc-list a.toc-h3 {
+  padding-left: 18px;
+  font-size: 0.8rem;
+}
+
+/* Rendered Markdown article */
+.paper {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 30px 34px 40px;
+  min-width: 0;
+}
+@media (max-width: 640px) {
+  .paper { padding: 20px 16px 28px; border-radius: 10px; }
+}
+.md h1 {
+  font-size: 1.65rem;
+  line-height: 1.25;
+  font-weight: 740;
+  letter-spacing: -0.015em;
+  margin: 0 0 14px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--rule);
+}
+.md h2 {
+  font-size: 1.22rem;
+  line-height: 1.3;
+  font-weight: 700;
+  margin: 30px 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--rule);
+  scroll-margin-top: 126px;
+}
+.md h3 {
+  font-size: 1.02rem;
+  line-height: 1.35;
+  font-weight: 680;
+  margin: 22px 0 8px;
+  color: var(--crimson);
+  scroll-margin-top: 126px;
+}
+.md p { margin: 0 0 12px; }
+.md hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 24px 0;
+}
+.md ul, .md ol {
+  margin: 0 0 14px;
+  padding-left: 22px;
+}
+.md li { margin: 5px 0; }
+.md li > ul, .md li > ol { margin-top: 5px; margin-bottom: 4px; }
+.md strong { font-weight: 680; }
+.md code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  background: var(--code-bg);
+  padding: 1.5px 5px;
+  border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.md blockquote {
+  margin: 14px 0 16px;
+  padding: 12px 16px;
+  background: color-mix(in srgb, var(--crimson) 7%, var(--panel-alt));
+  border-left: 4px solid var(--crimson);
+  border-radius: 0 10px 10px 0;
+}
+.md blockquote p:last-child { margin-bottom: 0; }
+
+/* Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 12px 0 18px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--bg);
+}
+.md table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  line-height: 1.48;
+  font-variant-numeric: tabular-nums;
+}
+.md th, .md td {
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+.md thead th {
+  background: var(--panel-alt);
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.md tbody tr:last-child td { border-bottom: 0; }
+.md tbody tr:nth-child(even) { background: color-mix(in srgb, var(--panel) 55%, var(--bg)); }
+.md tbody tr:hover { background: color-mix(in srgb, var(--crimson) 5%, var(--panel)); }
+
+/* Eval grade badges */
+.grade {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  font-weight: 750;
+  padding: 0 6px;
+  border-radius: 999px;
+  vertical-align: baseline;
+  border: 1px solid currentColor;
+}
+.grade-great { color: var(--great); background: color-mix(in srgb, var(--great) 12%, transparent); }
+.grade-inacc { color: var(--inacc); background: color-mix(in srgb, var(--inacc) 12%, transparent); }
+.grade-mistake { color: var(--mistake); background: color-mix(in srgb, var(--mistake) 14%, transparent); }
+.grade-blunder { color: var(--blunder); background: color-mix(in srgb, var(--blunder) 14%, transparent); }
+.grade-rng { color: var(--rng); background: color-mix(in srgb, var(--rng) 14%, transparent); }
+
+.math { font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif; font-style: italic; }
+.math sub, .math sup { font-size: 0.75em; line-height: 0; }
+.raw-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 26px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <a class="back-link" href="../index.html">&larr; Room Viewer</a>
+      <a class="brand-title" href="#audit">Nylocas Dimming Audit &middot; p4v7c-ft-s0</a>
+      <a class="back-link" href="../rotations/">Rotation Sheets</a>
+      <a class="back-link" href="../dims/">Dimming Audit</a>
+    </div>
+    <div class="actions">
+      <button class="btn" id="theme-btn" type="button" aria-label="Toggle theme">Theme</button>
+    </div>
+  </div>
+  <div class="tabs-wrap">
+    <nav class="tabs" id="tabs" aria-label="Dimming audit documents"></nav>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="toc-card" aria-label="On this page">
+    <div class="toc-head"><span>Sections</span></div>
+    <ul class="toc-list" id="toc"></ul>
+  </aside>
+  <main class="paper">
+    <article class="md" id="content">Loading dimming audit&hellip;</article>
+    <div class="raw-bar">
+      <span id="source-note"></span>
+      <a id="raw-link" href="./dims-human-vs-bot-audit.md" target="_blank" rel="noopener">View raw Markdown</a>
+    </div>
+  </main>
+</div>
+
+<script id="fallback-docs" type="application/json">{"dims-human-vs-bot-audit.md": "# Human Dimming vs. the Bot: What's Different and Why\n\nIn high-level duo Nylocas speedruns, **dimming** is how players decide which crabs to ignore. Because every small Nylocas expires naturally after **52 ticks (`31.2s`)** (and every big pops at 52 ticks and drops its splits at **55 ticks**), you don't need to kill crabs that will die on their own before the next critical wave cap or before cleanup ends. Every attack you *don't* spend on a doomed crab goes into preventing stalls or finishing cleanup earlier.\n\nWe compared the written human dim rotations from the *Advanced Nylos* guides (and 23 recorded human duo raids, including three `3:09–3:12` speedruns) against 200 validation raids of our best bot (`p4v7c-ft-s0`, averaging **`3:07.8` / `313.0t`** boss spawn, vs. **`3:10.4` / `317.3t`** for the top-3 human replays).\n\n---\n\n## The Short Version: Where Humans and the Bot Differ\n\nThe bot was never given human dim presets or rules — it only sees each crab's age, remaining lifetime, and how many wave checks it blocks. Even so, it independently learned almost every major post-Wave-20 human dim (`92–100%` adherence) and even invented two plays that beat the written human rotation. At the same time, it still leaves roughly **2.3 to 3.8 ticks per room** on the table in two specific spots.\n\n### 1. Where the Bot Matches Human Dimming\n- **Late-room cleanup (`W29+`) is essentially solved:** Once Wave 31 spawns, the bot ignores doomed Wave 1–29 non-aggro crabs **`99.1%`** of the time (`0.27–0.28` stray hits per raid) and routinely walks past closer dimmed crabs (`41.7%` of the time) to snipe fresher ones.\n- **Wave 7, Wave 20, Wave 22, and Wave 25 dims are mastered (`92–100%`):** Just like the *Advanced Nylos* `wave-22` guide prescribes, the bot's **Mager** is stricter than the **Ranger** about ignoring dimmed W20–22 crabs, while the Ranger still cleans a few dimmed rangers to push Wave 29–31.\n- **Wave 17 big-skipping emerged on its own:** During late training (`it600 → it1200`), the bot ramped up skipping `W17 South` (`5.5% → 69%`) and `W17 West` (`10% → 90%`) bigs so they pop at tick 172 and split at tick 175 — **after** Wave 21 (tick 168) doubles the room cap from `12` to `24`.\n\n### 2. Two Plays Where the Bot Beats the Written Human Rotation\n- **Skipping `W27 West` big (`98%` bot vs. `0%` human) to enter Wave 29 much earlier:** Humans kill `W27 West` every raid. Our bot (which runs dual Lunar + dual Zorya's Tome + Mage Obligator, without Ice Barrage or Shadow) skips `W27 West` **`97.5–98.5%`** of the time alongside `W26 East` (`94–96%`) and `W27 East` (`89–95%`). Saving those late mage-big ticks lets the bot enter Wave 29 **`2.5` stalls earlier** (`0.84` Wave 29 holds vs. `3.33` for top-3 humans = **`-10` ticks**), while only adding `+1.4` extra cleanup cycles (`+5.6` ticks) to clean the late splits — netting **~4 ticks faster clears**.\n- **A dynamic \"Wave 30 Dim\":** Humans almost always kill Wave 30 smalls. The bot selectively leaves `W30 South-East` and `W30 South-West` smalls to expire naturally (`15–17%` of raids) whenever late splits from `W26/27/30` bigs already guarantee cleanup won't finish any earlier. On **`96%` (`46/48`)** of raids where it does this, those Wave 30 smalls expire **completely for free** (average cost across all 200 raids: just **`0.04` ticks/raid**).\n\n### 3. Two Places Where the Bot Still Loses Time to Human Dimming\n- **Early pre-cap waves (`W11–W17`, ~`1.3–1.8` ticks of headroom):**\n  - Over half of all early stalls (**`54.7%`**) happen on **Wave 13 or Wave 14**, costing **`+5.4` ticks** whenever they trigger (`67/200` raids).\n  - The bot's weakest dims are **`W11/+4`** (`31%` leak onto dimmed non-aggro crabs) and **`W12/+4`** (`21–31%` leak), and it still kills **`W12 South`** (`88–91%`), **`W15 South`** (`98.5–100%`), and **`W17 East`** (`99.5–100%`) bigs that top humans skip `100%` of the time.\n  - **Why:** During training, the bot's replay sampler (`PLR`) focuses heavily on mid/late waves (`75–84%` on W23–W25, **`0%` before W14**), and credit assignment over a 52-tick dim window is heavily diluted (`0.96^52 ≈ 12%` direct credit).\n- **Over-skipping `W25 East` and crowding Wave 30–31 (`~1.0–2.0` ticks of headroom):**\n  - Entering Wave 29 aggressively triggers `2.77–2.92` stalls on Wave 30–31. When the bot also skips **`W25 East`** (`37% → 49%` of raids), its splits drop right into that Wave 30–31 crunch — making clean pre-W25 raids **`+0.8` to `+2.2` ticks slower**.\n  - The bot also ignores the **Wave 31 North Mage age-26 flip rule** on the `11–12%` of raids where Wave 31 spawns late enough that waiting for the age-26 range flip misses Wave 29's expiry (`0%` adaptation). Today this costs almost nothing (`0.00–0.02` ticks/raid) because late splits already extend cleanup, but it is a genuine blind spot in what the bot sees.\n\n---\n\n## The Data Behind the Story\n\n### 1. Overall Comparison: Bot Progression vs. Human Speedruns\n\nComparing the base 600-iteration bot (`p3v7c_base`), the polished bot (`p4v7c_ft_best` and `ft_final`), and recorded human duo raids shows that **late training polish was largely about learning to dim and skip bigs**:\n\n| Metric (average per raid) | Base Bot (`it600`) | **Polished Bot (`best`)** | Polished Bot (`final`) | Top-3 Human Speedruns | Human `raid_b` | All 23 Human Duos |\n|---|---:|---:|---:|---:|---:|---:|\n| **Boss Spawn (IQM / mean)** | `318.4t` / `318.5t` | **`313.0t` / `313.3t`** | `312.2t` / `312.6t` | — / `317.3t` | `320t` | `341.9t` / `345.6t` |\n| Early stalls (`W1–W28`) | `1.18` | **`0.74`** | `0.58` | `0.67` | `0.00` | `5.78` |\n| **Wave 29 holds (`W28 → W29`)** | `1.92` | **`0.84`** | `0.80` | `3.33` | `5.00` | `3.04` |\n| Late stalls (`W30 + W31`) | `3.58` | **`2.77`** | `2.92` | `2.00` | `3.00` | `3.26` |\n| **Cleanup cycles past W29 expiry** | `+2.53` | **`+2.73`** | `+2.77` | `+1.33` | `+1.00` | `+3.52` |\n| **Total crabs left to expire (`/206`)** | `22.36` (`10.9%`) | **`26.16` (`12.7%`)** | `26.71` (`13.0%`) | `38.67` (`18.8%`) | `40` (`19.4%`) | `42.39` (`20.6%`) |\n| — Wave smalls (`/77`) / Splits (`/86`) | `6.35` / `14.65` | **`8.60` / `12.71`** | `8.71` / `12.72` | `8.67` / `20.00` | `7` / `23` | `10.04` / `21.57` |\n| — **Wave bigs left to pop (`/43`)** | `1.35` | **`4.84`** | **`5.28`** | `10.00` | `10` | `10.78` |\n| Wasted attacks on crabs that still expire | `2.83` | **`3.00`** | `3.03` | `3.33` | `5` | `7.87` |\n| Pop explosions tanked (`Ranger / Mager`) | `0.15 / 0.39` | **`0.15 / 0.27`** | `0.07 / 0.27` | — | — | — |\n| Post-W31 hits on dimmed non-aggro crabs | `0.62` | **`0.28`** | `0.27` | — | — | — |\n\n*Note on alternate strategies:* While this training seed (`s0`) converged to an aggressive **Push-W29 / Skip-Late-Bigs** style (`0.84` W29 holds, `+2.73` cleanup cycles), another independent training seed (`p3v7c-base-s1`, `316.8t`) converged to a **Hold-29 / Clean-Finish** style (`3.27` W29 holds, `+0.65` cleanup cycles) very close to the top-3 human replays (`3.33` holds, `+1.33` cleanup cycles). Both styles sit near the same speed frontier.\n\n---\n\n### 2. Wave-by-Wave Dim Adherence\n\nWhenever **both** a dimmed small crab and an undimmed same-style crab were attackable on the same tick, how often did the bot still click the dimmed crab? (**Lower % = stricter adherence to the human dim.** Shown as `All targets / Non-aggro smalls only`.)\n\n| Human Dim Rule (and Target) | Base Bot | **Polished Bot (`best`)** | Polished Bot (`final`) | How the Bot Compares to Humans |\n|---|---:|---:|---:|---|\n| **W7/+0** *(expires at W13)* | `9.9% / 6.9%` | **`10.2% / 7.6%`** | `9.9% / 6.2%` | **Matched (`92–94%` obeyed).** `<= W7` crabs almost never appear on W13/14 stalls (`0.04–0.12` crabs/stall). |\n| **W11/+4** *(expires at W18)* | `38.2% / 28.6%` | **`33.9% / 31.4%`** | `32.8% / 21.0%` | **Weakest dim:** `21–31%` non-aggro leak onto expiring crabs instead of W12–16 threats. |\n| **W12/+4** *(expires at W19)* | `25.1% / 11.0%` | **`23.4% / 21.3%`** | `28.3% / 30.6%` | **Moderate leak:** `21–31%` non-aggro hits on expiring crabs during W13–18. |\n| **W14/+0** *(expires at W20)* | `52.6% / 34.8%` | **`51.9% / 34.4%`** *(W18: `6.6%`, W19: `5.3%`)* | `57.0% / 39.5%` *(W19: `0.0%`)* | **Matches intent:** clears W14 on W15–16 to pass the 12-cap, then ignores `93–100%` on W18–19 (exactly when humans turn W14 dim on). |\n| **W20/+0** *(expires at W25)* | `3.3% / 9.3%` | **`1.0% / 2.4%`** | `0.3% / 0.7%` | **Matched (`98–99%` obeyed).** |\n| **W20/+8** *(expires at W26)* | `11.5% / 21.8%` | **`7.5% / 16.0%`** | `7.1% / 14.1%` | **Strong (`84–93%` obeyed).** |\n| **W21/+4** *(expires at W28)* | `35.6% / 45.2%` | **`23.3% / 26.5%`** | `19.6% / 21.9%` | **Steady gain (`45% → 22%`).** |\n| **W22/+0** *(expires at insta-29)* | `14.3% / 25.2%` | **`7.8% / 16.1%`** *(R: `11.7%`, M: `5.4%`)* | `7.2% / 11.7%` *(R: `8.1%`, M: `6.6%`)* | **Matched (`92–93%` obeyed):** Mager stricter than Ranger, echoing the `wave-22` guide. |\n| **W25/+0** *(W30–31 push)* | `3.9%` / `2.8%` | **`1.4%` / `0.0%`** (`0/596`) | `1.7%` / `0.6%` | **Matched (`98–100%` obeyed):** distinguishes `<= W25` vs `W26–28` smalls **`97.5–100%`** from raw crab age alone. |\n| **W29/+0 during W29–30 push** | `41.1% / 24.5%` | **`49.6% / 18.0%`** *(R: `28.5%`, M: `5.1%`)* | `48.4% / 15.0%` *(R: `24.4%`, M: `3.9%`)* | **Valid cap-24 push:** `99.1%` of these hits happen when the room is at `22+` alive, mostly Ranger pushing W30/31 on W28–29 rangers & aggros. |\n| **W29/+0 during W31+ cleanup** | `9.7% / 3.9%` | **`2.9% / 0.9%`** *(R: `1.4%`, M: `0.3%`)* | `3.1% / 1.0%` *(R: `1.5%`, M: `0.4%`)* | **Solved (`99.0–99.1%` non-aggro adherence).** |\n\n---\n\n### 3. Which Big Crabs Humans Skip vs. Which Big Crabs the Bot Skips\n\nNatural pop rate (`%` of raids where the big crab is left to expire on its own rather than killed):\n\n| Big Crab | Top-3 Humans | Base Bot | **Polished Bot (`best`)** | Polished Bot (`final`) | Takeaway |\n|---|---:|---:|---:|---:|---|\n| **`W12 South`** (melee) | `100%` | `0.5%` | **`9.0%`** | `12.0%` | **Diverges:** bot still Obligator-kills `88–91%` of the time; only rarely skipped or caught in Bulwark. |\n| **`W15 South`** (mage) | `100%` | `0.0%` | **`0.0%`** | `1.5%` | **Diverges:** bot kills it early, feeding W17–20 12-cap congestion. |\n| **`W17 East`** (mage) | `100%` | `1.0%` | **`0.0%`** | `0.5%` | **Diverges:** bot kills it early with Tome. |\n| **`W17 South` / `W17 West`** | `100% / 100%` | `5.5% / 10.0%` | **`60.5% / 79.5%`** | **`69.0% / 90.0%`** | **Converged to humans:** pops at `t=172`, splits at `t=175` *after* W21 raises cap `12 → 24`. |\n| **`W20 East` / `W23 East`** | `100% / 100%` | `0.0% / 0.0%` | **`0.0% / 0.0%`** | `0.0% / 0.0%` | **Valid kit difference:** fast dual-Tome/Obligator kills produce near-zero W21–28 stalls (`0.025–0.055/ep`). |\n| **`W25 East`** (mage→melee) | `100%` | `5.5%` | **`37.0%`** | `49.0%` | **Over-skipped by bot:** on clean pre-W25 raids, skipping `W25 East` costs **`+0.76t` to `+2.17t`** because its splits land inside the W30–31 crunch. |\n| **`W26 East`** (perm mage) | `100%` | `16.5%` | **`94.0%`** | **`95.5%`** | **Converged to humans:** cuts W29 holds (`0.78 vs 1.11` in `final`, `-1.2t` boss). |\n| **`W27 East`** (mage→melee) | `66.7%` | `6.5%` | **`89.0%`** | **`94.5%`** | **Converged to humans:** cuts W29 holds `1.86 → 0.72` (`-2.9t` boss in `best`). |\n| **`W27 West`** (perm mage) | **`0.0%`** | `72.5%` | **`97.5%`** | **`98.5%`** | **Superhuman bot play:** drives the `-2.5` W29-hold advantage over top humans (`-2.1t` in `final`). |\n\n---\n\n### 4. Concrete Raid Examples (from `val200`)\n\n- **Textbook `300t` (`3:00.0`) exact-expiry clear (`seed 1000038`):** Kills `W25 East` early, skips `W26 East`, `W27 East`, and `W27 West`, and clears all 6 late splits plus `W30 S-E` by tick 283 — hitting exact Wave 29 expiry (`t=284`) as `W29 E-N` expires naturally. `16` ticks faster than the fastest human fixture.\n- **Superhuman `W27 West` skip (`seed 1000092`, `300t`):** Enters **insta-29** (`t=228`), skips `W26 East`, `W27 East`, and `W27 West`, makes **zero** post-W31 hits on dimmed crabs, and finishes cleanup on `W27 W` split at `t=284` (`+1` cycle past expiry, still `300t` boss).\n- **When over-skipping backfires (`seed 1000171`, `328t`, and `seed 1000004`, `316t → 304t`):** In `1000171`, carrying all four of `W25 East, W26 East, W27 East, W27 West` into Wave 29 triggers a **4× W30 + 2× W31 stall cascade** (`+7` cleanup cycles). In `1000004`, skipping **5** late bigs (`10` cleanup splits!) drags `best` to `316t`, whereas `final` fixes the big-skip selection on the exact same seed and cuts **12 ticks (`304t`)**.\n- **Dynamic Wave 30 Dim in action (`seed 1000025` vs. `seed 1000024`):** In `1000025`, `W30 S-E` expires naturally at `t=296` right alongside the final `W30 E` split dying at `t=295` (`0` ticks lost). In `1000024` (one of only `2/200` misses), three late Tome snipes roll `6/8` on `W30 S-W` before it pops at `t=296`, costing 1 cycle (`+4t`).\n\n---\n\n## Myths We Tested and Ruled Out\n\n1. **\"The bot can't tell `<= W25` smalls from `W26–28` smalls because `checks_blocked` saturates.\"** — **False.** Even when comparing pairs of smalls with *identical* `checks_blocked` and `dim_safe == 1`, the bot still avoids `<= W25` crabs **`97.5%`** on W26–28 and **`100.0%`** on W29–30 by reading continuous crab age directly. Hardcoding human dim presets or masks would actually *hurt* the bot by breaking its `W27 West` skip and Dynamic W30 Dim.\n2. **\"The HP-loss penalty forces the bot to waste attacks killing crabs right before they pop.\"** — **False.** Only `0.3–1.4%` of pillar kills happen at age `46–54` (and `0.0%` of aggro kills; `85%` of aggros die by age 20). Instead, the bot dodges explosions almost purely with movement — taking just `0.07` (Ranger) and `0.27` (Mager) pop hits out of `26.9` pops per raid (`0.26% / 0.98%` hit rate!).\n3. **\"Early W13–W14 stalls happen because the bot ignores the Wave 7 dim.\"** — **False.** The Wave 7 dim is `92.5%` obeyed. W13–W14 stalls happen because all five Wave 12 crabs plus W11/W13 crabs clog the 12-cap while single-target Obligator clearing lags behind human W12 Dinhs + W11/W12 dimming.\n\n---\n\n## What Would Close the Remaining Gap?\n\n1. **Fix pre-cap training coverage (`~1.3–1.8t/ep` target, no simulator changes needed):** Add a pre-Wave-13 snapshot point (`W12`) and per-wave replay floors to the prioritized replay sampler (`PLR`) so Waves 11–14 get the same training focus as Waves 23–25.\n2. **Two small observation upgrades for the next model version (`~1.0–2.0t/ep` target):**\n   - Include a living big crab's **natural-pop split lifetime (`+52t`)** in its room-blocking feature so the bot can accurately price the cleanup cost of skipping `W25 East` or `W29 South`.\n   - Keep a live **Wave 29 expiry countdown (`wave_tick[29] + 52 - t`)** visible after Wave 29 spawns (that slot currently zeroes out once W29 starts), unlocking the Wave 31 North Mage age-26 flip rule and sharper late-cleanup decisions.\n", "human-dims-and-sim.md": "# How Human Dims Work (and What the Bot Can Actually See)\n\nTo compare human Nylocas dimming against our RL bot fairly, you need two things: the exact **human dim schedule** from *Advanced Nylos*, and a clear picture of **what information the bot actually receives** about crab timers, room caps, and pop damage.\n\n---\n\n## The Short Version\n\n- **Simulator physics are tick-exact:** Smalls/splits pop and despawn at age **52 ticks (`31.2s`)**; bigs pop at age **52** and drop 2 splits at age **55 (`33.0s`)**. Despawns resolve *before* wave cap checks (`12` through W20, `24` from W21 onward), matching OSRS and Nyloer down to the exact tick.\n- **Every human dim preset in *Advanced Nylos* checks out to `0` ticks** against the room's wave schedule (`W7 → W13`, `W11/+4 → W18`, `W12/+4 → W19`, `W14 → W20`, `W20–21 4-set → W25–28`, `W22 → insta-29`, `W25 → W30–31`, and `29/0` for cleanup).\n- **What the bot sees:** Every alive crab exposes its exact **age**, **ticks until expiry**, **aggro vs. pillar status**, **next style & ticks until style flip**, **number of upcoming wave checks it blocks**, and a **`dim_safe` flag** (which is always `1` for smalls before Wave 29, then turns into an exact dynamic `29/0` cleanup dim once Wave 29 spawns).\n- **Three real quirks in what the bot sees & optimizes:**\n  1. For living **bigs**, `checks_blocked` only counts until the big itself pops (`+55t`), ignoring the extra **`+52t`** its two splits live if left alone.\n  2. Once Wave 29 spawns, the `ticks_to_w29` room timer zeroes out — so the bot no longer has a direct room-level countdown to `t_29 + 52` (needed for the Wave 31 North Mage age-26 flip rule).\n  3. Taking a single pop explosion (`15–21` dmg) carries a steep reward penalty equivalent to **`4.1–4.9` ticks of boss time** even at full HP, and standard GAE (`LAMBDA = 0.96`) passes only **`12%`** direct credit across a full 52-tick dim window.\n\n---\n\n## 1. Core Concepts in *Advanced Nylos*\n\n### Natural Lifetimes & Room Cap\n- **Small / split Nylocas:** Explodes (`15–18` AoE, $5 \\times 5$, ignores prayer) and despawns at **`age = 52` ticks (`31.2s`)**.\n- **Big Nylocas:** Explodes (`18–21` AoE, $7 \\times 7$, ignores prayer) at **`age = 52` ticks**, then despawns and spawns **2 small splits** at **`age = 55` ticks (`33.0s`)**. Those splits live up to another `52` ticks (`spawn + 107` total).\n- **Cap checks:** Run every `4` ticks (`2.4s`, anchored to Wave 1 at tick 4). The cap is **`12`** for Waves 1–20 and **`24`** starting at **Wave 21**. Because despawns happen *before* the cap check on the same tick, a crab spawned at `t_dim` expires on `t_dim + 52` and does **not** block a wave check on `t_dim + 52`.\n\n### Dims, Expiries, Highlights & Nulls\n- **Dimming (Nyloer plugin):** Darkens all crabs spawned on or before a `(wave, +offset)` cutoff to signal *\"these will expire naturally before the next key wave check or before cleanup ends — spend your attacks on undimmed crabs instead.\"* Experienced players still break dims selectively (e.g., Ranger cleaning dimmed range splits to push Wave 29 or filling ticks before a prefire).\n- **\"The Expiry\" (Cleanup Deadline):** Cleanup starts on **Wave 29** (not Wave 31). \"The expiry\" is when Wave 29 smalls naturally expire (`t_29 + 52`), giving boss spawn `B = t_29 + 68`. Every stall before Wave 29 shifts the expiry and boss spawn by `+4` ticks (`2.4s`):\n\n| Stalls before W29 | W29 Spawn | Cleanup Expiry (`t_29 + 52`) | Boss Spawn (`t_29 + 68`) | Human Shorthand / Dim Preset |\n|---:|---|---|---|----|\n| `0` (`insta 29`) | `228t` (`2:16.8`) | `280t` (`2:48.0`) | **`296t` (`2:57.6`)** | `257` expiry (`29/0` dim) |\n| `1` | `232t` (`2:19.2`) | `284t` (`2:50.4`) | **`300t` (`3:00.0`)** | `300` expiry (`28/8` or `29/0`) |\n| `2` | `236t` (`2:21.6`) | `288t` (`2:52.8`) | **`304t` (`3:02.4`)** | **`302 dim` (`28/12` = `27/20`)** |\n| `3` | `240t` (`2:24.0`) | `292t` (`2:55.2`) | **`308t` (`3:04.8`)** | **`304 dim` (`28/16` = `27/24`)** |\n| `4` | `244t` (`2:26.4`) | `296t` (`2:57.6`) | **`312t` (`3:07.2`)** | **`307 dim` (`28/20` = `27/28`)** |\n| `5` | `248t` (`2:28.8`) | `300t` (`3:00.0`) | **`316t` (`3:09.6`)** | `309` expiry (learner floor) |\n| `6` | `252t` (`2:31.2`) | `304t` (`3:02.4`) | **`320t` (`3:12.0`)** | `312` expiry |\n| `7` | `256t` (`2:33.6`) | `308t` (`3:04.8`) | **`324t` (`3:14.4`)** | `314` expiry |\n| `8` | `260t` (`2:36.0`) | `312t` (`3:07.2`) | **`328t` (`3:16.8`)** | `316` expiry |\n| `9` | `264t` (`2:38.4`) | `316t` (`3:09.6`) | **`332t` (`3:19.2`)** | `319` expiry |\n\n- **Highlights & Nulls:** Highlights mark key decision bigs (such as `E22, S23, W22` before deciding W24 Tbow vs. BP→Tome). **Nulling** (AoE splashing an off-style crab with Bulwark/Chins/Barrage so you can no longer damage it) is used intentionally when your partner will clean that style (e.g., Ranger chinning south during cleanup).\n\n---\n\n## 2. The Complete Wave-by-Wave Human Dim Schedule\n\nEvery zero-stall dim below was verified against the room's wave schedule (`wave 1 = tick 4`) and lands on its target wave check with **`0`-tick error**:\n\n| Dim Preset (`wave / +offset`) | Zero-Stall Dim Tick | Small Expiry (`+52`) | Exact Target Event | Tactical Purpose & Exceptions |\n|---|---:|---:|---|---|\n| **W7 / +0** | `40` | `92` | **W13 spawn (`92`)** | **Push W12–13 without stalling.** One W12 stall usually chains into a second W12 stall and delays W12 Dinhs. Ignore `<= W7` smalls; focus `W8–12`. |\n| **W11 / +4** | `80` | `132` | **W18 spawn (`132`)** | **Push W18 (zero-stall pre-cap).** Separates `s12` splits that expire by W18 from later `s12` splits that block W18. |\n| **W12 / +4** (`exec-48`) | `88` | `140` | **W19 spawn (`140`)** | **Push W19 & gate W18 prefire.** Shows which `W12/s13` crabs expire before W19 and tells Ranger if `<= 4` undimmed smalls remain to safely prefire W18 W big. (`W12 S` big pops at `136`, splits `139`.) |\n| **W14 / +0** (`exec-44`) | `100` | `152` | **W20 spawn (`152`)** | **Push W20 (final 12-cap check).** Turns on once W19 spawns; separates crabs expiring by W20 from W15–16 threats. |\n| **W17–W19 Big Discipline** | `120–140` | Big split `175–195` | **W21 cap jump (`168`)** | Killing a big adds `+1` net crab (`-1 big + 2 splits`). Leaving W17 bigs alone lets them pop at `172` and split at `175` — *after* W21 doubles cap `12 → 24`. W19 prefires wait until 1t before flicker so splits land after W20. |\n| **W20–21 4-Set:** `20/0`, `20/+8`, `20/+12`, `21/+4` | `152, 160, 164, 172` | `204, 212, 216, 224` | **W25, W26, W27, W28** | **Minimize W24–W27 stalls.** Follow strictly on north crabs; still clear south obstructors for W22 Dinhs. |\n| **W22 / +0** | `176` | `228` | **Insta W29 (`228`)** | **Play for insta-29 & avoid baited Dinhs.** Stops Mager from wasting W24/25 Dinhs on expiring `s20–22` melees; Ranger ignores dimmed rangers after W23 prefire. |\n| **W25 / +0** *(or W26/0 Mage QoL)* | `204` (`212`) | `256` (`264`) | **Spawn W31 before W25–27 bigs pop** | **Prevent late big-pop chain stalls.** Keeps Ranger ranging (`s24+` dimmed range OK to push W29, ONLY mage `s26+`); Mager focuses `s26/27+`. |\n| **Cleanup:** `28/12\\|16\\|20` (`27/20\\|24\\|28`) + **`29/0`** | `236/240/244` (`+228`) | `288/292/296` (`+280`) | **Cleanup expiry (`302/304/307` + `insta 29`)** | **Most important dim.** Every attack after W29 goes into undimmed W30/31 spawns, post-W29 splits, and late bigs so cleanup finishes by `t_29 + 52`. |\n| **W31 North Mage Flip** | — | Flip at `t_31 + 26` | Compare `t_31 + 26` vs `t_29 + 52` | `W31 E-N` & `W-N` become mage at age 7 and **flip to range at age 26 (`+15.6s`)**. Kill as **range** after age 26 if `t_31 + 26 < t_29 + 52`, else kill as **mage** before age 26. |\n\n### Legitimate Gear Differences Between *Advanced Nylos* Humans and the Bot\nBefore calling a difference a \"mistake,\" remember the bot's loadout:\n- **No Ice Barrage, Shadow, Surge Pot, or Energy Transfer:** Both bot roles enter on Lunar (pre-swapped to Arceuus), both carry **Zorya's Tome** (`3t` magic; Ranger also uses its `2t` spec bursts), and Mager carries **Obligator** (`3t` Smash + `5t` 3-tile line Thrust).\n- **Pre-room `t=0` Death Charge & Dual Heal Other:** Both roles use `t=0` pre-barrier DC, trade `Heal Other` at `t=2` and `t=12`, and hide mid-room Spellbook Swaps inside Bulwark/Thrust `5t` cooldowns.\n- **Boss-spec target (`60%` on both roles):** The bot is explicitly scored on entering boss with `>= 60%` projected spec.\n\n---\n\n## 3. What the Bot Sees & How Scoring Shapes Its Dim Decisions\n\n### What the Bot Directly Observes on Every Crab\nEvery alive (or dying) crab gives the model:\n- **`age`** (`(t - spawn) / 55`) and **`ticks_to_expire`** (`(expire - t) / 55`) — exact deterministic timers.\n- **`chases_me` / `chases_partner`** — exact aggro vs. pillar status from tick 0.\n- **`next_style` & `ticks_to_change`** — exact upcoming style flip (including the W31 age-26 flip).\n- **`dying` & `incoming`** — whether a crab is dying and how much damage is already in flight.\n- **`dim_safe`** — `1.0` for all living smalls before Wave 29 (no pre-W29 signal), then switches on Wave 29 to an **exact dynamic `29/0` cleanup dim** (`1.0` for `spawn <= wave_tick[29]`, `0.0` for W30/31 spawns, post-W29 splits, and bigs).\n- **`checks_blocked`** — fraction of upcoming wave checks (`w..31`) blocked before the crab expires. Separates W7 through W22 dims cleanly in `1/13` steps.\n- **Room & lookahead state:** Current tick, wave, alive count, cap, stalls, 4-wave spawn lookahead, and boss-time lower bound.\n\n### Observation & Reward Quirks That Matter\n1. **Living bigs' split span isn't in `checks_blocked`:** For a living big, `checks_blocked` stops at `expire + 2` (`spawn + 57`), omitting the `+52t` lifetime of its 2 natural-pop splits (`spawn + 107`). That makes skipping late bigs like `W25 East` look cheaper than it really is.\n2. **`checks_blocked` saturates on W23–W29 smalls (but the bot overcomes it):** Every small spawned from W23 onward expires past `W31_est`, so on W27 they all share `checks_blocked = 4/13` and `dim_safe = 1.0`. Empirically, the bot still separates `<= W25` from `W26–28` smalls **`97.5–100%`** by reading continuous `age` / `ticks_to_expire` directly.\n3. **`wave_tick[29]` disappears from room features after Wave 29:** Once W29 spawns, `ticks_to_w29` drops to `0.0`, removing the direct room-level countdown to `t_29 + 52`. (The bot can only infer it indirectly while `dim_safe == 1` crabs are still alive.)\n4. **No dim-based action masks:** Every live non-ragged crab is attackable every tick; all dimming behavior is 100% learned.\n5. **Reward & credit assignment:**\n   - **Exact room speed (`GAMMA = 1.0`):** Letting a crab expire naturally without causing a stall or extending cleanup has **zero** time penalty. Healthy pillars (`> 100/280 HP`) also have zero chip penalty, aligning cleanly with dimming.\n   - **Steep pop-damage penalty (`-0.005/HP`):** Tanking one small pop (`~16.5` dmg) costs **`~4.1` ticks** of boss time in reward (`~4.9` ticks for a big pop), even at `99 HP`. Rather than wasting late attacks to prevent pops, the bot responds with ultra-tight movement avoidance.\n   - **52-tick credit horizon (`LAMBDA = 0.96`):** Over a full 52-tick dim lifetime, `0.96^52 = 12%` of credit propagates directly (88% relies on the value critic), and the replay sampler (`PLR`) captures `0%` of snapshots before Wave 14 — explaining why pre-cap dims (`W11/+4`, `W12/+4`) lag behind post-W20 dims.\n", "bot-dims-empirics.md": "# The Data: 600 Bot Raids vs. Human Speedruns\n\nThis page backs up the findings in the Joint Audit with the full numbers across **600 deterministic greedy raids** (`200` validation seeds × 3 checkpoints: `p3v7c_base_s0` at `it600`, `p4v7c_ft_s0_best` at `it1080`, and `p4v7c_ft_s0_final` at `it1200`), compared directly against **23 recorded human duo raids** (including `raid_b` at `320t` and the top-3 human speedruns averaging `317.3t`).\n\n---\n\n## The Short Version of the Numbers\n\n- **Polish (`it600 → it1080 → it1200`) cut `-5.44` to `-6.20` ticks mainly by learning to dim and skip bigs:** Natural expiries climbed from `22.36 → 26.16 → 26.71` per raid, **big-crab natural expiries quadrupled (`1.35 → 4.84 → 5.28`)**, Wave 29 holds dropped `58%` (`1.92 → 0.80`), early stalls halved (`1.18 → 0.58`), and post-W31 hits on doomed non-aggro crabs fell to **`0.27/raid` (`99.1%` adherence)**.\n- **Post-W20 dims are `92–100%` mastered** — including **`97.5–100%`** separation of `<= W25` vs. `W26–28` smalls even when their `checks_blocked` and `dim_safe` features are identical.\n- **Two superhuman innovations stand out:** skipping `W27 West` (`97.5–98.5%` vs. human `0%`) nets **`-4.07t`** against top-3 humans by trading `+1.4` cleanup cycles for `-2.5` Wave 29 holds; and the bot's **Dynamic Wave 30 Dim** (`W30 S-E/S-W` expiring `15–17%`) is free on **`96%`** of triggered raids (`0.04t/raid` sole cost).\n- **Two measurable headroom pockets remain:** pre-cap **W13–W14 early stalls (`54.7%` of all early stalls, `+5.38t` when triggered)** + `W11/+4` & `W12/+4` dim leaks (`21–31%`); and post-W29 **W30/W31 stall cascades (`2.77–2.92/raid`)** + over-skipping `W25 East` (`+0.76t` to `+2.17t` slower on clean pre-W25 raids).\n\n---\n\n## 1. Headline Dim & Expiry Progression (`val200` vs. Human Replays)\n\n| Metric (mean per raid unless noted) | Base Bot (`it600`) | **Polished Bot (`best`, `it1080`)** | Polished Bot (`final`, `it1200`) | Top-3 Humans (`raid_a/b/ddbe`) | Human `raid_b` | All 23 Human Duos |\n|---|---:|---:|---:|---:|---:|---:|\n| Clear Rate | `100.0%` (`200/200`) | **`100.0%`** (`200/200`) | `100.0%` (`200/200`) | `100%` | `100%` | `100%` |\n| **Boss Spawn IQM (95% CI)** / mean | `318.44 [317.48, 319.40]` / `318.50` | **`313.00 [312.08, 313.76]`** / `313.26` | `312.24 [311.36, 313.16]` / `312.62` | — / `317.33` | `320` | `341.85` / `345.57` |\n| Best / Median / p90 / Worst | `304 / 320 / 328 / 336` | **`300 / 312 / 320 / 328`** | `300 / 312 / 320 / 332` | `316 / 316 / — / 320` | `320` | `316 / 344 / — / 393` |\n| Early stalls (`<= W28`) | `1.18` | **`0.74`** | `0.58` | `0.67` | `0.00` | `5.78` |\n| **W29 holds (`W28 → W29`)** | `1.92` | **`0.84`** | `0.80` | `3.33` | `5.00` | `3.04` |\n| Post-W29 stalls (`W30 + W31`) | `3.58` (`2.16 + 1.43`) | **`2.77`** (`1.88 + 0.90`) | `2.92` (`1.93 + 1.00`) | `2.00` (`1.33 + 0.67`) | `3.00` (`1 + 2`) | `3.26` (`1.61 + 1.65`) |\n| **Cleanup cycles past W29 expiry** | `+2.53` (`<= 0: 9.5%`) | **`+2.73`** (`<= 0: 4.5%`) | `+2.77` (`<= 0: 2.5%`) | `+1.33` (`0.0%`) | `+1.00` (`0%`) | `+3.52` (`4.3%`) |\n| **Total Expiries / 206 (%)** | `22.36 ± 3.21` (`10.9%`) | **`26.16 ± 3.63`** (`12.7%`) | `26.71 ± 3.15` (`13.0%`) | `38.67` (`18.8%`) | `40` (`19.4%`) | `42.39` (`20.6%`) |\n| — Wave smalls (`/77`) / Splits (`/86`) | `6.35` / `14.65` | **`8.60` / `12.71`** | `8.71` / `12.72` | `8.67` / `20.00` | `7` / `23` | `10.04` / `21.57` |\n| — **Wave bigs (`/43`)** | `1.35` | **`4.84`** | **`5.28`** | `10.00` | `10` | `10.78` |\n| — Aggro (`/35`) / Pillar (`/171`) | `0.01` / `22.35` | **`0.00` / `26.16`** | `0.00` / `26.71` | — | — | — |\n| Wasted on expired (crabs / atks / HP) | `3.92` / `2.83` / `15.4` | **`3.88` / `3.00` / `14.9`** | `3.83` / `3.03` / `14.3` | `3.00` / `3.33` / — | `4` / `5` / — | `6.70` / `7.87` / — |\n| Pop hits / raid (`Ranger / Mager`) | `0.145 / 0.385` | **`0.150 / 0.270`** | `0.070 / 0.265` | — | — | — |\n| Post-W29 `dim_safe==1` atks (`non-aggro`) | `9.01` (`5.71`) | **`8.33`** (`4.78`) | `8.57` (`4.92`) | `5.33` | `7` | `8.00` |\n| **Post-W31 `dim_safe==1` atks (`non-aggro`)** | `1.63` (`0.62`) | **`0.76`** (`0.28`) | `0.77` (`0.27`) | — | — | — |\n\n*Paired gain on identical seeds:* `ft_best - base = -5.44t [-6.56, -4.32]`; `ft_final - ft_best = -0.76t [-1.92, +0.48]`. (Single training seed `s0`; CIs reflect validation-seed variance across 200 seeds.)\n\n---\n\n## 2. Targeting Priorities & Wave-by-Wave Dim Adherence\n\n### How the Bot Ranks Targets by Room Phase (`p4v7c_ft_s0_best`, when `>= 2` same-style crabs are legal)\n\n| Phase | Pick undimmed (`dim_safe=0`, all / smalls) | Pick big vs. small | Pick aggro vs. pillar | Pick fresher (`>= 4t` newer) | Pick closest | Override distance (`fresher & farther`) |\n|---|---:|---:|---:|---:|---:|---:|\n| **ALL** | `55.5%` / **`86.7%`** | `41.0%` | `49.6%` | `66.5%` | `69.3%` | `16.0%` |\n| `W1–W11` | `44.8%` / — | `44.8%` | `49.9%` | `54.2%` | `86.5%` | `6.7%` |\n| `W12–W20` | `37.8%` / — | `37.8%` | `38.5%` | `53.3%` | `70.0%` | `14.6%` |\n| `W21–W28` | `51.0%` / — | `51.0%` | `62.2%` | `62.9%` | `65.6%` | `15.2%` |\n| `W29–W30` | `50.4%` / `59.3%` | `21.1%` | `47.6%` | `70.6%` | `70.6%` | `12.8%` |\n| **`W31+ cleanup`** | **`97.1%`** / **`96.5%`** | `36.5%` | **`87.2%`** | **`87.9%`** | `54.2%` | **`41.7%`** |\n\nFrom `base → ft_best`, post-W31 undimmed targeting jumped `90.3% → 97.1%` (Ranger `82.0% → 96.7%`), fresher-target selection jumped `71.0% → 87.9%`, and overriding distance to snipe fresher crabs jumped `25.7% → 41.7%`.\n\n### Exact *Advanced Nylos* Dim-Rule Adherence\nMeasured as **`%` of attacks choosing a dimmed small** when *both* a dimmed small and an undimmed same-style target were legal (**lower = stricter dim adherence**; `All / Non-aggro smalls`):\n\n| Human Dim Rule (Window) | Base Bot | **Polished Bot (`best`)** | Polished Bot (`final`) | Verdict |\n|---|---:|---:|---:|---|\n| **W7/+0 → W13** (`W8–W12`) | `9.9% / 6.9%` | **`10.2% / 7.6%`** | `9.9% / 6.2%` | **Mastered (`92–94%` obeyed)** |\n| **W11/+4 → W18** (`W12–W17`) | `38.2% / 28.6%` | **`33.9% / 31.4%`** | `32.8% / 21.0%` | **Weakest dim (`21–31%` non-aggro leak)** |\n| **W12/+4 → W19** (`W13–W18`) | `25.1% / 11.0%` | **`23.4% / 21.3%`** | `28.3% / 30.6%` | **Moderate leak (`21–31%` non-aggro)** |\n| **W14/+0 → W20** (`W15–W19`) | `52.6% / 34.8%` | **`51.9% / 34.4%`** *(W18: `6.6%`, W19: `5.3%`)* | `57.0% / 39.5%` *(W19: `0.0%`)* | **Valid:** clears W14 on W15–16, ignores `93–100%` on W18–19 |\n| **W20/+0 → W25** (`W21–W24`) | `3.3% / 9.3%` | **`1.0% / 2.4%`** | `0.3% / 0.7%` | **Mastered (`98–99%`)** |\n| **W20/+8 → W26** (`W21–W25`) | `11.5% / 21.8%` | **`7.5% / 16.0%`** | `7.1% / 14.1%` | **Strong (`84–93%`)** |\n| **W21/+4 → W28** (`W22–W27`) | `35.6% / 45.2%` | **`23.3% / 26.5%`** | `19.6% / 21.9%` | **Steady gain (`45% → 22%`)** |\n| **W22/+0 → insta-29** (`W23–W28`) | `14.3% / 25.2%` | **`7.8% / 16.1%`** *(R: `11.7%`, M: `5.4%`)* | `7.2% / 11.7%` *(R: `8.1%`, M: `6.6%`)* | **Mastered (`92–93%`, Mager stricter than Ranger)** |\n| **W25/+0 → W30–31** (`W26–W28`) | `3.9% / 5.3%` | **`1.4% / 1.6%`** | `1.7% / 2.0%` | **Mastered (`98–99%`)** |\n| **W25/+0 → W30–31** (`W29–W30`) | `2.8% / 5.8%` | **`0.0% / 0.0%`** (`0/596`) | `0.6% / 0.9%` | **Near-perfect (`99–100%`)** |\n| **Saturation stress test** (`<= W25` vs. `W26–28` with identical `checks_blocked` & `dim_safe=1`) | `W26–28: 6.3%`; `W29–30: 10.4%` | **`W26–28: 2.5%` (`11/445`)**; **`W29–30: 0.0%` (`0/114`)** | `W26–28: 2.5%`; `W29–30: 1.7%` | **Overcome:** reads continuous age/expiry directly |\n| **W29/+0 push** (`W29–W30`) | `41.1% / 24.5%` | **`49.6% / 18.0%`** *(R: `28.5%`, M: `5.1%`)* | `48.4% / 15.0%` *(R: `24.4%`, M: `3.9%`)* | **Valid cap-24 push:** `99.1%` happen at `22+` alive |\n| **W29/+0 cleanup** (`W31+`) | `9.7% / 3.9%` | **`2.9% / 0.9%`** *(R: `1.4%`, M: `0.3%`)* | `3.1% / 1.0%` *(R: `1.5%`, M: `0.4%`)* | **Near-perfect (`99.0–99.1%` non-aggro)** |\n\n---\n\n## 3. Big-Crab Skip Portfolio, Stall Forensics & Cleanup Bottlenecks\n\n### Per-Slot Big Natural Pop Rate (Humans vs. Bot)\n\n| Big Crab (Style) | All 23 Humans | Top-3 Humans (`raid_b`) | Base Bot | **Polished Bot (`best`)** | Polished Bot (`final`) | Conditional Effect in `best` (`Skip` vs. `Kill`) |\n|---|---:|---:|---:|---:|---:|---|\n| **`W12 South`** (melee) | `73.9%` | `100%` (`100%`) | `0.5%` | **`9.0%`** | `12.0%` | `316.4 vs 312.9` (`final: 312.3 vs 312.7`); killed `88–91%` (`156` Obligator primaries vs `1` Bulwark primary across `182` kills). |\n| **`W15 South`** (mage) | `91.3%` | `100%` (`100%`) | `0.0%` | **`0.0%`** | `1.5%` | Killed early by Tome; present in `100%` of W17 stalls. |\n| **`W17 East`** (mage) | `95.7%` | `100%` (`100%`) | `1.0%` | **`0.0%`** | `0.5%` | Killed early by Tome. |\n| **`W17 South`** (mage) | `91.3%` | `100%` (`100%`) | `5.5%` | **`60.5%`** | **`69.0%`** | Pops `t=172`, splits `175` after W21 cap jump; W17 stalls fell `25 → 19 → 10`. |\n| **`W17 West`** (mage) | `91.3%` | `100%` (`100%`) | `10.0%` | **`79.5%`** | **`90.0%`** | **`-1.1t`** (`313.0 vs 314.1`), early stalls `0.70 vs 0.90`. |\n| **`W20 East` / `W23 East`** | `78% / 78%` | `100% / 100%` | `0% / 0%` | **`0% / 0%`** | `0% / 0%` | Fast dual-Tome/Obligator kills; W21–28 stalls only `0.055/ep` (`best`), `0.025/ep` (`final`). |\n| **`W25 East`** (mage→melee) | `95.7%` | `100%` (`100%`) | `5.5%` | **`37.0%`** | `49.0%` | On `0` pre-W25 stalls: **`+0.76t`** slower in `best` (`310.59 vs 309.83`), **`+2.17t`** slower in `final` (`310.90 vs 308.73`). |\n| **`W26 East`** (perm mage) | `91.3%` | `100%` (`100%`) | `16.5%` | **`94.0%`** | **`95.5%`** | Cuts W29 holds (`0.82 vs 1.25` in `best`; `-1.2t` boss in `final`). |\n| **`W27 East`** (mage→melee) | `91.3%` | `66.7%` (`0%`) | `6.5%` | **`89.0%`** | **`94.5%`** | Cuts W29 holds `1.86 → 0.72` (**`-2.9t`** boss in `best`). |\n| **`W27 West`** (perm mage) | `17.4%` | **`0.0%`** (`0%`) | `72.5%` | **`97.5%`** | **`98.5%`** | **Superhuman innovation:** `-2.5` W29 holds vs. top humans (`-2.1t` boss in `final`). |\n| **`W29 South`** (melee) | `13.0%` | `0.0%` (`0%`) | `2.0%` | **`3.5%`** | `5.5%` | Rare pop (`end +3.91 vs +2.71`, offset by `0` W29 holds). |\n\n### Where Stalls & Cleanup Delays Actually Happen\n- **Early stalls (`0.74/raid` in `best`, `0.58/raid` in `final`; correlation `r = +0.60..+0.64` with boss time — the #1 predictor of a slow raid):**\n  - **W13 (`32`) + W14 (`49`) = `54.7%` of all early stalls in `best`** (`53.4%` in `final`). Raids that stall W13 or W14 finish **`+5.38t`** slower (`+4.53t` in `final`).\n  - At W13/14 stalls, all five `W12` crabs (`4.94–5.00`) plus W11/W13 crabs clog the 12-cap (`<= W7` crabs average just `0.04–0.12`).\n- **What actually finishes last when cleanup runs past W29 expiry (`191/200` raids in `best`):**\n  - **`74.1%` (`141.5/191`)** end on a killed post-W29 split — mostly from naturally popped **`W27 East` (`45.3`)**, killed **`W30` bigs (`37.8`)**, popped **`W26 East` (`26.0`)**, and popped **`W25 East` (`9.0`)**.\n  - **`13.4%`** end on a killed `W30` small, **`7.2%`** on an expired `W30` small, **`2.8%`** on an expired post-W29 split, and **`2.5%`** on a killed `W31` small.\n- **Dynamic Wave 30 Dim counterfactual:** Across the `48/200` raids (`best`) and `54/200` raids (`final`) where `W30 S-E`/`S-W` expired naturally, they were the sole tick-costing crab on only **`2/200` raids (`0.04t/raid`)** — free on **`96%`** of triggered raids!\n- **Wave 31 North Mage (`31:E-N`, `31:W-N`) flip rule:** When `t_31 + 26 < t_29 + 52` (`178/200`), the bot correctly waits for the age-26 range flip `89%/79%`. When `t_31 + 26 >= t_29 + 52` (`22/200`), it shows **`0%` adaptation** (still waits `91%/77%`, missing expiry on `86–94%` of those crabs; masked to `0.00–0.02t/raid` today by late splits).\n- **Pop-damage avoidance without late-kill waste:** Age-at-kill drops smoothly with age (`age 46–54` sums to just `1.4%` of wave smalls, `1.0%` of splits, `0.3%` of pillar bigs in `best`, and `0.0%` of aggros), while positional dodging keeps pop hits to **`0.07` (Ranger) / `0.27` (Mager)** out of `26.9` pops per raid (`final`).\n\n---\n\n## 4. Five Concrete Seed Walkthroughs (`p4v7c_ft_s0_best`)\n\n1. **`seed 1000038` — `300t` Exact W29 Expiry (`0` early stalls, `1` W29 hold, `1` late stall, `+0` end):** Kills `W25 East` early (`t=215`), skips `W26 East`, `W27 East`, and `W27 West`, clears all 6 late splits + `W30 S-E` by `t=283`, and finishes on the exact tick `W29 E-N` expires naturally (`t=284`).\n2. **`seed 1000092` — `300t` Superhuman `W27 West` Skip (`0` early, `0` W29 holds, `2` late stalls, `+1` end):** Insta-29 (`t=228`), skips `W26 East`, `W27 East`, and `W27 West`, makes **`0`** post-W31 hits on dimmed crabs, and clears the last `W27 W` split at `t=284`.\n3. **`seed 1000171` — `328t` Post-W29 Stall Cascade (`1` early, `0` W29 holds, `6` late stalls, `+7` end):** Enters W29 at `t=232` with `W25 East, W26 East, W27 East, W27 West` all alive, triggering **4× W30 + 2× W31 stalls** (`wt30=252, wt31=264`). Even here, `W30 S-E/S-W` expire for free at `t=304` while the final `W30 W` split dies at `t=310`.\n4. **`seed 1000004` — `316t` in `best` → `304t` in `final`:** Insta-29 with `0` early stalls, but `best` skips **5** late bigs (`W25 E, W26 E, W26 S, W27 E, W27 W` = 10 cleanup splits!), stretching cleanup to `t=298` (`+5` end). `final` fixes big-skip selection on this exact seed and drops it to **`304t`** (`+2` end).\n5. **`seed 1000024` vs. `seed 1000025` — Dynamic Wave 30 Dim Miss vs. Free Expiry:** In `1000024` (one of only `2/200` misses), three late Tome shots (`t=286, 293, 294`) roll `6/8` on `W30 S-W` before it pops at `t=296`, costing `+4t` (`312t` vs. `308t`). In `1000025`, `W30 S-E` expires at `t=296` right alongside `W30 E:s1` dying at `t=295` (`0t` lost).\n"}</script>
+<script>
+(function () {
+  const DOCS = [
+    { key: "audit", label: "Overview", file: "dims-human-vs-bot-audit.md", meta: "Human vs. Bot" },
+    { key: "human-sim", label: "How Dims Work", file: "human-dims-and-sim.md", meta: "Rules & bot vision" },
+    { key: "empirics", label: "The Data", file: "bot-dims-empirics.md", meta: "600 raids vs. humans" }
+  ];
+  const FILE_TO_KEY = Object.fromEntries(DOCS.map(d => [d.file, d.key]));
+  const FALLBACK = JSON.parse(document.getElementById("fallback-docs").textContent || "{}");
+  const cache = new Map();
+
+  // Theme toggle (syncs with localStorage)
+  const root = document.documentElement;
+  const themeBtn = document.getElementById("theme-btn");
+  function applyTheme(t) {
+    if (t === "light" || t === "dark") {
+      root.setAttribute("data-theme", t);
+      themeBtn.textContent = t === "dark" ? "Light mode" : "Dark mode";
+    } else {
+      root.removeAttribute("data-theme");
+      const dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      themeBtn.textContent = dark ? "Light mode" : "Dark mode";
+    }
+  }
+  applyTheme(localStorage.getItem("nylo-rot-theme"));
+  themeBtn.addEventListener("click", () => {
+    const isDark = root.getAttribute("data-theme") === "dark" ||
+      (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    const next = isDark ? "light" : "dark";
+    localStorage.setItem("nylo-rot-theme", next);
+    applyTheme(next);
+  });
+
+  function escHtml(s) {
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function slugify(text) {
+    return text.toLowerCase().replace(/<[^>]+>/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "sec";
+  }
+
+  function renderInline(raw) {
+    // Protect inline code spans first
+    const codes = [];
+    let s = raw.replace(/`([^`]+)`/g, (_, code) => {
+      const idx = codes.length;
+      const trimmed = code.trim();
+      let html;
+      if (trimmed === "!" || trimmed === "!!") html = `<span class="grade grade-great">${escHtml(trimmed)}</span>`;
+      else if (trimmed === "?!") html = `<span class="grade grade-inacc">${escHtml(trimmed)}</span>`;
+      else if (trimmed === "?") html = `<span class="grade grade-mistake">${escHtml(trimmed)}</span>`;
+      else if (trimmed === "??") html = `<span class="grade grade-blunder">${escHtml(trimmed)}</span>`;
+      else if (trimmed === "🎲") html = `<span class="grade grade-rng">🎲</span>`;
+      else html = `<code>${escHtml(code)}</code>`;
+      codes.push(html);
+      return `\u0000C${idx}\u0000`;
+    });
+
+    s = escHtml(s);
+    // Links [text](href)
+    s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, txt, href) => {
+      const cleanHref = href.trim();
+      const base = cleanHref.replace(/^\.\//, "");
+      if (FILE_TO_KEY[base]) {
+        return `<a href="#${FILE_TO_KEY[base]}" data-doc="${FILE_TO_KEY[base]}">${txt}</a>`;
+      }
+      if (/^(https?:\/\/|\.\.?\/|#)/.test(cleanHref)) {
+        return `<a href="${cleanHref}" target="_blank" rel="noopener">${txt}</a>`;
+      }
+      return txt;
+    });
+    // Inline LaTeX-style math ($...$) -> clean HTML
+    s = s.replace(/\$([^$\n]+)\$/g, (_, expr) => {
+      const m = expr
+        .replace(/\\text\{([^}]*)\}/g, "$1")
+        .replace(/\\times/g, "&times;")
+        .replace(/\\leq|\\le/g, "&le;")
+        .replace(/\\geq|\\ge/g, "&ge;")
+        .replace(/\\rightarrow|\\to/g, "&rarr;")
+        .replace(/\\Delta/g, "&Delta;")
+        .replace(/_\{([^}]+)\}/g, "<sub>$1</sub>")
+        .replace(/_([A-Za-z0-9]+)/g, "<sub>$1</sub>")
+        .replace(/\^\{([^}]+)\}/g, "<sup>$1</sup>")
+        .replace(/\^([A-Za-z0-9]+)/g, "<sup>$1</sup>");
+      return `<span class="math">${m}</span>`;
+    });
+    // Bold + italic
+    s = s.replace(/\*\*\*([^*]+)\*\*\*/g, "<strong><em>$1</em></strong>");
+    s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    s = s.replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
+    // Restore code spans
+    s = s.replace(/\u0000C(\d+)\u0000/g, (_, idx) => codes[Number(idx)]);
+    return s;
+  }
+
+  function splitTableRow(line) {
+    let inner = line.trim();
+    if (inner.startsWith("|")) inner = inner.slice(1);
+    if (inner.endsWith("|")) inner = inner.slice(0, -1);
+    const cells = [];
+    let cur = "";
+    for (let i = 0; i < inner.length; i++) {
+      if (inner[i] === "\\" && inner[i + 1] === "|") {
+        cur += "|";
+        i++;
+      } else if (inner[i] === "|") {
+        cells.push(cur.trim());
+        cur = "";
+      } else {
+        cur += inner[i];
+      }
+    }
+    cells.push(cur.trim());
+    return cells;
+  }
+
+  function parseTableAlign(line) {
+    return splitTableRow(line).map(c => {
+      const left = c.startsWith(":");
+      const right = c.endsWith(":");
+      if (left && right) return "center";
+      if (right) return "right";
+      return "left";
+    });
+  }
+
+  function renderMarkdown(md) {
+    const lines = md.replace(/\r\n/g, "\n").split("\n");
+    const out = [];
+    const toc = [];
+    const seenIds = new Map();
+    let i = 0;
+
+    function uniqueId(base) {
+      const n = seenIds.get(base) || 0;
+      seenIds.set(base, n + 1);
+      return n === 0 ? base : `${base}-${n}`;
+    }
+
+    while (i < lines.length) {
+      const line = lines[i];
+      if (!line.trim()) { i++; continue; }
+
+      // Horizontal rule
+      if (/^---+$/.test(line.trim())) {
+        out.push("<hr>");
+        i++;
+        continue;
+      }
+
+      // Headings
+      const hm = line.match(/^(#{1,4})\s+(.*)$/);
+      if (hm) {
+        const lvl = hm[1].length;
+        const inner = renderInline(hm[2].trim());
+        const id = uniqueId(slugify(hm[2]));
+        if (lvl === 2 || lvl === 3) toc.push({ lvl, id, text: hm[2].replace(/[`*]/g, "").trim() });
+        out.push(`<h${lvl} id="${id}">${inner}</h${lvl}>`);
+        i++;
+        continue;
+      }
+
+      // Blockquote
+      if (line.trim().startsWith(">")) {
+        const bq = [];
+        while (i < lines.length && lines[i].trim().startsWith(">")) {
+          bq.push(lines[i].replace(/^\s*>\s?/, ""));
+          i++;
+        }
+        const paras = bq.join("\n").split(/\n\s*\n/).map(p => `<p>${renderInline(p.replace(/\n/g, "<br>"))}</p>`).join("");
+        out.push(`<blockquote>${paras}</blockquote>`);
+        continue;
+      }
+
+      // GFM Table
+      if (line.includes("|") && i + 1 < lines.length && /^\s*\|?[\s:-]+\|[\s|:-]*$/.test(lines[i + 1])) {
+        const headers = splitTableRow(line);
+        const aligns = parseTableAlign(lines[i + 1]);
+        i += 2;
+        const rows = [];
+        while (i < lines.length && lines[i].trim() && lines[i].includes("|")) {
+          rows.push(splitTableRow(lines[i]));
+          i++;
+        }
+        const ths = headers.map((h, idx) => `<th style="text-align:${aligns[idx] || "left"}">${renderInline(h)}</th>`).join("");
+        const trs = rows.map(r => {
+          const tds = headers.map((_, idx) => `<td style="text-align:${aligns[idx] || "left"}">${renderInline(r[idx] || "")}</td>`).join("");
+          return `<tr>${tds}</tr>`;
+        }).join("");
+        out.push(`<div class="table-wrap"><table><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`);
+        continue;
+      }
+
+      // Lists (supports 1 level of nested indent)
+      if (/^(\s*)([-*]|\d+\.)\s+/.test(line)) {
+        const listLines = [];
+        while (i < lines.length && /^(\s*)([-*]|\d+\.)\s+/.test(lines[i])) {
+          listLines.push(lines[i]);
+          i++;
+        }
+        out.push(renderList(listLines));
+        continue;
+      }
+
+      // Paragraph
+      const pLines = [];
+      while (i < lines.length && lines[i].trim() &&
+             !/^(#{1,4}\s|---+$|\s*>|\s*([-*]|\d+\.)\s)/.test(lines[i]) &&
+             !(lines[i].includes("|") && i + 1 < lines.length && /^\s*\|?[\s:-]+\|[\s|:-]*$/.test(lines[i + 1]))) {
+        pLines.push(lines[i].trim());
+        i++;
+      }
+      out.push(`<p>${renderInline(pLines.join(" "))}</p>`);
+    }
+    return { html: out.join("\n"), toc };
+  }
+
+  function renderList(listLines) {
+    const rootIsOrd = /^\s*\d+\./.test(listLines[0]);
+    const tag = rootIsOrd ? "ol" : "ul";
+    let html = `<${tag}>`;
+    let idx = 0;
+    const baseIndent = listLines[0].match(/^(\s*)/)[1].length;
+    while (idx < listLines.length) {
+      const m = listLines[idx].match(/^(\s*)(?:[-*]|\d+\.)\s+(.*)$/);
+      const content = m[2];
+      idx++;
+      const children = [];
+      while (idx < listLines.length) {
+        const ind = listLines[idx].match(/^(\s*)/)[1].length;
+        if (ind > baseIndent) {
+          children.push(listLines[idx]);
+          idx++;
+        } else break;
+      }
+      html += `<li>${renderInline(content)}`;
+      if (children.length) html += renderList(children);
+      html += "</li>";
+    }
+    html += `</${tag}>`;
+    return html;
+  }
+
+  async function loadDoc(doc) {
+    if (cache.has(doc.file)) return cache.get(doc.file);
+    try {
+      const res = await fetch(`./${doc.file}`, { cache: "no-cache" });
+      if (res.ok) {
+        const txt = await res.text();
+        cache.set(doc.file, txt);
+        return txt;
+      }
+    } catch (_) {
+      // file:// fallback
+    }
+    const fb = FALLBACK[doc.file] || `# Not Found\nCould not load \`${doc.file}\`.`;
+    cache.set(doc.file, fb);
+    return fb;
+  }
+
+  const tabsEl = document.getElementById("tabs");
+  const tocEl = document.getElementById("toc");
+  const contentEl = document.getElementById("content");
+  const rawLink = document.getElementById("raw-link");
+  const sourceNote = document.getElementById("source-note");
+
+  DOCS.forEach(d => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "tab";
+    btn.dataset.key = d.key;
+    btn.innerHTML = `<span class="tab-name">${escHtml(d.label)}</span><span class="tab-meta">${escHtml(d.meta)}</span>`;
+    btn.addEventListener("click", () => {
+      location.hash = d.key;
+    });
+    tabsEl.appendChild(btn);
+  });
+
+  async function show(key) {
+    const doc = DOCS.find(d => d.key === key) || DOCS[0];
+    document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.key === doc.key));
+    const md = await loadDoc(doc);
+    const { html, toc } = renderMarkdown(md);
+    contentEl.innerHTML = html;
+    document.title = `${doc.label} — Nylocas Dimming Audit`;
+    rawLink.href = `./${doc.file}`;
+    sourceNote.textContent = `Rendered from ${doc.file} · p4v7c-ft-s0 (v7c ABI 12)`;
+
+    tocEl.innerHTML = toc.map(item =>
+      `<li><a class="${item.lvl === 3 ? "toc-h3" : ""}" href="#${doc.key}/${item.id}" data-scroll="${item.id}">${escHtml(item.text)}</a></li>`
+    ).join("");
+
+    tocEl.querySelectorAll("a[data-scroll]").forEach(a => {
+      a.addEventListener("click", ev => {
+        ev.preventDefault();
+        const target = document.getElementById(a.dataset.scroll);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  function routeFromHash() {
+    const h = (location.hash || "#audit").slice(1).split("/")[0];
+    show(h || "audit");
+  }
+  window.addEventListener("hashchange", routeFromHash);
+  routeFromHash();
+})();
+</script>
+</body>
+</html>
