@@ -1,84 +1,99 @@
-# `p4v7c-ft-s0` Nylocas Duo Rotation Sheets (`2:57.6`, `3:02.4`, `3:07.2`, `3:16.8`)
+# Duo Nylo AI (`p4v7c-ft-s0`) Waves Guide & Playbook
 
-Detailed, tick-verified rotation breakdowns of the `p4v7c-ft-s0` (`v7c` ABI 12, `best.pt`) showcase recordings (`examples/manifest.json`), combining full replay telemetry (`type 4–123`) with Stockfish eval sidecar probabilities, expected-boss-tick (`expBoss`) swings, and move grades (`!`, `?!`, `?`, `??`, `🎲`).
-
-## Individual Rotation Sheets
-
-| Sample | Clock / Boss Tick | Seed | Stalls | Cycles > LB | Min Pillar HP | Rotation Sheet |
-|---|---:|---:|---:|---:|---:|---|
-| **`257`** | **`2:57.6`** (`296t`) | `4004332` | `3` (all late) | `+0` | `142` (SW) | [2:57.6 (`296t`)](./257_2m57s6_296t.md) |
-| **`302`** | **`3:02.4`** (`304t`) | `4000021` | `5` (all late) | `+2` (`2` W29 holds) | `100` (SE) | [3:02.4 (`304t`)](./302_3m02s4_304t.md) |
-| **`307`** | **`3:07.2`** (`312t`) | `4000003` | `4` (all late) | `+4` (`+4` end) | `73` (NW) | [3:07.2 (`312t`)](./307_3m07s2_312t.md) |
-| **`316`** | **`3:16.8`** (`328t`) | `4000050` | `9` (`1` W12 + `8` late) | `+8` (`1` early, `3` holds, `+4` end) | `77` (NW) | [3:16.8 (`328t`)](./316_3m16s8_328t.md) |
+*(Derived from all 10 `p4v7c-ft-s0` showcase recordings [`2:57.6`–`3:19.2`] plus tick-exact breakdowns of four featured runs: `2:57.6`, `3:02.4`, `3:07.2`, and `3:16.8`.)*
 
 ---
 
-## Cross-Sample Scorecard & Divergence Summary
+## Featured Run Guides
 
-| Metric | `257` (`296t`) | `302` (`304t`) | `307` (`312t`) | `316` (`328t`) |
-|---|---:|---:|---:|---:|
-| **Room Clear -> Boss Spawn** | `280t -> 296t` | `288t -> 304t` | `295t -> 312t` | `311t -> 328t` |
-| **Wave Stalls** | W29 ×2, W30 ×1 | W28 ×2, W29 ×1, W30 ×2 | W29 ×2, W30 ×2 | **W12 ×1**, W28 ×3, W29 ×1, W30 ×4 |
-| **Stockfish Accuracy (`R` / `M`)** | `84.4%` / `86.9%` | `83.5%` / `85.2%` | `80.3%` / `82.6%` | `83.7%` / `81.6%` |
-| **Eval Grades (`!` / `?!` / `?` / `??` / `🎲`)** | `15 / 1 / 0 / 0 / 1` | `11 / 0 / 1 / 1 / 1` | `19 / 1 / 5 / 1 / 0` | `11 / 9 / 1 / 1 / 2` |
-| **Natural Pops (age 52/55, unkilled)** | `24` | `24` | `30` | `27` |
-| **Ranged Attacks / Spec / End Spec** | `114` / `3` Zorya / `60%` | `117` / `3` Zorya / `60%` | `121` / `3` Zorya / `70%` | `126` / `3` Zorya / `70%` |
-| **Mage Attacks / Spec / End Spec** | `89` / `3` Bulwark / `50%` | `88` / `3` Bulwark / `60%` | `94` / `3` Bulwark / `50%` | `97` / `3` Bulwark / `60%` |
-| **Mage 2nd Ghost Thrall?** | **Yes** (`t=240`, SBS under Thrust) | No | No | **Yes** (`t=241`, SBS `t=217`) |
-| **Obligator Thrusts (3-tile line)** | `2` (`t=229` BIG, `t=278` 2-kill) | `0` | `1` (`t=292` finish) | `3` (`t=216`, `t=250` **3-kill 2-BIG**, `t=258` 2-kill) |
-| **Zero Rags / Zero Wrong Off-Prayer** | `0` / `0.0%` | `0` / `0.0%` | `0` / `0.0%` | `0` / `0.0%` |
-
-### Why These Four Seeds Diverged (`296t` -> `304t` -> `312t` -> `328t`)
-1. **`257` (`296t`, `+0` cycles over exact LB):** Textbook execution of every macro pillar — zero early stalls, 7-target W14 Dinh's #1, **9-hit / 2-BIG W22 Dinh's #2** from `S (3295,4245)`, **6-kill / 2-BIG W25 Dinh's #3**, a `-4.3t` favorable style flip on `W25 E` (`t=209`), and an exact cleanup sync where the final natural pops (`t=280`) finish on the same tick as the final kills.
-2. **`302` (`304t`, `+2` cycles):** Matches `257`'s pace through Wave 27 (including an **`!` 8-kill / 3-BIG Dinh's #3** at `t=207`), but `ranged` has one `??` idle tick at `t=104` (`+6.8t` transient swing) and W28 spawns at `28/24`, triggering two W28 stalls (`t=228, 232`) and 5 total late stalls (`W31` delayed `+8t` vs `257`).
-3. **`307` (`312t`, `+4` cycles):** Zero early stalls, **but** at `t=188` (W23) `mage` fires **Dinh's #2** onto `W22 E BIG` (`??`, `+6.0t` EV loss) instead of the SE split cluster, rolling only `10/16` on the BIG (`0` BIG kills!). That leaves extra bigs alive into W28–31 (`30` natural pops, NW pillar down to `73 HP`), and a late `t=289` duo target mis-pair drags cleanup to `t=295` (`312t` boss).
-4. **`316` (`328t`, `+8` cycles):** Compounded by **two major breakpoints**: (a) on `t=91` both players move off-cooldown instead of killing a nylo, causing a **Wave 12 stall (`t=92`, `12/12`)** that shifts every wave from W13 onward by `+4t`; and (b) at `t=191` `mage` fires **Dinh's #2** too far NE at `(3297,4247)` (`??`, `+3.4t` EV loss), catching only **6 melees / 3 kills (`42` dmg)** instead of 10+, leaving `W22 W BIG` untouched and snowballing into **8 late stalls** (`W28 ×3, W29 ×1, W30 ×4`) despite a heroic **3-target / 2-BIG Obligator Thrust** at `t=250`.
+| Run | Boss Spawn | Room Clear | Stalls | Exact MILP Ceiling (Gap) | Min Pillar HP | Guide |
+|---|---:|---:|---:|---|---:|---|
+| **`257`** | **`2:57.6`** (`296t`) | `280t` | `3` (all late) | `296t` (`0` cyc — exact optimal!) | `142` (SW) | [2:57.6 (`296t`) — Routine vs. Textbook Execution](./257_2m57s6_296t.md) |
+| **`302`** | **`3:02.4`** (`304t`) | `288t` | `5` (all late) | `296t` (`+2` cyc: `2` W28 holds) | `100` (SE) | [3:02.4 (`304t`) — Triple-BIG Bulwark & W28 Holds](./302_3m02s4_304t.md) |
+| **`307`** | **`3:07.2`** (`312t`) | `295t` | `4` (all late) | `304t` (`+2` cyc over `2`-hold MILP) | `73` (NW) | [3:07.2 (`312t`) — Mid-Room Noodles & W23 Bulwark](./307_3m07s2_312t.md) |
+| **`316`** | **`3:16.8`** (`328t`) | `311t` | `9` (`1` W12 + `8` late) | `296t` (`+8` cyc: `1` early, `3` holds, `4` end) | `77` (NW) | [3:16.8 (`328t`) — Early Stall, Bad RNG & Recovery](./316_3m16s8_328t.md) |
 
 ---
 
-## General Bot Gameplay Playbook (Universal Across All 4 Runs)
+## Key Differences From Human Flash Meta
 
-### 1. Pre-Room & Opener (`t=0..15`, Waves 1–3) — Deterministic Script
-- **`t=0` Dual Pre-Barrier Death Charge:** Both roles open with opt-in `t=0` pre-room Death Charge (`2` charges each, preserving the pre-room Arceuus swap with `0` stall).
-- **`t=1..2` Dual Thralls + Mutual Heal Other Swap (`t=2` & `t=12`):**
-  - `ranged` casts **Skeleton Thrall** at `t=1` (`t=1..224`), then casts **Heal Other** on `mage` at `t=2` (`mage 69/70 -> 99 HP`, `ranged -> 69/70 HP`).
-  - `mage` casts **Ghost Thrall** at `t=2` (`t=2..225`), opens W1–W3 East/South with Zorya 3t & Obligator Smash, and casts **Heal Other** back onto `ranged` at **`t=12`** (`ranged -> 99 HP`, `mage -> 69/70 HP`).
-  - *Why swap HP both ways?* `mage` wears **Amulet of Blood Fury** and heals passively off Dinh's Bulwark splashes (`+2` to `+6 HP` per spec, climbing to `77–80 HP`), while `ranged` has no sustain and gets a full `99 HP` buffer against late aggro/pop damage — and both Heal Other casts incur `0.0` hurt penalty and `0` weapon cooldown.
-- **Long-Range Chin Opener (`t=6`, `t=13/14`):** `ranged` throws 1-target Black Chinchompas at `W1 W` and `W2 E` purely for Chins' long attack range while traversing the room, hitting nylos before they reach Blowpipe range.
-- **Zorya Spec #1 (`t=9`, W2):** `ranged` immediately spends `50%` spec on `W2 W sm mage` (`100% -> 50%`), instantly collecting `+30%` from pre-room Death Charge (`80%` by `t=12`) while banking **3 empowered 2-tick Zorya shots** for Waves 5–8.
+- **No Tbow or Ice Barrage opener:** Both players enter on the **Lunar spellbook** with an active pre-room Spellbook Swap to Arceuus, and **both roles carry Zorya's Tome** (`3t` standard magic; Ranger also fires `3` Zorya specs = `9` empowered `2t` magic shots, while Mage uses Zorya's Tome purely as its `3t` primary mage weapon).
+- **Ranger's kit:** Blowpipe + Zorya's Tome (`3` specs across W2–W14, then locks on Lightbearer to rebuild `60–70%` boss spec) + Black Chinchompas + non-spec Dragon Claws for quick melee scratches. Ranger never spends spec after Wave 14 and never touches Scythe in these 10 runs.
+- **Mage's kit:** Zorya's Tome (`3t`) + **Obligator** (`3t` single-target Smash / `5t` 3-tile cardinal line Thrust with `+20%` max hit on bigs) + **3 Dinh's Bulwark specs** (`W14`, `W22–23`, `W25`) + Dragon Darts for `2t` off-style range snipes. Mage wears Amulet of Blood Fury to heal passively off Bulwark splashes (`+2` to `+6 HP` per spec).
+- **Zero-cost utility tricks:** Both players fire opt-in `t=0` pre-barrier Death Charge (`10/10` runs), trade **Heal Other** back and forth at `t=2` and `t=12` so Ranger keeps a full `99 HP` buffer while Mage heals off Blood Fury, and Mage hides every mid-room Spellbook Swap (`3t` attack lock) directly inside the `5t` weapon cooldown of Dinh's Bulwark or Obligator Thrust (`0` attack ticks lost!).
 
-### 2. Early-Mid Setup & Waves 13–14 (Waves 10–16)
-- **Wave 10 Triple-Chin Sweep (`t=69, 72, 75`):** Wave 10 spawns 6 ranged nylos (`2 W, 2 E [1 BIG], 2 S`). `ranged` executes the exact same 3-shot sweep in every run: West pair -> East big+small -> South pair (three `2x` splashes in 6 ticks).
-- **Wave 11–14 Zorya 2t Machine Gun:** `ranged` fires **Zorya Spec #2** (W8–W12) and **Zorya Spec #3** (W12–W14) to shred the all-mage Wave 11 and W13–14 mages at 2-tick speed (`Zorya 2t`), draining spec to `0–10%` and locking on **Lightbearer** to rebuild to `60–70%` by boss spawn. `ranged` never specs again after Wave 14.
-- **Why `mage` Hoards 100% Spec Until Wave 14 — Dinh's Bulwark #1 (`t=104/105/109`):**
-  - Wave 12 spawns 5 melees (including `S BIG melee`) and Wave 13 adds `E BIG melee AGGRO` + `S sm melee`. `mage` deliberately lets W12 small melees walk into the room while clearing mages, then steps to **dead Center `(3295/3296, 4248)`** the moment `W13 E BIG melee AGGRO` arrives adjacent.
-  - One Bulwark Bash deletes **6–7 melees (`55–72` dmg, 6–7 instant kills incl. `W13 E BIG`)**, drops alive count from `12–14 -> 4–7`, heals Blood Fury (`+2..+4 HP`), and prevents W14/W15 stalls.
-- **The Free SBS-Glide Trick (`t+1` after Bulwark):** Exactly **1 tick after Dinh's #1** (`t=105/106/110`), `mage` casts **Spellbook Swap (Arceuus)**. Because Bulwark has a **5-tick weapon cooldown**, the 3-tick SBS attack lock (`t+1..t+3`) is **completely hidden inside Bulwark's cooldown** (`0` lost attack ticks!). At `t+5`, `mage` casts **Death Charge** on the exact tick the weapon unlocks, swaps to **Lightbearer**, grabs `+30%` spec from two quick kills (`50% -> 80%`), and hits **`100%` spec** right before Wave 20–21!
+---
 
-### 3. The Transition: Before & After Waves 19–20 (Waves 17–21)
-- **The 12-Cap Big Marathon (`W17–W20`):** Four consecutive all-big waves (`12` bigs total) spawn while the room cap is still **`12`**.
-- **Deliberate Natural-Pop Play on W17 Big Mages:** In `257`, `302`, and `307`, the bot deliberately **ignores `W17 S BIG mage` and `W17 W BIG mage`**, letting both naturally pop at **`t=175` (age 55)** — *after* Wave 21 (`t=168`) has raised the cap to `24`. Killing a big at W17–19 spawns 2 splits (`+1` net cap) during the tightest cap window; letting them sit saves 4–6 Zorya ticks and prevents W18–20 stalls!
-- **Pre-20 Clearing & Ring Discipline:** `ranged` holds Center/East with Blowpipe (clearing W18 big ranges + splits), `mage` Zorya-clears W19 big mages + Obligator-clears `W20 W BIG melee`, and swaps **`Lightbearer -> Ultor ring`** at `100%` spec (`t=160–171`).
-- **Wave 21 Cap Relief (`12 -> 24`):** `ranged` immediately throws a **2-target Chin** at the `W21 E` range pair (`t=170–177`), while `mage` finishes `W20 S BIG melee AGGRO` and prepares the room for the **Waves 22–25 Double-Bulwark**.
+## Room Coordinate Reference
 
-### 4. Waves 22–26 — The Dinh's Bulwark Decision Architecture
+Use these landmarks for every positional callout in the four run guides:
 
-Across all 4 recordings, **`mage` spends ALL THREE of its room specials on Dinh's Bulwark (`W14`, `W22/23`, `W25`)** — never Claws, never Zorya spec. Look at all 12 casts side-by-side:
+- **Center Box (sweet spot):** `(3293..3296, 4247..4249)` — within `d <= 5` tiles of **all four pillars**, so Rapid Blowpipe (`5`-tile range) hits every pillar with zero drag ticks, while Zorya's Tome (`9`-tile range) and Chinchompas (`9`-tile range) reach deep into all three lanes.
+- **First-Tick Lane Edges:**
+  - **West edge:** `(3290, 4248..4249)` — required to first-tick W1/W2/W5/W8/W10/W13 west spawns at `d = 7–9`.
+  - **South edge:** `(3295..3296, 4243..4245)` — required to first-tick W1/W4/W7 south spawns (`d = 8–9`) and to line up the W22 Bulwark #2 cleave.
+  - **East edge:** `(3300..3301, 4248..4249)` — where Mage clears W1/W3/W4/W6/W7 east spawns and casts Heal Other back onto Ranger at `t=12`.
+- **Pillars:** `NW ~(3290, 4252)` | `NE ~(3301, 4252)` | `SW ~(3292, 4243)` | `SE ~(3299, 4243)`.
+- **Dinh's Bulwark Splash Square:** Every melee nylo inside Chebyshev distance `d <= 5` from Mage's tile (up to `8` splash targets + `1` primary = `9` hits max). Shifting even 2 tiles East/North can drop West bigs and splits completely out of range!
 
-| Run | Dinh's #1 (W14) | Dinh's #2 (W22–23) | Dinh's #3 (W25) |
+---
+
+## Universal Bot Playbook (Routine Across All 10 Showcase Runs)
+
+### Pre-Room & Waves 1–3 (`t=0..15`) — Locked Script
+
+- **`t=0` Dual Pre-Room Death Charge (`10/10`):** Both roles trigger opt-in pre-barrier Death Charge (`2` charges each, preserving the pre-room Arceuus swap with `0` stall).
+- **`t=1..2` Dual Thralls + Opening Heal Other (`10/10`):** Ranger summons a **Skeleton Thrall** at `t=1` (`3292,4252`) and casts **Heal Other** on Mage at `t=2` (`Mage 69/70 -> 99 HP`, `Ranger -> 69/70 HP`). Mage summons a **Ghost Thrall** at `t=2` (`3293,4248`) and sprints south to `(3296,4243)` to first-tick Tome the `W1 S` small mage at `t=5` (`d=9`).
+- **Long-Range Chin Opener (`10/10`):** Ranger throws single-target Black Chinchompas at `W1 W` (`t=6` from `3290,4248`, `d=7`) and `W2 E` (`t=13–14` from `3295..3296,4248..4249`, `d=9`) purely for Chins' long range while moving across the room, tagging crabs before they reach Blowpipe range.
+- **Zorya Spec #1 (`10/10` at exact `t=9`):** Ranger opens W2 with **Zorya's Tome SPEC** on `W2 W` small mage (`100% -> 50%`, instantly rebounding to `80%` from pre-room Death Charge procs by `t=12..14`) and banks **3 empowered `2t` magic shots** for Waves 5–11.
+- **Return Heal Other (`9/10` at `t=12`):** Mage runs to the east edge `(3301,4249)`, casts **Heal Other** back onto Ranger (`Ranger -> 99 HP`, `Mage -> 69/70 HP`) on the exact same tick it Tomes `W3 E` small mage (`d=9`), then Obligator Smashes `W1 E` small melee at `t=15` (`8/10`).
+- **Why swap HP both ways?** Neither Heal Other costs attack ticks or hurt penalty. Ranger has no passive healing and gets a full `99 HP` safety net against late aggro/pop damage, while Mage recovers back to `77–80 HP` for free from Blood Fury procs on its three Dinh's Bulwark specs.
+
+### Waves 4–9 (`t=16..67`) — Lane Discipline & Early Tempo
+
+- **Ranger:** Opens W4 with a non-spec **Claws** scratch on `W2 S` small melee aggro (`10/10`), then sweeps `W3 S`, `W4 W`, and `W5 W BIG` (`10/10` each) with Rapid Blowpipe from the west-center edge `(3290..3294, 4245..4248)`. On W6–W9, Ranger always prioritizes `W6 S`, `W7 S BIG`, `W8 E`, and `W9 W BIG` (`9–10/10`) while weaving empowered `2t` Tomes onto `W8 W BIG` (`9/10`) and mage splits. Depending on early splits, Ranger either drops **Zorya Spec #2** on W8–W9 (`5/10`, like `257` & `307`) to enter W10 already reloaded, or holds `100%` spec into W11 (`5/10`, like `302` & `316`).
+- **Mage:** Handles `W4 S BIG` mage (`10/10`), `W5 E` small mage (`10/10`), `W4 E` small melee (`9/10`), solos `W6 E BIG` melee with `3t` Obligator Smash (`10/10`), and clears `W7 E` (`8/10`) and `W8 S` (`9/10`) melees. Both players routinely let **`W3 W` small melee expire naturally at `t=64`** (`8/10` runs) rather than dragging NW for a single harmless crab.
+
+### Waves 10–16 (`t=68..119`) — Triple-Chin, Zorya Burst & W14 Dinh's #1
+
+- **Wave 10 Triple-Chin Sweep (`8/10` exact W -> E -> S):** Ranger fires three consecutive `3t` Chins from the center box (`t=69` W pair -> `t=72` E big+small -> `t=75` S pair), hitting `2x` splash on every lane.
+- **Wave 11–14 Zorya `2t` Machine Gun:** Ranger finishes **Zorya Spec #2** (if held) and fires its final **Zorya Spec #3** on W12–W14 (`10/10`, draining to `0–10%` spec), shredding the all-mage Wave 11 and W13–14 mages at `2t` speed before locking on Lightbearer for the rest of the room to regenerate `60–70%` boss spec.
+- **Holding W12 Melees for W14 Dinh's Bulwark #1 (`10/10` on `W13 E BIG`):** Instead of chasing the five Wave 12 melees around the pillars, Mage clears W11 mages and lets the W12 melees walk inward. The moment **`W13 E BIG` melee aggro** reaches Center (`t=104–105` nominal), Mage stands at **`(3295..3296, 4248)`** and drops **Dinh's Bulwark #1** (`100% -> 50%`), deleting `6–7` melees in one swing (including `W13 E BIG`, and even `W12 S BIG` if left untouched!).
+- **Free SBS-Glide #1 (`10/10` at `t+1` after Bulwark #1):** One tick after Bulwark #1 (`t=105–106`), Mage casts **Spellbook Swap (Arceuus)**. Because Bulwark has a `5t` weapon cooldown, the `3t` SBS attack lock is completely buried inside the cooldown (`0` attack ticks lost). At `t+5`, Mage casts **Death Charge #1** on the exact tick its weapon unlocks, swaps to Lightbearer, rebounds `50% -> 80%` off two melee kills, and hits **`100%` spec** right on time for W20–W22!
+
+### Waves 17–21 (`t=120..175`) — Navigating the 12-Cap Big Marathon
+
+Four consecutive all-big waves (`W17`–`W20`, `12` bigs total) spawn while the room cap is still **`12`**. The bot solves this cleanly with three habits:
+
+1. **Deliberate Natural Pops on `W17` Big Mages:** Rather than popping every W17 big and flooding the tight `12`-cap room with extra splits (`+1` net crab per big killed!), the duo routinely **ignores `W17 W BIG` (`9/10` runs) and `W17 S BIG` (`7/10` runs)** so both expire at `t=175` (age `55`) — *after* Wave 21 (`t=168`) has raised the cap from `12 -> 24`!
+2. **Center-Box Anchor & Style-Flash Snipes:** Ranger holds `(3295..3299, 4247..4249)` mowing down W16 smalls as they flash range (`9–10/10`), clearing W18 big ranges, and **first-tick sniping `W20 E BIG` when it flashes melee -> range (`10/10`)**. Mage clears W19 big mages, Obligator-Smashes `W20 W BIG` (`10/10`) and **`W20 S BIG` after it flashes mage -> melee (`9/10`)**, and swaps back to Ultor Ring once spec hits `100%`.
+3. **Wave 21 East Chin (`10/10`):** As soon as Wave 21 doubles the cap to `24`, Ranger throws a `2x` splash Chin onto the `W21 E` range pair (`t=170–177`) while both players clear leftover W18–W20 splits ahead of Bulwark #2.
+
+### Waves 22–26 (`t=176..215`) — The Double-Bulwark Core
+
+Mage spends all three room specs on **Dinh's Bulwark** (`10/10` runs) — never Claws, never Zorya spec. Waves 22–25 are where the fastest runs separate from the slower ones:
+
+| Run | Bulwark #1 (W14) | Bulwark #2 (W22–23) | Bulwark #3 (W25) |
 |---|---|---|---|
-| **`257`** | `t=104` Center `(3296,4248)` -> `W13 E BIG` \| **7 hits, 6 kills (1 BIG), 58 dmg, +2 HP** (`p=1.00`) | `t=186` **S `(3295,4245)`** -> `W21 S sm` \| **9 hits, 7 kills (2 BIGs), 80 dmg, +4 HP** (`p=1.00`) | `t=208` Center `(3296,4247)` -> `W24 E BIG` \| **6 hits, 6 kills (2 BIGs), 60 dmg, +2 HP** |
-| **`302`** | `t=104` Center `(3296,4248)` -> `W13 E BIG` \| **7 hits, 7 kills (2 BIGs), 72 dmg, +4 HP** (`p=1.00`) | `t=186` **S `(3295,4246)`** -> `W21 S sm` \| **8 hits, 7 kills (1 BIG), 72 dmg, +0 HP** (`p=1.00`) | `t=207` Center `(3295,4248)` -> `W23 S BIG` \| **`!` 8 hits, 8 kills (3 BIGs), 86 dmg, +6 HP** (`p=0.93`) |
-| **`307`** | `t=105` Center `(3295,4248)` -> `W13 E BIG` \| **6 hits, 6 kills (1 BIG), 56 dmg, +2 HP** (`p=1.00`) | `t=188` S `(3296,4246)` -> `W22 E BIG` \| **`??` (+6.0t)** 8 hits, 6 kills (**0 BIGs**), 62 dmg, +5 HP (`p=0.15`) | `t=206` Center `(3295,4249)` -> `W23 S BIG` \| **7 hits, 5 kills (2 BIGs), 66 dmg, +3 HP** (`p=0.96`) |
-| **`316`** | `t=109` Center `(3295,4248)` -> `W13 E BIG` \| **6 hits, 6 kills (1 BIG), 55 dmg, +4 HP** (`p=1.00`) | `t=191` Center `(3297,4247)` -> `W22 E BIG` \| **`??` (+3.4t)** **6 hits, 3 kills (1 BIG), 42 dmg, +0 HP** (`p=0.00`) | `t=211` Center `(3295,4248)` -> `W23 S BIG` \| **6 hits, 5 kills (1 BIG), 62 dmg, +6 HP** (`p=0.94`) |
+| **`257`** (`296t`) | `t=104` `(3296,4248)` -> `W13 E BIG` · **6 kills (1 BIG), 58 dmg, +2 HP** | `t=186` **`(3295,4245)`** -> `W21 S sm` · **7 kills (2 BIGs: `W22 E + W22 W`), 80 dmg, +4 HP** | `t=208` `(3296,4247)` -> `W24 E BIG` · **6 kills (2 BIGs: `W24 E + W24 W`), 60 dmg, +2 HP** |
+| **`302`** (`304t`) | `t=104` `(3296,4248)` -> `W13 E BIG` · **7/7 kills (2 BIGs: `W13 E + W12 S`), 72 dmg, +4 HP** | `t=186` **`(3295,4246)`** -> `W21 S sm` · **7 kills (1 BIG: `W22 W`; `W22 E` left 8 HP), 72 dmg** | `t=207` `(3295,4248)` -> `W23 S BIG` · **8/8 kills (3 BIGs: `W23 S + W24 E + W24 W`), 86 dmg, +6 HP** |
+| **`307`** (`312t`) | `t=105` `(3295,4248)` -> `W13 E BIG` · **6/6 kills (1 BIG), 56 dmg, +2 HP** | `t=188` `(3296,4246)` -> `W22 E BIG` · **7 kills (0 BIGs — `W22 E` left 6 HP), 70 dmg, +5 HP** | `t=206` `(3295,4249)` -> `W23 S BIG` · **5 kills (2 BIGs; `W24 W` left 5 HP), 66 dmg, +3 HP** |
+| **`316`** (`328t`) | `t=109` `(3295,4248)` -> `W13 E BIG` · **6/6 kills (1 BIG), 55 dmg, +4 HP** | `t=191` `(3297,4247)` -> `W22 E BIG` · **Only 3 kills (1 BIG; `W22 W` out of range at `d=7`!), 42 dmg** | `t=211` `(3295,4248)` -> `W23 S BIG` · **5 kills (1 BIG; `W24 E` 2 HP, `W24 W` 0-miss), 62 dmg, +6 HP** |
 
-**The 4 Rules Behind the Bot's Dinh's Decisions in Waves 22–26:**
-1. **Timing Dinh's #2 (`W22`, `t=186` nominal) on the Style-Flip Convergence:** At `t=181–186`, `W22 E BIG mage AGGRO` flips to **melee** (`+5t` after `t=176` spawn) just as `W22 W BIG melee`, `W22 S` smalls, `W21 S` melees, and `W17–20` melee splits are all simultaneously melee inside the room. Standing at **South-Center `(3295, 4245–4246)`** and clicking **`W21 S sm melee AGGRO`** keeps both East (`d=4`) and West (`d=5`) W22 BIGs inside the `d_sw <= 5` splash radius while maximizing the `<= 8`-target cap! Standing too far East/North (`316` at `(3297,4247)`) drops West targets out of range and loses 3.4+ ticks.
-2. **Immediate Lightbearer Swap (`t+1..t+2` after Dinh's #2):** `mage` swaps `Ultor -> Lightbearer` right after Dinh's #2 (`50%` spec) so passive 25t-cycle spec regen is already ticking while waiting for Wave 25.
-3. **Timing Dinh's #3 (`W25`, `t=206–211`) on the W24 Triple-Aggro + W23 S Flip:** Wave 24 spawns `E BIG melee`, `S BIG mage`, and `W BIG range` (all aggro). Five ticks later, `W24 W BIG` flips to **melee** while `W23 S BIG` has ALSO flipped to **melee** right at Center! Dropping Dinh's #3 from **Center `(3295/3296, 4247–4249)`** (`50% -> 0%`) can **one-shot up to THREE aggro BIGs simultaneously** (`302` `t=207`: `W23 S + W24 E + W24 W` + 5 smalls = `86` dmg!).
-4. **Free SBS-Glide #2 (`t+1` after Dinh's #3) -> Death Charge #2 (`t+5`):** Exactly like W14, `mage` buries the 3-tick SBS lock inside Bulwark #3's 5-tick cooldown (`t=207/208/209/212`), casts Death Charge #2 at `t+5`, and rides `+30%` DC + Lightbearer regen back to **`50–60%` spec (`60%+` projected at boss spawn)**!
+- **Why South-Center `(3295, 4245..4246)` on `W21 S sm` (`8/10` runs) is the gold-standard Bulwark #2:** By `t=186` (`+10t` after W22 spawn), `W22 E BIG` has flashed mage -> melee and walked to `d=4`, `W22 W BIG` is inside the room at `d=5`, and `W22 S` smalls have flashed melee right at `d=2–3`. Standing at `(3295, 4245..4246)` reaches **both W22 BIGs and the entire south/SE split pile simultaneously**. Stepping too far East/North (`316` at `(3297, 4247)`) drops `W22 W BIG` (`d=7`) and western splits right out of the `d <= 5` box!
+- **Why Center `(3295..3296, 4247..4249)` on W25 (`t=206–211`) is Bulwark #3:** Five ticks after W24 spawns, `W24 W BIG` flashes range -> melee while `W23 S BIG` has also flashed to melee right at Center alongside `W24 E BIG`. One swing from Center (`50% -> 0%`) can one-shot **up to three aggro BIGs at once** (`302` `t=207`: `86` dmg, `+6` BF HP!), and is immediately followed (`10/10` runs) by **Free SBS-Glide #2 (`t+1`) -> Death Charge #2 (`t+5`)** to rebuild `50–60%` boss spec on Lightbearer!
 
-### 5. Waves 27–31 & Cleanup
-- **Natural-Pop Synchronization:** Rather than chasing every W26–W29 pillar nylo, the bot prioritizes **new spawns + W29–W31 waves + aggros** and lets `12–16` late pillar/split nylos naturally expire at `t=271–280` (`257`/`302`) or `t=271–296` (`307`/`316`) without creating fresh splits.
-- **Selective Second Ghost Thrall (`257` & `316`):** When `mage` gets a free SBS window (e.g., `t=230` under a 5-tick **Obligator Thrust** in `257`, or `t=217` right after DC #2 in `316`), `mage` recasts Ghost Thrall around `t=240–241` right after the `t=2` thrall expires (`t=226`), adding extra passive DPS through cleanup.
-- **Obligator Thrust Line Snipes:** Used opportunistically on W26–W31 whenever 2–3 melees align on a 3-tile cardinal ray or a `16-HP` big benefits from Thrust's `+20%` big-nylo max hit (peaking in `316` at `t=250`: 1 swing, **3 kills including 2 BIGs**).
+### Waves 27–31 & Cleanup (`t=216..Clear`) — Natural Pops, Thrusts & 2nd Thrall
+
+- **Intentional Late Natural Pops:** Across all 10 runs, the duo **always lets `W27 W BIG` (`10/10`), `W28 E` range (`10/10`), `W28 W` melee (`10/10`), and `W29 E` mage (`10/10`) expire on pillars**, and usually skips `W26 E BIG` (`8/10`) and `W27 E BIG` (`8/10`) too. Leaving those pillar crabs alone prevents late split floods during the W28–W31 crunch while focusing every attack on aggros, W29–W31 spawns, and `W27 S BIG` (`9/10` Ranger BP on its range flash) / `W30 W BIG` (`10/10` Ranger BP).
+- **Selective 2nd Ghost Thrall (`7/10` runs):** Whenever Mage gets a free `5t` cooldown window (usually by burying a third SBS under an **Obligator Thrust** at W26 or W29, as in `257` and `316`), Mage recasts **Ghost Thrall #2** shortly after the `t=2` thrall expires at `t=226`.
+- **Obligator Thrust Line Snipes:** Used opportunistically on W26–W31 (`21` casts across 10 runs) either to one-shot a `16`-HP big with Thrust's `+20%` big-nylo max hit or to cleave `2–3` melees lined up on a cardinal ray (peaking in `316` at `t=250`: `3` instant kills including **2 BIGs** in a single swing!).
+
+---
+
+## Why These Four Seeds Diverged (`296t` -> `304t` -> `312t` -> `328t`)
+
+1. **`257` (`2:57.6` / `296t`, `0` cycles over Exact MILP):** Textbook execution of every macro piece — early W8 Zorya Spec #2, 0 early stalls, clean W17 big skips, **both W22 BIGs one-shot by Bulwark #2 (`t=186`)**, **both W24 BIGs one-shot by Bulwark #3 (`t=208`)**, a free `t=230` SBS under Thrust for a `t=240` 2nd Ghost Thrall, and cleanup finishing on the exact tick (`t=280`) the final two ignored nylos pop.
+2. **`302` (`3:02.4` / `304t`, `+2` cycles over MILP):** Actually had the **strongest Bulwark AoE of all four raids** (`22` kills incl. `6` BIGs — highlighted by an 8-for-8, 3-BIG Bulwark #3 at `t=207` and a 7-for-7, 2-BIG Bulwark #1 at `t=104`), with `0` early stalls and `0` end cycles lost. It only lost `+2` cycles on Wave 28 (`28/24` spawn -> two `24/24` holds at `t=228, 232`) after `W22 E BIG` survived Bulwark #2 at `8 HP`, Ranger popped `W26 E BIG` (dropping 2 splits right onto W28 spawn), and `W27 S BIG` took 3 Blowpipe hits.
+3. **`307` (`3:07.2` / `312t`, only `+2` cycles over its `304t` MILP ceiling!):** Looks 4 cycles slower than `257`, but the Exact MILP oracle proves **half of that gap (`+2` cycles) was pure mid-room bad RNG** (`W9 W BIG` 3 BPs, `W15 S BIG` 3 Tomes, **`W18 W BIG` 4 straight BPs**, `W24 S BIG` 3 Tomes). The duo still cleared W1–W28 with **zero stalls**, then lost `+2` execution cycles after a late `t=188` Bulwark #2 rolled `10/16` on `W22 E BIG` (`0` BIG kills) and left 7 NW melee splits outside `d <= 5`, hammering NW pillar to `73 HP` and stretching W31 cleanup to `43` ticks (`30` natural pops).
+4. **`316` (`3:16.8` / `328t`, `+8` cycles over MILP):** Compounded by **two clear breakpoints plus heavy late RNG**: (1) three of six W10 Chin targets survived (`W10 W` + both `W10 S` smalls), backing up W11–W12 into a **`t=92` Wave 12 stall (`12/12`)** that shifted every wave W13–W27 by `+4t`; and (2) after recovering to a spotless `17/24` into W21, Mage fired Bulwark #2 from `(3297, 4247)` — leaving `W22 W BIG` out of range (`d=7`) and catching just `3` kills (`42` dmg), followed by a `0`-miss on `W24 W BIG` during Bulwark #3 (`t=211`). Eight late stalls pushed W31 to `t=272`, yet a **double SBS-glide (`t=212, 217`)**, a `t=241` 2nd Ghost Thrall, and a **3-kill / 2-BIG Obligator Thrust (`t=250`)** kept all four pillars standing (`NW 77 HP`) with zero HP lost!

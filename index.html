@@ -66,6 +66,17 @@ code { font-size: 0.86em; background: color-mix(in srgb, var(--ink) 7%, transpar
 .exsub { margin-top: 16px; }
 .exsub[hidden] { display: none; }
 .exsub h3 { font-size: 0.9rem; font-weight: 620; color: var(--muted); margin: 0 0 8px; text-transform: uppercase; letter-spacing: 0.04em; }
+.rotcard { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px;
+  background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 15px; }
+.rotcard-main { min-width: 0; }
+.rotcard-title { font-size: 0.96rem; font-weight: 680; color: var(--ink); text-decoration: none; }
+.rotcard-title:hover { color: var(--crimson); text-decoration: underline; text-underline-offset: 3px; }
+.rotcard-desc { margin: 2px 0 0; font-size: 0.84rem; color: var(--muted); }
+.rotpills { display: flex; flex-wrap: wrap; gap: 6px; }
+.rotpill { font-size: 0.8rem; font-weight: 640; font-variant-numeric: tabular-nums; color: var(--crimson); text-decoration: none;
+  padding: 4px 10px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--crimson) 45%, var(--rule));
+  background: color-mix(in srgb, var(--crimson) 7%, transparent); transition: background 120ms, border-color 120ms; }
+.rotpill:hover { background: color-mix(in srgb, var(--crimson) 15%, transparent); border-color: var(--crimson); }
 .foot { margin-top: 32px; color: var(--muted); font-size: 0.88rem; }
 .planner { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--rule); }
 .planner h2 { margin: 0 0 6px; font-size: 1.1rem; }
@@ -97,6 +108,22 @@ code { font-size: 0.86em; background: color-mix(in srgb, var(--ink) 7%, transpar
     <div class="exsub" id="exsampleswrap" hidden>
       <h3>Sample recording</h3>
       <div id="exsamplelist"></div>
+    </div>
+    <div class="exsub" id="exrotationswrap">
+      <h3>Bot Rotation Sheets</h3>
+      <div class="rotcard">
+        <div class="rotcard-main">
+          <a class="rotcard-title" href="./rotations/">Read p4v7c-ft-s0 Wave-by-Wave Rotation Sheets &rarr;</a>
+          <p class="rotcard-desc">Detailed W1–W31 playbooks, W13–14 &amp; W19–20 transitions, and W22–26 Dinh’s Bulwark decision breakdowns.</p>
+        </div>
+        <div class="rotpills">
+          <a class="rotpill" href="./rotations/#overview">Overview</a>
+          <a class="rotpill" href="./rotations/#257">2:57.6</a>
+          <a class="rotpill" href="./rotations/#302">3:02.4</a>
+          <a class="rotpill" href="./rotations/#307">3:07.2</a>
+          <a class="rotpill" href="./rotations/#316">3:16.8</a>
+        </div>
+      </div>
     </div>
   </section>
   <section class="samples" id="samples" hidden>
