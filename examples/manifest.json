@@ -20,7 +20,14 @@
       "boss_spawn": 308,
       "clock": "3:04.8",
       "note": "Exhailing & collegedebt, 5 stalls, boss at 3:04.8",
-      "eval_file": "nylo_20261223_073412_regular_s2_boss_spawn_collegedebt.eval.json"
+      "eval_file": "nylo_20261223_073412_regular_s2_boss_spawn_collegedebt.eval.json",
+      "stall_waves": [
+        28,
+        28,
+        30,
+        30,
+        30
+      ]
     }
   ],
   "boss_spawns": [
@@ -35,7 +42,12 @@
       "seed": 4004332,
       "stalls": 3,
       "note": "3 stalls \u00b7 seed 4004332",
-      "eval_file": "boss_296t.eval.json"
+      "eval_file": "boss_296t.eval.json",
+      "stall_waves": [
+        29,
+        29,
+        30
+      ]
     },
     {
       "tick": 300,
@@ -48,7 +60,11 @@
       "seed": 4000025,
       "stalls": 2,
       "note": "2 stalls \u00b7 seed 4000025",
-      "eval_file": "boss_300t.eval.json"
+      "eval_file": "boss_300t.eval.json",
+      "stall_waves": [
+        29,
+        29
+      ]
     },
     {
       "tick": 304,
@@ -61,7 +77,14 @@
       "seed": 4000021,
       "stalls": 5,
       "note": "5 stalls \u00b7 seed 4000021",
-      "eval_file": "boss_304t.eval.json"
+      "eval_file": "boss_304t.eval.json",
+      "stall_waves": [
+        28,
+        28,
+        29,
+        30,
+        30
+      ]
     },
     {
       "tick": 308,
@@ -74,7 +97,10 @@
       "seed": 4000002,
       "stalls": 1,
       "note": "1 stall \u00b7 seed 4000002",
-      "eval_file": "boss_308t.eval.json"
+      "eval_file": "boss_308t.eval.json",
+      "stall_waves": [
+        29
+      ]
     },
     {
       "tick": 312,
@@ -87,7 +113,13 @@
       "seed": 4000003,
       "stalls": 4,
       "note": "4 stalls \u00b7 seed 4000003",
-      "eval_file": "boss_312t.eval.json"
+      "eval_file": "boss_312t.eval.json",
+      "stall_waves": [
+        29,
+        29,
+        30,
+        30
+      ]
     },
     {
       "tick": 316,
@@ -100,7 +132,16 @@
       "seed": 4000007,
       "stalls": 7,
       "note": "7 stalls \u00b7 seed 4000007",
-      "eval_file": "boss_316t.eval.json"
+      "eval_file": "boss_316t.eval.json",
+      "stall_waves": [
+        11,
+        12,
+        28,
+        29,
+        29,
+        30,
+        30
+      ]
     },
     {
       "tick": 320,
@@ -113,7 +154,17 @@
       "seed": 4000001,
       "stalls": 8,
       "note": "8 stalls \u00b7 seed 4000001",
-      "eval_file": "boss_320t.eval.json"
+      "eval_file": "boss_320t.eval.json",
+      "stall_waves": [
+        13,
+        26,
+        29,
+        29,
+        30,
+        30,
+        30,
+        30
+      ]
     },
     {
       "tick": 324,
@@ -126,7 +177,17 @@
       "seed": 4000000,
       "stalls": 8,
       "note": "8 stalls \u00b7 seed 4000000",
-      "eval_file": "boss_324t.eval.json"
+      "eval_file": "boss_324t.eval.json",
+      "stall_waves": [
+        29,
+        29,
+        29,
+        30,
+        30,
+        30,
+        30,
+        30
+      ]
     },
     {
       "tick": 328,
@@ -139,7 +200,18 @@
       "seed": 4000050,
       "stalls": 9,
       "note": "9 stalls \u00b7 seed 4000050",
-      "eval_file": "boss_328t.eval.json"
+      "eval_file": "boss_328t.eval.json",
+      "stall_waves": [
+        12,
+        28,
+        28,
+        28,
+        29,
+        30,
+        30,
+        30,
+        30
+      ]
     },
     {
       "tick": 332,
@@ -152,7 +224,17 @@
       "seed": 4000370,
       "stalls": 8,
       "note": "8 stalls \u00b7 seed 4000370",
-      "eval_file": "boss_332t.eval.json"
+      "eval_file": "boss_332t.eval.json",
+      "stall_waves": [
+        13,
+        19,
+        19,
+        28,
+        28,
+        28,
+        29,
+        30
+      ]
     }
   ]
 }
