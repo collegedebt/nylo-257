@@ -26,7 +26,7 @@ python -m nylo compendium <raids_dir> `
 - `--eval-dir <dir>` joins optional matching `*.eval.json` / `*.eval.json.gz` sidecars for instant Stockfish eval (when omitted, the viewer's browser `v7c_eval.bin` computes live eval on click).
 - Held-out test seeds `2_000_000..2_000_499` are rejected/flagged if encountered.
 
-## Populate all 10 `p4v7c-ft-s0` examples once training finishes
+## Populate all 10 `p4v81u-ft-s0` examples once training finishes
 
 ```powershell
 python -m nylo gh-pages `

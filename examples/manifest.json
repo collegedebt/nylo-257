@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T06:48:30Z",
+  "generated_at": "2027-01-01T07:33:07Z",
   "model": {
-    "label": "p4v7c-ft-s0",
-    "checkpoint": ".swarm\\_ml\\runs\\p4v7c-ft-s0\\best.pt",
+    "label": "p4v81u-ft-s0",
+    "checkpoint": "C:\\Projects\\nylo-replay\\.swarm\\_ml\\runs\\p4v81u-ft-s0\\best.pt",
     "eval_model_id": "best"
   },
   "samples": [
@@ -17,17 +17,17 @@
         "collegedebt"
       ],
       "stalls": 5,
-      "boss_spawn": 308,
-      "clock": "3:04.8",
-      "note": "Exhailing & collegedebt, 5 stalls, boss at 3:04.8",
-      "eval_file": "nylo_20261223_073412_regular_s2_boss_spawn_collegedebt.eval.json",
       "stall_waves": [
         28,
         28,
         30,
         30,
         30
-      ]
+      ],
+      "boss_spawn": 308,
+      "clock": "3:04.8",
+      "note": "Exhailing & collegedebt, 5 stalls, boss at 3:04.8",
+      "eval_file": "nylo_20261223_073412_regular_s2_boss_spawn_collegedebt.eval.json"
     }
   ],
   "boss_spawns": [
@@ -37,16 +37,15 @@
       "stalls_of_28": 0,
       "status": "ready",
       "file": "boss_296t.json",
-      "title": "p4v7c-ft-s0 \u00b7 2:57.6 (296t, seed 4004332)",
-      "model": "p4v7c-ft-s0",
-      "seed": 4004332,
+      "title": "p4v81u-ft-s0 \u00b7 2:57.6 (296t, seed 4001207)",
+      "model": "p4v81u-ft-s0",
+      "seed": 4001207,
       "stalls": 3,
-      "note": "3 stalls \u00b7 seed 4004332",
-      "eval_file": "boss_296t.eval.json",
+      "note": "3 stalls \u00b7 seed 4001207",
       "stall_waves": [
-        29,
-        29,
-        30
+        28,
+        28,
+        28
       ]
     },
     {
@@ -55,13 +54,13 @@
       "stalls_of_28": 1,
       "status": "ready",
       "file": "boss_300t.json",
-      "title": "p4v7c-ft-s0 \u00b7 3:00.0 (300t, seed 4000025)",
-      "model": "p4v7c-ft-s0",
-      "seed": 4000025,
-      "stalls": 2,
-      "note": "2 stalls \u00b7 seed 4000025",
-      "eval_file": "boss_300t.eval.json",
+      "title": "p4v81u-ft-s0 \u00b7 3:00.0 (300t, seed 4001120)",
+      "model": "p4v81u-ft-s0",
+      "seed": 4001120,
+      "stalls": 3,
+      "note": "3 stalls \u00b7 seed 4001120",
       "stall_waves": [
+        29,
         29,
         29
       ]
@@ -72,18 +71,16 @@
       "stalls_of_28": 2,
       "status": "ready",
       "file": "boss_304t.json",
-      "title": "p4v7c-ft-s0 \u00b7 3:02.4 (304t, seed 4000021)",
-      "model": "p4v7c-ft-s0",
-      "seed": 4000021,
-      "stalls": 5,
-      "note": "5 stalls \u00b7 seed 4000021",
-      "eval_file": "boss_304t.eval.json",
+      "title": "p4v81u-ft-s0 \u00b7 3:02.4 (304t, seed 4000032)",
+      "model": "p4v81u-ft-s0",
+      "seed": 4000032,
+      "stalls": 4,
+      "note": "4 stalls \u00b7 seed 4000032",
       "stall_waves": [
         28,
         28,
-        29,
-        30,
-        30
+        28,
+        29
       ]
     },
     {
@@ -92,14 +89,17 @@
       "stalls_of_28": 3,
       "status": "ready",
       "file": "boss_308t.json",
-      "title": "p4v7c-ft-s0 \u00b7 3:04.8 (308t, seed 4000002)",
-      "model": "p4v7c-ft-s0",
-      "seed": 4000002,
-      "stalls": 1,
-      "note": "1 stall \u00b7 seed 4000002",
-      "eval_file": "boss_308t.eval.json",
+      "title": "p4v81u-ft-s0 \u00b7 3:04.8 (308t, seed 4000012)",
+      "model": "p4v81u-ft-s0",
+      "seed": 4000012,
+      "stalls": 5,
+      "note": "5 stalls \u00b7 seed 4000012",
       "stall_waves": [
-        29
+        28,
+        28,
+        28,
+        30,
+        30
       ]
     },
     {
@@ -108,15 +108,16 @@
       "stalls_of_28": 4,
       "status": "ready",
       "file": "boss_312t.json",
-      "title": "p4v7c-ft-s0 \u00b7 3:07.2 (312t, seed 4000003)",
-      "model": "p4v7c-ft-s0",
-      "seed": 4000003,
-      "stalls": 4,
-      "note": "4 stalls \u00b7 seed 4000003",
-      "eval_file": "boss_312t.eval.json",
+      "title": "p4v81u-ft-s0 \u00b7 3:07.2 (312t, seed 4000000)",
+      "model": "p4v81u-ft-s0",
+      "seed": 4000000,
+      "stalls": 6,
+      "note": "6 stalls \u00b7 seed 4000000",
       "stall_waves": [
-        29,
-        29,
+        28,
+        28,
+        28,
+        28,
         30,
         30
       ]
@@ -127,20 +128,19 @@
       "stalls_of_28": 5,
       "status": "ready",
       "file": "boss_316t.json",
-      "title": "p4v7c-ft-s0 \u00b7 3:09.6 (316t, seed 4000007)",
-      "model": "p4v7c-ft-s0",
-      "seed": 4000007,
+      "title": "p4v81u-ft-s0 \u00b7 3:09.6 (316t, seed 4000002)",
+      "model": "p4v81u-ft-s0",
+      "seed": 4000002,
       "stalls": 7,
-      "note": "7 stalls \u00b7 seed 4000007",
-      "eval_file": "boss_316t.eval.json",
+      "note": "7 stalls \u00b7 seed 4000002",
       "stall_waves": [
         11,
-        12,
+        11,
+        27,
         28,
-        29,
-        29,
-        30,
-        30
+        28,
+        28,
+        29
       ]
     },
     {
@@ -149,20 +149,18 @@
       "stalls_of_28": 6,
       "status": "ready",
       "file": "boss_320t.json",
-      "title": "p4v7c-ft-s0 \u00b7 3:12.0 (320t, seed 4000001)",
-      "model": "p4v7c-ft-s0",
-      "seed": 4000001,
-      "stalls": 8,
-      "note": "8 stalls \u00b7 seed 4000001",
-      "eval_file": "boss_320t.eval.json",
+      "title": "p4v81u-ft-s0 \u00b7 3:12.0 (320t, seed 4000007)",
+      "model": "p4v81u-ft-s0",
+      "seed": 4000007,
+      "stalls": 7,
+      "note": "7 stalls \u00b7 seed 4000007",
       "stall_waves": [
-        13,
-        26,
+        11,
+        27,
+        28,
+        28,
+        28,
         29,
-        29,
-        30,
-        30,
-        30,
         30
       ]
     },
@@ -172,20 +170,20 @@
       "stalls_of_28": 7,
       "status": "ready",
       "file": "boss_324t.json",
-      "title": "p4v7c-ft-s0 \u00b7 3:14.4 (324t, seed 4000000)",
-      "model": "p4v7c-ft-s0",
-      "seed": 4000000,
-      "stalls": 8,
-      "note": "8 stalls \u00b7 seed 4000000",
-      "eval_file": "boss_324t.eval.json",
+      "title": "p4v81u-ft-s0 \u00b7 3:14.4 (324t, seed 4000001)",
+      "model": "p4v81u-ft-s0",
+      "seed": 4000001,
+      "stalls": 9,
+      "note": "9 stalls \u00b7 seed 4000001",
       "stall_waves": [
+        13,
+        17,
+        27,
+        28,
+        28,
+        28,
+        28,
         29,
-        29,
-        29,
-        30,
-        30,
-        30,
-        30,
         30
       ]
     },
@@ -195,21 +193,19 @@
       "stalls_of_28": 8,
       "status": "ready",
       "file": "boss_328t.json",
-      "title": "p4v7c-ft-s0 \u00b7 3:16.8 (328t, seed 4000050)",
-      "model": "p4v7c-ft-s0",
-      "seed": 4000050,
-      "stalls": 9,
-      "note": "9 stalls \u00b7 seed 4000050",
-      "eval_file": "boss_328t.eval.json",
+      "title": "p4v81u-ft-s0 \u00b7 3:16.8 (328t, seed 4000006)",
+      "model": "p4v81u-ft-s0",
+      "seed": 4000006,
+      "stalls": 8,
+      "note": "8 stalls \u00b7 seed 4000006",
       "stall_waves": [
         12,
+        26,
+        28,
         28,
         28,
         28,
         29,
-        30,
-        30,
-        30,
         30
       ]
     },
@@ -219,19 +215,22 @@
       "stalls_of_28": 9,
       "status": "ready",
       "file": "boss_332t.json",
-      "title": "p4v7c-ft-s0 \u00b7 3:19.2 (332t, seed 4000370)",
-      "model": "p4v7c-ft-s0",
-      "seed": 4000370,
-      "stalls": 8,
-      "note": "8 stalls \u00b7 seed 4000370",
-      "eval_file": "boss_332t.eval.json",
+      "title": "p4v81u-ft-s0 \u00b7 3:19.2 (332t, seed 4000068)",
+      "model": "p4v81u-ft-s0",
+      "seed": 4000068,
+      "stalls": 12,
+      "note": "12 stalls \u00b7 seed 4000068",
       "stall_waves": [
-        13,
+        12,
+        18,
         19,
         19,
         28,
         28,
         28,
+        28,
+        29,
+        29,
         29,
         30
       ]
